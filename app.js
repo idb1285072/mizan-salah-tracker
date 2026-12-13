@@ -96,6 +96,62 @@
       toastRestoredHabit: 'Restored habit: {name}',
       toastRestoredDefaults: 'Restored default habits',
       toastExportedCsv: 'Downloaded {file}',
+      toastQuotaExceeded: 'Browser storage is full! Please export .xlsx or JSON and free up space.',
+      toastCopiedYesterday: 'Copied yesterday\'s habit completions',
+      toastNothingYesterday: 'No habits logged yesterday to copy',
+      toastCheckedAllHabits: 'Checked all visible habits',
+      toastMarkedJamaah: 'Marked remaining prayers as Jamaah',
+      skipToContent: 'Skip to content',
+      btnInstallApp: 'Install App',
+      swUpdateText: 'A new version of Master Cottage Salah Tracker is available.',
+      btnReloadUpdate: 'Reload Now',
+      backupReminderText: 'You have logged {days} days without a recent Excel/JSON backup.',
+      btnMarkRemainingJamaah: '+ Jamaah',
+      btnPrint: 'Print',
+      btnCopyYesterdayHabits: 'Copy Yesterday',
+      btnCheckAllHabits: 'Check All',
+      btnNextPrompt: 'Next Prompt',
+      weeklyCompareTitle: 'Weekly Comparison',
+      weeklyCompareDesc: 'Last 7 days vs previous 7 days.',
+      scoreTrendTitle: '30-Day Salah Trend',
+      scoreTrendDesc: 'Daily prayers completed over the last 30 days.',
+      naflSummaryTitle: 'Sunnah & Nafl Totals',
+      naflSummaryDesc: 'Voluntary prayers logged across all days.',
+      moodDistTitle: 'Mood & Reflection Insights',
+      moodDistDesc: 'Emotional check-ins from your Daily Muhasabah.',
+      importMerge: 'Import: Merge',
+      importReplace: 'Import: Replace',
+      btnShowAllRows: 'Show all',
+      shortcutsTitle: 'Keyboard Shortcuts & Tips',
+      btnUndo: 'Undo',
+      relToday: 'Today',
+      relYesterday: 'Yesterday',
+      customBadge: 'Custom',
+      defaultBadge: 'Default',
+      hasNoteBadge: 'Note',
+      kbUsed: '{kb} KB used',
+      prevDayTitle: 'Previous day (Alt + ←)',
+      nextDayTitle: 'Next day (Alt + →)',
+      exportXlsxTitle: 'Download .xlsx workbook',
+      importXlsxTitle: 'Import existing .xlsx workbook',
+      themeToggleTitle: 'Toggle dark/light theme',
+      langToggleTitle: 'Switch language (English / বাংলা)',
+      shortcutsHelpTitle: 'Keyboard shortcuts & tips',
+      autoDlTitle: 'Automatically download an updated .xlsx file after each entry',
+      moveUpTitle: 'Move up',
+      moveDownTitle: 'Move down',
+      thisWeekSalah: 'This Week Salah On-Time',
+      lastWeekSalah: 'Last Week Salah On-Time',
+      thisWeekHabits: 'This Week Habits Done',
+      lastWeekHabits: 'Last Week Habits Done',
+      topHabitLabel: 'Top Habit:',
+      focusPrayerLabel: 'Needs Focus:',
+      pageLabel: 'Page {p} of {total}',
+      journalPrompts: [
+        'Which prayer brought you the most peace today?',
+        'What is one small blessing you almost overlooked today?',
+        'How can you protect your time and heart better tomorrow?'
+      ],
       journalTitle: 'Daily Muhasabah & Reflection',
       journalDesc: 'Pause to reflect on your day, express gratitude, and set a sincere intention.',
       moodPeaceful: '😌 Peaceful',
@@ -235,6 +291,62 @@
       toastRestoredHabit: 'অভ্যাস ফিরিয়ে আনা হয়েছে: {name}',
       toastRestoredDefaults: 'ডিফল্ট অভ্যাস ফিরিয়ে আনা হয়েছে',
       toastExportedCsv: 'ডাউনলোড হয়েছে: {file}',
+      toastQuotaExceeded: 'ব্রাউজার স্টোরেজ পূর্ণ! অনুগ্রহ করে .xlsx বা JSON ব্যাকআপ নিন।',
+      toastCopiedYesterday: 'গতকালের অভ্যাসগুলো কপি করা হয়েছে',
+      toastNothingYesterday: 'গতকালের কোনো অভ্যাস লগ পাওয়া যায়নি',
+      toastCheckedAllHabits: 'দৃশ্যমান সকল অভ্যাস সম্পন্ন চিহ্নিত হয়েছে',
+      toastMarkedJamaah: 'বাকি নামাযগুলো জামাত হিসেবে চিহ্নিত হয়েছে',
+      skipToContent: 'মূল বিষয়বস্তুতে যান',
+      btnInstallApp: 'অ্যাপ ইনস্টল',
+      swUpdateText: 'Master Cottage সালাহ ট্র্যাকারের নতুন সংস্করণ পাওয়া গেছে।',
+      btnReloadUpdate: 'রিলোড করুন',
+      backupReminderText: 'আপনি {days} দিন লগ করেছেন—নিরাপত্তার জন্য এক্সেল বা JSON ব্যাকআপ নিন।',
+      btnMarkRemainingJamaah: '+ জামাত',
+      btnPrint: 'প্রিন্ট',
+      btnCopyYesterdayHabits: 'গতকাল কপি',
+      btnCheckAllHabits: 'সব টিক দিন',
+      btnNextPrompt: 'পরবর্তী প্রশ্ন',
+      weeklyCompareTitle: 'সাপ্তাহিক তুলনা',
+      weeklyCompareDesc: 'গত ৭ দিন বনাম পূর্ববর্তী ৭ দিন।',
+      scoreTrendTitle: '৩০ দিনের সালাহ ধারা',
+      scoreTrendDesc: 'গত ৩০ দিনে দৈনিক আদায়কৃত নামায।',
+      naflSummaryTitle: 'সুন্নাত ও নফল সারসংক্ষেপ',
+      naflSummaryDesc: 'সকল দিনে আদায়কৃত নফল নামায।',
+      moodDistTitle: 'মনোভাব ও প্রতিফলন চিত্র',
+      moodDistDesc: 'দৈনিক মুহাসাবা থেকে আপনার মানসিক অবস্থা।',
+      importMerge: 'ইমপোর্ট: মার্জ',
+      importReplace: 'ইমপোর্ট: প্রতিস্থাপন',
+      btnShowAllRows: 'সব দেখুন',
+      shortcutsTitle: 'কীবোর্ড শর্টকাট ও টিপস',
+      btnUndo: 'পূর্বাবস্থা',
+      relToday: 'আজ',
+      relYesterday: 'গতকাল',
+      customBadge: 'কাস্টম',
+      defaultBadge: 'ডিফল্ট',
+      hasNoteBadge: 'নোট',
+      kbUsed: '{kb} KB ব্যবহৃত',
+      prevDayTitle: 'আগের দিন (Alt + ←)',
+      nextDayTitle: 'পরের দিন (Alt + →)',
+      exportXlsxTitle: '.xlsx ফাইল ডাউনলোড করুন',
+      importXlsxTitle: 'বিদ্যমান .xlsx ফাইল ইমপোর্ট করুন',
+      themeToggleTitle: 'ডার্ক/লাইট থিম পরিবর্তন করুন',
+      langToggleTitle: 'ভাষা পরিবর্তন করুন (English / বাংলা)',
+      shortcutsHelpTitle: 'কীবোর্ড শর্টকাট ও টিপস',
+      autoDlTitle: 'প্রতি এন্ট্রির পর স্বয়ংক্রিয়ভাবে .xlsx ডাউনলোড করুন',
+      moveUpTitle: 'উপরে নিন',
+      moveDownTitle: 'নিচে নিন',
+      thisWeekSalah: 'এই সপ্তাহে সময়মতো সালাহ',
+      lastWeekSalah: 'গত সপ্তাহে সময়মতো সালাহ',
+      thisWeekHabits: 'এই সপ্তাহে সম্পন্ন অভ্যাস',
+      lastWeekHabits: 'গত সপ্তাহে সম্পন্ন অভ্যাস',
+      topHabitLabel: 'সেরা অভ্যাস:',
+      focusPrayerLabel: 'মনোযোগ প্রয়োজন:',
+      pageLabel: 'পৃষ্ঠা {p} / {total}',
+      journalPrompts: [
+        'আজ কোন নামাযে আপনার হৃদয়ে সবচেয়ে বেশি প্রশান্তি লেগেছে?',
+        'আজকের কোন ছোট নিয়ামতের জন্য আপনি বিশেষভাবে কৃতজ্ঞ?',
+        'আগামীকাল আপনার সময় ও ঈমান রক্ষায় কোন পরিবর্তন আনতে চান?'
+      ],
       journalTitle: 'দৈনিক মুহাসাবা ও আত্মপর্যালোচনা',
       journalDesc: 'দিনের হিসাব নিন, আল্লাহর শুকরিয়া আদায় করুন এবং আগামীকালের নিয়ত করুন।',
       moodPeaceful: '😌 প্রশান্ত',
@@ -330,6 +442,13 @@
   let activeExcelSheet = 'Salah_Log';
   let activeHabitFilter = 'All';
   let heatmapDays = 14;
+  let excelSortCol = null;
+  let excelSortDir = 'desc';
+  let excelPage = 1;
+  let excelShowAll = false;
+  let promptIndex = 0;
+  let deferredInstallPrompt = null;
+  let lastClearSnapshot = null;
   let linkedFileHandle = null;
   let linkedFileHandleName = '';
   let needsReconnectHandle = false;
@@ -345,22 +464,29 @@
     btnPrevDay: document.getElementById('btnPrevDay'),
     btnNextDay: document.getElementById('btnNextDay'),
     btnToday: document.getElementById('btnToday'),
+    relativeDateBadge: document.getElementById('relativeDateBadge'),
 
     salahList: document.getElementById('salahList'),
     salahDayBadge: document.getElementById('salahDayBadge'),
+    salahBreakdownPill: document.getElementById('salahBreakdownPill'),
     btnMarkAllOnTime: document.getElementById('btnMarkAllOnTime'),
+    btnMarkRemainingJamaah: document.getElementById('btnMarkRemainingJamaah'),
     btnClearSalahDay: document.getElementById('btnClearSalahDay'),
+    btnPrintToday: document.getElementById('btnPrintToday'),
     chkSunnah: document.getElementById('chkSunnah'),
     chkWitr: document.getElementById('chkWitr'),
     chkTahajjud: document.getElementById('chkTahajjud'),
     chkDuha: document.getElementById('chkDuha'),
     salahNotes: document.getElementById('salahNotes'),
+    salahNotesCount: document.getElementById('salahNotesCount'),
 
     habitList: document.getElementById('habitList'),
     habitFilterPills: document.getElementById('habitFilterPills'),
     archivedHabitsWrap: document.getElementById('archivedHabitsWrap'),
     btnToggleArchived: document.getElementById('btnToggleArchived'),
     archivedHabitsList: document.getElementById('archivedHabitsList'),
+    btnCopyYesterdayHabits: document.getElementById('btnCopyYesterdayHabits'),
+    btnCheckAllHabits: document.getElementById('btnCheckAllHabits'),
     btnOpenAddHabit: document.getElementById('btnOpenAddHabit'),
     addHabitForm: document.getElementById('addHabitForm'),
     btnSubmitHabit: document.getElementById('btnSubmitHabit'),
@@ -368,11 +494,17 @@
     newHabitName: document.getElementById('newHabitName'),
     newHabitCategory: document.getElementById('newHabitCategory'),
     newHabitTarget: document.getElementById('newHabitTarget'),
+    targetPresetChips: document.getElementById('targetPresetChips'),
 
     moodSelector: document.getElementById('moodSelector'),
+    journalPromptText: document.getElementById('journalPromptText'),
+    btnNextPrompt: document.getElementById('btnNextPrompt'),
     journalGratitude: document.getElementById('journalGratitude'),
     journalReflection: document.getElementById('journalReflection'),
     journalDua: document.getElementById('journalDua'),
+    gratitudeCount: document.getElementById('gratitudeCount'),
+    reflectionCount: document.getElementById('reflectionCount'),
+    duaCount: document.getElementById('duaCount'),
 
     todaySalahScore: document.getElementById('todaySalahScore'),
     todayHabitsScore: document.getElementById('todayHabitsScore'),
@@ -395,6 +527,14 @@
 
     btnThemeToggle: document.getElementById('btnThemeToggle'),
     btnLangToggle: document.getElementById('btnLangToggle'),
+    btnInstallApp: document.getElementById('btnInstallApp'),
+    btnShortcutsHelp: document.getElementById('btnShortcutsHelp'),
+    swUpdateBanner: document.getElementById('swUpdateBanner'),
+    btnReloadUpdate: document.getElementById('btnReloadUpdate'),
+    backupReminderBanner: document.getElementById('backupReminderBanner'),
+    backupReminderText: document.getElementById('backupReminderText'),
+    btnQuickBackupXlsx: document.getElementById('btnQuickBackupXlsx'),
+    btnDismissBackupReminder: document.getElementById('btnDismissBackupReminder'),
     iconSun: document.getElementById('iconSun'),
     iconMoon: document.getElementById('iconMoon'),
 
@@ -403,21 +543,39 @@
     kpiJamaahRate: document.getElementById('kpiJamaahRate'),
     kpiBestStreak: document.getElementById('kpiBestStreak'),
     heatmapRange: document.getElementById('heatmapRange'),
+    btnPrintAnalytics: document.getElementById('btnPrintAnalytics'),
     salahHeatmap: document.getElementById('salahHeatmap'),
     prayerBreakdownList: document.getElementById('prayerBreakdownList'),
+    weeklyComparisonGrid: document.getElementById('weeklyComparisonGrid'),
+    analyticsCallout: document.getElementById('analyticsCallout'),
+    scoreTrendChart: document.getElementById('scoreTrendChart'),
+    naflSummaryGrid: document.getElementById('naflSummaryGrid'),
+    moodDistributionList: document.getElementById('moodDistributionList'),
     habitAnalyticsList: document.getElementById('habitAnalyticsList'),
 
     sheetTabs: document.getElementById('sheetTabs'),
     excelSearchInput: document.getElementById('excelSearchInput'),
+    importModeSelect: document.getElementById('importModeSelect'),
     excelRowCount: document.getElementById('excelRowCount'),
     btnExportCsv: document.getElementById('btnExportCsv'),
     excelPreviewTable: document.getElementById('excelPreviewTable'),
+    excelPagination: document.getElementById('excelPagination'),
+    btnPrevPage: document.getElementById('btnPrevPage'),
+    btnNextPage: document.getElementById('btnNextPage'),
+    btnShowAllRows: document.getElementById('btnShowAllRows'),
+    excelPageInfo: document.getElementById('excelPageInfo'),
     storageStats: document.getElementById('storageStats'),
+    storageQuotaText: document.getElementById('storageQuotaText'),
     networkStatusPill: document.getElementById('networkStatusPill'),
     btnBackupJson: document.getElementById('btnBackupJson'),
     inputRestoreJson: document.getElementById('inputRestoreJson'),
     btnResetData: document.getElementById('btnResetData'),
-    toast: document.getElementById('toast')
+    shortcutsModal: document.getElementById('shortcutsModal'),
+    btnCloseShortcuts: document.getElementById('btnCloseShortcuts'),
+    shortcutsList: document.getElementById('shortcutsList'),
+    toast: document.getElementById('toast'),
+    toastMsg: document.getElementById('toastMsg'),
+    toastUndoBtn: document.getElementById('toastUndoBtn')
   };
 
   // --- Initialization ---
@@ -524,6 +682,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
       console.error('Failed to save to localStorage:', e);
+      showToast(t('toastQuotaExceeded'));
     }
   }
 
@@ -687,8 +846,22 @@
       showToast(t('toastMarkedAllOnTime'));
     });
 
+    el.btnMarkRemainingJamaah.addEventListener('click', () => {
+      const day = getDayRecord(selectedDate);
+      PRAYERS.forEach(p => {
+        if (!day.salah[p.key] || day.salah[p.key] === 'Not Logged') {
+          day.salah[p.key] = 'Jamaah';
+        }
+      });
+      renderSalah();
+      commitEntry();
+      showToast(t('toastMarkedJamaah'));
+    });
+
     el.btnClearSalahDay.addEventListener('click', () => {
       const day = getDayRecord(selectedDate);
+      const snapshotDate = selectedDate;
+      lastClearSnapshot = JSON.parse(JSON.stringify(day.salah));
       PRAYERS.forEach(p => { day.salah[p.key] = 'Not Logged'; });
       day.salah.sunnah = false;
       day.salah.witr = false;
@@ -697,8 +870,18 @@
       day.salah.notes = '';
       renderSalah();
       commitEntry();
-      showToast(t('toastClearedSalah'));
+      showToast(t('toastClearedSalah'), () => {
+        if (!lastClearSnapshot) return;
+        const targetDay = getDayRecord(snapshotDate);
+        targetDay.salah = lastClearSnapshot;
+        lastClearSnapshot = null;
+        renderSalah();
+        commitEntry();
+      });
     });
+
+    el.btnPrintToday.addEventListener('click', () => window.print());
+    el.btnPrintAnalytics.addEventListener('click', () => window.print());
 
     // Nafl & Salah Notes
     const bindNafl = (checkbox, key) => {
@@ -716,7 +899,48 @@
     el.salahNotes.addEventListener('input', () => {
       const day = getDayRecord(selectedDate);
       day.salah.notes = el.salahNotes.value;
+      el.salahNotesCount.textContent = `${el.salahNotes.value.length}/200`;
       commitEntryDebounced();
+    });
+
+    // Quick Habit Actions & Target Presets
+    el.btnCopyYesterdayHabits.addEventListener('click', () => {
+      const yest = shiftDate(selectedDate, -1);
+      const yDay = state.days[yest];
+      const yHabits = yDay?.habits || {};
+      const keys = Object.keys(yHabits).filter(id => yHabits[id]?.completed);
+      if (keys.length === 0) {
+        showToast(t('toastNothingYesterday'));
+        return;
+      }
+      const day = getDayRecord(selectedDate);
+      keys.forEach(id => {
+        const cur = day.habits[id] || { completed: false, value: '' };
+        day.habits[id] = { ...cur, completed: true };
+      });
+      renderHabits();
+      commitEntry();
+      showToast(t('toastCopiedYesterday'));
+    });
+
+    el.btnCheckAllHabits.addEventListener('click', () => {
+      const active = getActiveHabits().filter(h => activeHabitFilter === 'All' || h.category === activeHabitFilter);
+      if (!active.length) return;
+      const day = getDayRecord(selectedDate);
+      active.forEach(h => {
+        const cur = day.habits[h.id] || { completed: false, value: '' };
+        day.habits[h.id] = { ...cur, completed: true };
+      });
+      renderHabits();
+      commitEntry();
+      showToast(t('toastCheckedAllHabits'));
+    });
+
+    el.targetPresetChips.querySelectorAll('.preset-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        el.newHabitTarget.value = chip.dataset.preset;
+        el.newHabitTarget.focus();
+      });
     });
 
     // Add / Edit Habit
@@ -795,16 +1019,22 @@
       });
     });
 
-    const bindJournalInput = (inputEl, field) => {
+    const bindJournalInput = (inputEl, countEl, field) => {
       inputEl.addEventListener('input', () => {
         const day = getDayRecord(selectedDate);
         day.journal[field] = inputEl.value;
+        if (countEl) countEl.textContent = `${inputEl.value.length}/500`;
         commitEntryDebounced();
       });
     };
-    bindJournalInput(el.journalGratitude, 'gratitude');
-    bindJournalInput(el.journalReflection, 'reflection');
-    bindJournalInput(el.journalDua, 'dua');
+    bindJournalInput(el.journalGratitude, el.gratitudeCount, 'gratitude');
+    bindJournalInput(el.journalReflection, el.reflectionCount, 'reflection');
+    bindJournalInput(el.journalDua, el.duaCount, 'dua');
+
+    el.btnNextPrompt.addEventListener('click', () => {
+      promptIndex = (promptIndex + 1) % 3;
+      renderJournalPrompt();
+    });
 
     // Excel Controls
     el.btnLinkExcel.addEventListener('click', handleLinkOrExportClick);
@@ -857,10 +1087,18 @@
     window.addEventListener('offline', updateNetworkStatus);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !el.addHabitForm.classList.contains('hidden')) {
-        closeHabitForm();
-        return;
+      if (e.key === 'Escape') {
+        if (!el.shortcutsModal.classList.contains('hidden')) {
+          el.shortcutsModal.classList.add('hidden');
+          return;
+        }
+        if (!el.addHabitForm.classList.contains('hidden')) {
+          closeHabitForm();
+          return;
+        }
       }
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
       if (!e.altKey) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
@@ -872,6 +1110,39 @@
         e.preventDefault();
         el.btnToday.click();
       }
+    });
+
+    // Shortcuts Modal, PWA Install & Backup Reminder
+    el.btnShortcutsHelp.addEventListener('click', () => {
+      renderShortcutsModal();
+      el.shortcutsModal.classList.remove('hidden');
+    });
+    el.btnCloseShortcuts.addEventListener('click', () => el.shortcutsModal.classList.add('hidden'));
+    el.shortcutsModal.addEventListener('click', (e) => {
+      if (e.target === el.shortcutsModal) el.shortcutsModal.classList.add('hidden');
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      el.btnInstallApp.classList.remove('hidden');
+    });
+    el.btnInstallApp.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      el.btnInstallApp.classList.add('hidden');
+    });
+
+    el.btnQuickBackupXlsx.addEventListener('click', () => {
+      downloadWorkbook(true);
+      el.backupReminderBanner.classList.add('hidden');
+    });
+    el.btnDismissBackupReminder.addEventListener('click', () => {
+      state.settings.backupReminderDismissedAt = Date.now();
+      saveStateLocal();
+      el.backupReminderBanner.classList.add('hidden');
     });
 
     // Analytics Heatmap Range
@@ -886,8 +1157,26 @@
       });
     });
 
-    // Excel Preview Search & CSV Export
-    el.excelSearchInput.addEventListener('input', renderExcelPreview);
+    // Excel Preview Search, Pagination & CSV Export
+    el.excelSearchInput.addEventListener('input', () => {
+      excelPage = 1;
+      renderExcelPreview();
+    });
+    el.btnPrevPage.addEventListener('click', () => {
+      if (excelPage > 1) {
+        excelPage--;
+        renderExcelPreview();
+      }
+    });
+    el.btnNextPage.addEventListener('click', () => {
+      excelPage++;
+      renderExcelPreview();
+    });
+    el.btnShowAllRows.addEventListener('click', () => {
+      excelShowAll = !excelShowAll;
+      excelPage = 1;
+      renderExcelPreview();
+    });
     el.btnExportCsv.addEventListener('click', exportActiveSheetCsv);
 
     // Data Backup / Restore / Reset
@@ -899,6 +1188,8 @@
     el.sheetTabs.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         activeExcelSheet = btn.dataset.sheet;
+        excelSortCol = null;
+        excelPage = 1;
         el.sheetTabs.querySelectorAll('button').forEach(b => {
           b.classList.toggle('btn-primary', b === btn);
           b.classList.toggle('btn-outline', b !== btn);
@@ -944,7 +1235,43 @@
     el.btnSubmitHabit.textContent = editingHabitId ? t('btnUpdateHabit') : t('btnSaveHabit');
     el.hijriDate.title = t('hijriTitle');
     el.btnDismissBanner.setAttribute('aria-label', t('dismissBanner'));
+    el.btnPrevDay.title = t('prevDayTitle');
+    el.btnNextDay.title = t('nextDayTitle');
+    el.btnExportExcel.title = t('exportXlsxTitle');
+    el.btnThemeToggle.title = t('themeToggleTitle');
+    el.btnLangToggle.title = t('langToggleTitle');
+    el.btnShortcutsHelp.title = t('shortcutsHelpTitle');
+    const importLabel = document.querySelector('label[for="inputImportExcel"]');
+    if (importLabel) importLabel.title = t('importXlsxTitle');
+    const autoDlLabel = el.chkAutoDownload.closest('label');
+    if (autoDlLabel) autoDlLabel.title = t('autoDlTitle');
+    renderJournalPrompt();
+    if (!el.shortcutsModal.classList.contains('hidden')) renderShortcutsModal();
     updateNetworkStatus();
+  }
+
+  function renderJournalPrompt() {
+    const prompts = I18N[getLang()].journalPrompts || I18N.en.journalPrompts;
+    el.journalPromptText.textContent = prompts[promptIndex % prompts.length] || '';
+  }
+
+  function renderShortcutsModal() {
+    const items = getLang() === 'bn'
+      ? [
+          ['Alt + ←', 'আগের দিনে যান'],
+          ['Alt + →', 'পরের দিনে যান'],
+          ['Alt + T', 'আজকের তারিখে ফিরে আসুন'],
+          ['Esc', 'ফর্ম বা মডাল বন্ধ করুন']
+        ]
+      : [
+          ['Alt + ←', 'Go to previous day'],
+          ['Alt + →', 'Go to next day'],
+          ['Alt + T', 'Jump to Today'],
+          ['Esc', 'Close habit form or modal']
+        ];
+    el.shortcutsList.innerHTML = items
+      .map(([k, desc]) => `<div class="shortcut-row"><span>${escapeHtml(desc)}</span><kbd>${escapeHtml(k)}</kbd></div>`)
+      .join('');
   }
 
   function closeHabitForm() {
@@ -966,6 +1293,19 @@
     el.storageStats.textContent = t('storageStatsText')
       .replace('{days}', dayCount)
       .replace('{habits}', habitCount);
+
+    const rawBytes = (localStorage.getItem(STORAGE_KEY) || '').length * 2;
+    const kb = Math.max(1, Math.round(rawBytes / 1024));
+    el.storageQuotaText.textContent = t('kbUsed').replace('{kb}', kb);
+
+    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+    const lastSyncMs = state.lastSyncedAt ? new Date(state.lastSyncedAt).getTime() : 0;
+    const dismissedAt = state.settings.backupReminderDismissedAt || 0;
+    const needsReminder = dayCount >= 7 && (Date.now() - lastSyncMs > sevenDaysMs) && (Date.now() - dismissedAt > sevenDaysMs);
+    el.backupReminderBanner.classList.toggle('hidden', !needsReminder);
+    if (needsReminder) {
+      el.backupReminderText.textContent = t('backupReminderText').replace('{days}', dayCount);
+    }
   }
 
   // --- Commit & Auto-Sync to Excel ---
@@ -1021,11 +1361,21 @@
     }
   }
 
+  function getRelativeDateLabel(dateStr) {
+    const today = getTodayISO();
+    if (dateStr === today) return t('relToday');
+    if (dateStr === shiftDate(today, -1)) return t('relYesterday');
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.toLocaleDateString(getLang() === 'bn' ? 'bn-BD' : 'en-US', { weekday: 'short' });
+  }
+
   // --- Rendering ---
   function renderAll() {
     const today = getTodayISO();
     el.datePicker.max = today;
     el.btnNextDay.disabled = selectedDate >= today;
+    el.relativeDateBadge.textContent = getRelativeDateLabel(selectedDate);
     el.hijriDate.textContent = formatHijri(selectedDate);
     renderSalah();
     renderHabits();
@@ -1090,6 +1440,12 @@
     el.chkTahajjud.checked = Boolean(day.salah.tahajjud);
     el.chkDuha.checked = Boolean(day.salah.duha);
     el.salahNotes.value = day.salah.notes || '';
+    el.salahNotesCount.textContent = `${(day.salah.notes || '').length}/200`;
+
+    const jCount = PRAYERS.filter(p => day.salah[p.key] === 'Jamaah').length;
+    const tCount = PRAYERS.filter(p => day.salah[p.key] === 'On Time').length;
+    const qCount = PRAYERS.filter(p => day.salah[p.key] === 'Qada').length;
+    el.salahBreakdownPill.textContent = `J:${jCount} • T:${tCount} • Q:${qCount}`;
 
     const completedCount = countSalahCompleted(day.salah);
     el.salahDayBadge.textContent = `${Math.round((completedCount / 5) * 100)}%`;
@@ -1108,11 +1464,32 @@
     };
   }
 
+  function getHabitStreak(habitId) {
+    const today = getTodayISO();
+    let streak = 0;
+    let checkDate = state.days[today]?.habits?.[habitId]?.completed ? today : shiftDate(today, -1);
+    while (state.days[checkDate]?.habits?.[habitId]?.completed) {
+      streak++;
+      checkDate = shiftDate(checkDate, -1);
+    }
+    return streak;
+  }
+
+  function updateCategoryPillCounts(activeHabits) {
+    el.habitFilterPills.querySelectorAll('.filter-pill').forEach(btn => {
+      const cat = btn.dataset.cat;
+      const baseLabel = cat === 'All' ? t('catAll') : t(CAT_KEY_MAP[cat] || cat);
+      const count = cat === 'All' ? activeHabits.length : activeHabits.filter(h => h.category === cat).length;
+      btn.textContent = `${baseLabel} (${count})`;
+    });
+  }
+
   function renderHabits() {
     const day = peekDayRecord(selectedDate);
     el.habitList.innerHTML = '';
 
     const activeHabits = getActiveHabits();
+    updateCategoryPillCounts(activeHabits);
     const filteredHabits = activeHabitFilter === 'All'
       ? activeHabits
       : activeHabits.filter(h => h.category === activeHabitFilter);
@@ -1150,6 +1527,9 @@
 
       const infoObj = getHabitDisplayInfo(habit);
       const doneTotal = allDates.filter(d => state.days[d]?.habits?.[habit.id]?.completed).length;
+      const curStreak = getHabitStreak(habit.id);
+      const isDefault = DEFAULT_HABITS.some(dh => dh.id === habit.id) && !habit.customized;
+      const hasNote = Boolean(entry.value && String(entry.value).trim());
 
       const left = document.createElement('div');
       left.className = 'habit-left';
@@ -1172,8 +1552,10 @@
         <span class="habit-title">${escapeHtml(infoObj.name)}</span>
         <div class="habit-meta">
           <span class="cat-badge">${escapeHtml(infoObj.cat)}</span>
+          <span class="habit-custom-badge">${isDefault ? t('defaultBadge') : t('customBadge')}</span>
           <span>${t('targetPrefix')} ${escapeHtml(infoObj.target)}</span>
-          <span class="habit-streak-badge">${doneTotal}d</span>
+          <span class="habit-streak-badge">${doneTotal}d${curStreak > 0 ? ` • 🔥${curStreak}d` : ''}</span>
+          ${hasNote ? `<span class="habit-note-badge">${t('hasNoteBadge')}</span>` : ''}
         </div>
       `;
 
@@ -1217,6 +1599,9 @@
       delBtn.addEventListener('click', () => {
         const msg = t('confirmDeleteHabit').replace('{name}', infoObj.name);
         if (!window.confirm(msg)) return;
+        if (editingHabitId === habit.id) {
+          closeHabitForm();
+        }
         const hasHistory = Object.values(state.days).some(d => d?.habits?.[habit.id]);
         if (hasHistory) {
           habit.archived = true;
@@ -1228,7 +1613,36 @@
         showToast(t('toastRemovedHabit').replace('{name}', infoObj.name));
       });
 
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'btn-reorder-habit';
+      upBtn.title = t('moveUpTitle');
+      upBtn.innerHTML = '&#9650;';
+      const fullIdx = state.habits.findIndex(h => h.id === habit.id);
+      upBtn.disabled = fullIdx <= 0;
+      upBtn.addEventListener('click', () => {
+        if (fullIdx <= 0) return;
+        [state.habits[fullIdx - 1], state.habits[fullIdx]] = [state.habits[fullIdx], state.habits[fullIdx - 1]];
+        renderHabits();
+        commitEntry();
+      });
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'btn-reorder-habit';
+      downBtn.title = t('moveDownTitle');
+      downBtn.innerHTML = '&#9660;';
+      downBtn.disabled = fullIdx < 0 || fullIdx >= state.habits.length - 1;
+      downBtn.addEventListener('click', () => {
+        if (fullIdx < 0 || fullIdx >= state.habits.length - 1) return;
+        [state.habits[fullIdx], state.habits[fullIdx + 1]] = [state.habits[fullIdx + 1], state.habits[fullIdx]];
+        renderHabits();
+        commitEntry();
+      });
+
       right.appendChild(valInput);
+      right.appendChild(upBtn);
+      right.appendChild(downBtn);
       right.appendChild(editBtn);
       right.appendChild(delBtn);
 
@@ -1270,6 +1684,10 @@
     el.journalGratitude.value = day.journal.gratitude || '';
     el.journalReflection.value = day.journal.reflection || '';
     el.journalDua.value = day.journal.dua || '';
+    el.gratitudeCount.textContent = `${(day.journal.gratitude || '').length}/500`;
+    el.reflectionCount.textContent = `${(day.journal.reflection || '').length}/500`;
+    el.duaCount.textContent = `${(day.journal.dua || '').length}/500`;
+    renderJournalPrompt();
   }
 
   function renderSummaryStrip() {
@@ -1375,9 +1793,11 @@
       rangeDates.push(shiftDate(getTodayISO(), -i));
     }
 
+    const todayStr = getTodayISO();
     let html = `<table class="heatmap-table"><thead><tr><th>${t('prayerCol')}</th>`;
     rangeDates.forEach(d => {
-      html += `<th><button type="button" class="heatmap-date-btn" data-jump-date="${d}" title="${d}">${d.slice(5)}</button></th>`;
+      const isTodayCls = d === todayStr ? ' is-today' : '';
+      html += `<th><button type="button" class="heatmap-date-btn${isTodayCls}" data-jump-date="${d}" title="${d}">${d.slice(5)}</button></th>`;
     });
     html += `</tr></thead><tbody>`;
 
@@ -1439,29 +1859,145 @@
       });
     }
 
-    // Habit consistency
+    // Weekly Comparison & Callout (I15, I20)
+    const calcWeekRates = (offsetStart, offsetEnd) => {
+      let sTotal = 0, sOn = 0, hTotal = 0, hDone = 0;
+      const activeH = getActiveHabits();
+      for (let i = offsetStart; i <= offsetEnd; i++) {
+        const dStr = shiftDate(todayStr, -i);
+        const dObj = state.days[dStr];
+        if (!dObj) continue;
+        PRAYERS.forEach(p => {
+          const st = dObj.salah?.[p.key];
+          if (st && st !== 'Not Logged') {
+            sTotal++;
+            if (st === 'On Time' || st === 'Jamaah') sOn++;
+          }
+        });
+        activeH.forEach(h => {
+          hTotal++;
+          if (dObj.habits?.[h.id]?.completed) hDone++;
+        });
+      }
+      return {
+        salahPct: sTotal ? Math.round((sOn / sTotal) * 100) : 0,
+        habitPct: hTotal ? Math.round((hDone / hTotal) * 100) : 0
+      };
+    };
+    const thisWk = calcWeekRates(0, 6);
+    const lastWk = calcWeekRates(7, 13);
+    el.weeklyComparisonGrid.innerHTML = `
+      <div class="mini-stat-box"><strong>${thisWk.salahPct}%</strong><span>${t('thisWeekSalah')}</span></div>
+      <div class="mini-stat-box"><strong>${lastWk.salahPct}%</strong><span>${t('lastWeekSalah')}</span></div>
+      <div class="mini-stat-box"><strong>${thisWk.habitPct}%</strong><span>${t('thisWeekHabits')}</span></div>
+      <div class="mini-stat-box"><strong>${lastWk.habitPct}%</strong><span>${t('lastWeekHabits')}</span></div>
+    `;
+
+    // 30-Day Trend Chart (I19)
+    let trendHtml = '';
+    for (let i = 29; i >= 0; i--) {
+      const dStr = shiftDate(todayStr, -i);
+      const count = state.days[dStr] ? countSalahCompleted(state.days[dStr].salah) : 0;
+      const hPct = Math.max(4, Math.round((count / 5) * 100));
+      trendHtml += `<div class="trend-bar-col" title="${dStr}: ${count}/5"><div class="trend-bar-fill${count === 0 ? ' empty' : ''}" style="height:${count === 0 ? 6 : hPct}%"></div></div>`;
+    }
+    el.scoreTrendChart.innerHTML = trendHtml;
+
+    // Sunnah & Nafl Summary (I16)
+    const naflCounts = { sunnah: 0, witr: 0, tahajjud: 0, duha: 0 };
+    dates.forEach(d => {
+      const s = state.days[d]?.salah || {};
+      if (s.sunnah) naflCounts.sunnah++;
+      if (s.witr) naflCounts.witr++;
+      if (s.tahajjud) naflCounts.tahajjud++;
+      if (s.duha) naflCounts.duha++;
+    });
+    el.naflSummaryGrid.innerHTML = `
+      <div class="mini-stat-box"><strong>${naflCounts.sunnah}</strong><span>${t('naflSunnah')}</span></div>
+      <div class="mini-stat-box"><strong>${naflCounts.witr}</strong><span>${t('naflWitr')}</span></div>
+      <div class="mini-stat-box"><strong>${naflCounts.tahajjud}</strong><span>${t('naflTahajjud')}</span></div>
+      <div class="mini-stat-box"><strong>${naflCounts.duha}</strong><span>${t('naflDuha')}</span></div>
+    `;
+
+    // Mood Distribution (I17)
+    const moodCounts = {};
+    let totalMoods = 0;
+    dates.forEach(d => {
+      const m = state.days[d]?.journal?.mood;
+      if (m) {
+        moodCounts[m] = (moodCounts[m] || 0) + 1;
+        totalMoods++;
+      }
+    });
+    el.moodDistributionList.innerHTML = '';
+    if (totalMoods === 0) {
+      el.moodDistributionList.innerHTML = `<p class="card-desc">${t('noAnalyticsYet')}</p>`;
+    } else {
+      Object.entries(moodCounts).sort((a, b) => b[1] - a[1]).forEach(([mood, cnt]) => {
+        const pct = Math.round((cnt / totalMoods) * 100);
+        const label = t(`mood${mood}`) || mood;
+        const row = document.createElement('div');
+        row.className = 'habit-bar-row';
+        row.innerHTML = `
+          <div class="habit-bar-head"><span>${escapeHtml(label)}</span><span>${cnt} (${pct}%)</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        `;
+        el.moodDistributionList.appendChild(row);
+      });
+    }
+
+    // Habit consistency (B1, B8, I20)
     el.habitAnalyticsList.innerHTML = '';
     const totalDays = Math.max(dates.length, 1);
-    state.habits.forEach(h => {
+    const visibleHabits = state.habits.filter(h => {
       const doneCount = dates.filter(d => state.days[d]?.habits?.[h.id]?.completed).length;
-      if (h.archived && doneCount === 0) return;
-      const pct = dates.length ? Math.round((doneCount / totalDays) * 100) : 0;
-      const defHabit = I18N[getLang()].defaultHabits[h.id];
-      const displayName = defHabit ? defHabit.name : h.name;
-      const displayCat = CAT_KEY_MAP[h.category] ? t(CAT_KEY_MAP[h.category]) : h.category;
-      const row = document.createElement('div');
-      row.className = 'habit-bar-row';
-      row.innerHTML = `
-        <div class="habit-bar-head">
-          <span>${escapeHtml(displayName)} <small class="cat-badge">${escapeHtml(displayCat)}</small></span>
-          <span>${doneCount} / ${dates.length} ${t('daysUnit')} (${pct}%)</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width: ${pct}%"></div>
-        </div>
-      `;
-      el.habitAnalyticsList.appendChild(row);
+      return !(h.archived && doneCount === 0);
     });
+
+    if (dates.length === 0 || visibleHabits.length === 0) {
+      el.habitAnalyticsList.innerHTML = `<p class="card-desc">${t('noAnalyticsYet')}</p>`;
+      el.analyticsCallout.innerHTML = t('noAnalyticsYet');
+    } else {
+      let bestHabit = null;
+      visibleHabits.forEach(h => {
+        const doneCount = dates.filter(d => state.days[d]?.habits?.[h.id]?.completed).length;
+        const pct = Math.round((doneCount / totalDays) * 100);
+        const infoObj = getHabitDisplayInfo(h);
+        if (!bestHabit || doneCount > bestHabit.doneCount) {
+          bestHabit = { name: infoObj.name, doneCount, pct };
+        }
+        const row = document.createElement('div');
+        row.className = 'habit-bar-row';
+        row.innerHTML = `
+          <div class="habit-bar-head">
+            <span>${escapeHtml(infoObj.name)} <small class="cat-badge">${escapeHtml(infoObj.cat)}</small></span>
+            <span>${doneCount} / ${dates.length} ${t('daysUnit')} (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        `;
+        el.habitAnalyticsList.appendChild(row);
+      });
+
+      // Focus prayer & top habit callout
+      let lowestPrayer = null;
+      PRAYERS.forEach(p => {
+        let logged = 0, onTime = 0;
+        dates.forEach(d => {
+          const st = state.days[d]?.salah?.[p.key];
+          if (st && st !== 'Not Logged') {
+            logged++;
+            if (st === 'On Time' || st === 'Jamaah') onTime++;
+          }
+        });
+        const pct = logged ? Math.round((onTime / logged) * 100) : 0;
+        if (!lowestPrayer || pct < lowestPrayer.pct) {
+          lowestPrayer = { name: I18N[getLang()].prayers[p.key] || p.key, pct };
+        }
+      });
+      el.analyticsCallout.innerHTML = `<strong>${t('topHabitLabel')}</strong> ${escapeHtml(bestHabit?.name || '-')} (${bestHabit?.pct || 0}%) &bull; <strong>${t('focusPrayerLabel')}</strong> ${escapeHtml(lowestPrayer?.name || '-')} (${lowestPrayer?.pct || 0}%)`;
+    }
   }
 
   // --- Excel Data Builders ---
@@ -1552,12 +2088,21 @@
 
   function getFilteredPreviewRows() {
     const sheets = buildSheetRows(false);
-    const allRows = sheets[activeExcelSheet] || [];
+    let allRows = sheets[activeExcelSheet] || [];
     const q = (el.excelSearchInput?.value || '').trim().toLowerCase();
-    if (!q) return allRows;
-    return allRows.filter(row =>
-      Object.values(row).some(v => String(v ?? '').toLowerCase().includes(q))
-    );
+    if (q) {
+      allRows = allRows.filter(row =>
+        Object.values(row).some(v => String(v ?? '').toLowerCase().includes(q))
+      );
+    }
+    if (excelSortCol && allRows.length && excelSortCol in allRows[0]) {
+      allRows = [...allRows].sort((a, b) => {
+        const av = String(a[excelSortCol] ?? '');
+        const bv = String(b[excelSortCol] ?? '');
+        return excelSortDir === 'asc' ? av.localeCompare(bv, undefined, { numeric: true }) : bv.localeCompare(av, undefined, { numeric: true });
+      });
+    }
+    return allRows;
   }
 
   function renderExcelPreview() {
@@ -1566,15 +2111,29 @@
 
     if (rows.length === 0) {
       el.excelPreviewTable.innerHTML = `<p style="padding: 20px; margin: 0; color: var(--text-muted);">${t('noPreviewRows').replace('{sheet}', escapeHtml(activeExcelSheet))}</p>`;
+      el.excelPagination.classList.add('hidden');
       return;
     }
 
+    const pageSize = 50;
+    const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+    if (excelPage > totalPages) excelPage = totalPages;
+    const pagedRows = excelShowAll ? rows : rows.slice((excelPage - 1) * pageSize, excelPage * pageSize);
+
+    el.excelPagination.classList.toggle('hidden', rows.length <= pageSize);
+    el.excelPageInfo.textContent = t('pageLabel').replace('{p}', excelPage).replace('{total}', totalPages);
+    el.btnPrevPage.disabled = excelPage <= 1 || excelShowAll;
+    el.btnNextPage.disabled = excelPage >= totalPages || excelShowAll;
+
     const headers = Object.keys(rows[0]);
     let html = `<table class="excel-table"><thead><tr>`;
-    headers.forEach(h => { html += `<th>${escapeHtml(h)}</th>`; });
+    headers.forEach(h => {
+      const indicator = excelSortCol === h ? (excelSortDir === 'asc' ? ' ▲' : ' ▼') : '';
+      html += `<th class="sortable" data-sort-col="${escapeHtml(h)}">${escapeHtml(h)}${indicator}</th>`;
+    });
     html += `</tr></thead><tbody>`;
 
-    rows.forEach(r => {
+    pagedRows.forEach(r => {
       html += `<tr>`;
       headers.forEach(h => {
         html += `<td title="${escapeHtml(String(r[h]))}">${escapeHtml(String(r[h]))}</td>`;
@@ -1584,6 +2143,18 @@
 
     html += `</tbody></table>`;
     el.excelPreviewTable.innerHTML = html;
+    el.excelPreviewTable.querySelectorAll('th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.dataset.sortCol;
+        if (excelSortCol === col) {
+          excelSortDir = excelSortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          excelSortCol = col;
+          excelSortDir = 'asc';
+        }
+        renderExcelPreview();
+      });
+    });
   }
 
   function exportActiveSheetCsv() {
@@ -1681,7 +2252,7 @@
 
     try {
       const handle = await window.showSaveFilePicker({
-        suggestedName: 'salah-personal-tracker.xlsx',
+        suggestedName: 'master-cottage-salah-tracker.xlsx',
         types: [{
           description: 'Excel Workbook',
           accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] }
@@ -1828,6 +2399,20 @@
 
     const wb = window.XLSX.read(buf, { type: 'array' });
     const VALID_SALAH_STATUSES = new Set([...PRAYER_STATUSES, 'Not Logged']);
+    const isReplace = el.importModeSelect?.value === 'replace';
+    if (isReplace) {
+      state.days = {};
+    }
+
+    const hashSlug = (str) => {
+      const ascii = str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      if (ascii) return `h_${ascii}`;
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+      }
+      return `h_u_${Math.abs(h).toString(36)}`;
+    };
 
     if (wb.Sheets['Salah_Log']) {
       const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Salah_Log']);
@@ -1854,15 +2439,20 @@
         const habitName = unsanitizeExcelCell(String(r.Habit_Name ?? '')).trim();
         if (!dateStr || !habitName) return;
         const day = getDayRecord(dateStr);
-        const hid = r.Habit_ID ? String(r.Habit_ID).trim() : ('h_' + habitName.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
-        if (!state.habits.some(h => h.id === hid)) {
+        const hid = r.Habit_ID ? String(r.Habit_ID).trim() : hashSlug(habitName);
+        const existingHabit = state.habits.find(h => h.id === hid);
+        const rawCat = r.Category ? unsanitizeExcelCell(String(r.Category)).trim() : 'Spiritual';
+        const validCat = CAT_KEY_MAP[rawCat] ? rawCat : 'Spiritual';
+        if (!existingHabit) {
           state.habits.push({
             id: hid,
             name: habitName,
-            category: r.Category ? unsanitizeExcelCell(String(r.Category)).trim() : 'Spiritual',
+            category: validCat,
             target: r.Target ? unsanitizeExcelCell(String(r.Target)).trim() : 'Daily',
             archived: false
           });
+        } else if (existingHabit.archived) {
+          existingHabit.archived = false;
         }
         day.habits[hid] = {
           completed: r.Completed === 'Yes',
@@ -1954,9 +2544,20 @@
   // --- PWA Service Worker ---
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
-      navigator.serviceWorker.register('./sw.js').catch((err) => {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              el.swUpdateBanner.classList.remove('hidden');
+            }
+          });
+        });
+      }).catch((err) => {
         console.warn('Service Worker registration skipped:', err);
       });
+      el.btnReloadUpdate?.addEventListener('click', () => window.location.reload());
     }
   }
 
@@ -1982,9 +2583,11 @@
       if (!parsed || typeof parsed !== 'object' || typeof parsed.days !== 'object') {
         throw new Error('Invalid backup structure');
       }
+      const isReplace = el.importModeSelect?.value === 'replace';
+      const incomingDays = normalizeDays(parsed.days);
       state = {
-        habits: normalizeHabits(parsed.habits),
-        days: normalizeDays(parsed.days),
+        habits: isReplace ? normalizeHabits(parsed.habits) : normalizeHabits([...(state.habits || []), ...(parsed.habits || [])].filter((h, idx, arr) => h && h.id && arr.findIndex(x => x.id === h.id) === idx)),
+        days: isReplace ? incomingDays : { ...state.days, ...incomingDays },
         settings: { ...state.settings, ...(parsed.settings || {}) },
         lastSyncedAt: parsed.lastSyncedAt || null
       };
@@ -2015,7 +2618,7 @@
     needsReconnectHandle = false;
     await clearHandleFromIDB();
     state = {
-      habits: [...DEFAULT_HABITS],
+      habits: DEFAULT_HABITS.map(h => ({ ...h })),
       days: {},
       settings: {
         theme: state.settings.theme || 'light',
@@ -2193,13 +2796,23 @@
   }
 
   // --- Utilities ---
-  function showToast(msg) {
-    el.toast.textContent = msg;
+  function showToast(msg, undoCallback = null) {
+    el.toastMsg.textContent = msg;
+    if (typeof undoCallback === 'function') {
+      el.toastUndoBtn.classList.remove('hidden');
+      el.toastUndoBtn.onclick = () => {
+        el.toast.classList.remove('show');
+        undoCallback();
+      };
+    } else {
+      el.toastUndoBtn.classList.add('hidden');
+      el.toastUndoBtn.onclick = null;
+    }
     el.toast.classList.remove('show');
     void el.toast.offsetWidth;
     el.toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2800);
+    toastTimer = setTimeout(() => el.toast.classList.remove('show'), undoCallback ? 5000 : 2800);
   }
 
   function escapeHtml(str) {
