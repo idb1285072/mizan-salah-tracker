@@ -758,6 +758,16 @@
     return `${ny}-${nm}-${nd}`;
   }
 
+  function formatHijriParts(hy, hm, hd) {
+    const enMonths = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Awwal', 'Jumada al-Akhirah', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah'];
+    const bnMonths = ['মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জুমাদাল উলা', 'জুমাদাল আখিরাহ', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
+    if (getLang() === 'bn') {
+      const toBnDigits = (num) => String(num).replace(/\d/g, ch => '০১২৩৪৫৬৭৮৯'[ch]);
+      return `${toBnDigits(hd)} ${bnMonths[hm - 1] || ''} ${toBnDigits(hy)} হিজরি`;
+    }
+    return `${hd} ${enMonths[hm - 1] || ''} ${hy} AH`;
+  }
+
   function gregorianToHijriFallback(y, m, d) {
     const jd = Math.floor((1461 * (y + 4800 + Math.floor((m - 14) / 12))) / 4)
       + Math.floor((367 * (m - 2 - 12 * Math.floor((m - 14) / 12))) / 12)
@@ -773,32 +783,29 @@
     const hm = Math.floor((24 * l) / 709);
     const hd = l - Math.floor((709 * hm) / 24);
     const hy = 30 * n + j - 30;
-    const enMonths = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Awwal', 'Jumada al-Akhirah', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah'];
-    const bnMonths = ['মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জুমাদাল উলা', 'জুমাদাল আখিরাহ', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
-    if (getLang() === 'bn') {
-      const toBnDigits = (num) => String(num).replace(/\d/g, ch => '০১২৩৪৫৬৭৮৯'[ch]);
-      return `${toBnDigits(hd)} ${bnMonths[hm - 1] || ''} ${toBnDigits(hy)} হিজরি`;
-    }
-    return `${enMonths[hm - 1] || ''} ${hd}, ${hy} AH`;
+    return formatHijriParts(hy, hm, hd);
   }
 
   function formatHijri(dateStr) {
     if (!isValidISODate(dateStr)) return '';
     const [y, m, d] = dateStr.split('-').map(Number);
     const dt = new Date(y, m - 1, d, 12, 0, 0);
-    const candidates = getLang() === 'bn'
-      ? ['bn-BD-u-ca-islamic-umalqura', 'bn-u-ca-islamic-umalqura', 'bn-u-ca-islamic']
-      : ['en-u-ca-islamic-umalqura', 'en-TN-u-ca-islamic-umalqura', 'en-u-ca-islamic'];
+    const candidates = ['en-u-ca-islamic-umalqura', 'en-TN-u-ca-islamic-umalqura', 'en-u-ca-islamic'];
     for (const loc of candidates) {
       try {
         const fmt = new Intl.DateTimeFormat(loc, {
           day: 'numeric',
-          month: 'long',
+          month: 'numeric',
           year: 'numeric'
         });
         const cal = fmt.resolvedOptions()?.calendar || '';
-        if (cal.startsWith('islamic')) {
-          return fmt.format(dt);
+        if (!cal.startsWith('islamic')) continue;
+        const parts = fmt.formatToParts(dt);
+        const hy = parseInt(parts.find(p => p.type === 'year')?.value || '', 10);
+        const hm = parseInt(parts.find(p => p.type === 'month')?.value || '', 10);
+        const hd = parseInt(parts.find(p => p.type === 'day')?.value || '', 10);
+        if (hy >= 1300 && hy <= 1600 && hm >= 1 && hm <= 12 && hd >= 1 && hd <= 30) {
+          return formatHijriParts(hy, hm, hd);
         }
       } catch {
         // try next locale
