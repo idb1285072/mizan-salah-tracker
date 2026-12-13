@@ -869,6 +869,24 @@ button, input, select, textarea, label {
   color: var(--text);
 }
 
+.btn-edit-habit {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  min-width: 34px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+}
+
+.btn-edit-habit:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
 .btn-delete-habit {
   border: none;
   background: transparent;
@@ -993,7 +1011,10 @@ button, input, select, textarea, label {
   font-weight: 600;
   position: sticky;
   left: 0;
+  z-index: 2;
   background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+  box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.12);
 }
 
 .heat-cell {
