@@ -133,10 +133,12 @@
           <div class="stat-pill">
             <span class="stat-label" data-i18n="statTodaySalah">Today's Salah</span>
             <span class="stat-value" id="todaySalahScore">0 / 5</span>
+            <div class="mini-progress"><div class="mini-progress-fill" id="todaySalahBar"></div></div>
           </div>
           <div class="stat-pill">
             <span class="stat-label" data-i18n="statHabitsDone">Habits Done</span>
             <span class="stat-value" id="todayHabitsScore">0 / 0</span>
+            <div class="mini-progress"><div class="mini-progress-fill" id="todayHabitsBar"></div></div>
           </div>
           <div class="stat-pill">
             <span class="stat-label" data-i18n="statCurrentStreak">Current Streak</span>
@@ -156,7 +158,11 @@
                 <h2 data-i18n="dailySalahTitle">Daily Salah</h2>
                 <p class="card-desc" data-i18n="dailySalahDesc">Tap your prayer status. Changes save &amp; sync to Excel immediately.</p>
               </div>
-              <span class="badge badge-emerald" id="salahDayBadge">0%</span>
+              <div class="header-right-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btnMarkAllOnTime" data-i18n="btnMarkAllOnTime">All On Time</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearSalahDay" data-i18n="btnClearDay">Clear</button>
+                <span class="badge badge-emerald" id="salahDayBadge">0%</span>
+              </div>
             </div>
 
             <div class="salah-list" id="salahList">
@@ -218,14 +224,28 @@
               <div class="form-row">
                 <input type="text" id="newHabitTarget" class="text-input" data-i18n-placeholder="newHabitTargetPlaceholder" placeholder="Daily target (e.g., 20 min, 4 pages)" />
                 <div class="form-actions">
-                  <button type="submit" class="btn btn-primary btn-sm" data-i18n="btnSaveHabit">Save Habit</button>
+                  <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitHabit" data-i18n="btnSaveHabit">Save Habit</button>
                   <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAddHabit" data-i18n="btnCancel">Cancel</button>
                 </div>
               </div>
             </form>
 
+            <div class="filter-pills" id="habitFilterPills" role="group" aria-label="Filter habits by category">
+              <button type="button" class="filter-pill active" data-cat="All" data-i18n="catAll">All</button>
+              <button type="button" class="filter-pill" data-cat="Spiritual" data-i18n="catSpiritual">Spiritual</button>
+              <button type="button" class="filter-pill" data-cat="Knowledge" data-i18n="catKnowledge">Knowledge</button>
+              <button type="button" class="filter-pill" data-cat="Health" data-i18n="catHealth">Health</button>
+              <button type="button" class="filter-pill" data-cat="Character" data-i18n="catCharacter">Character</button>
+              <button type="button" class="filter-pill" data-cat="Productivity" data-i18n="catProductivity">Productivity</button>
+            </div>
+
             <div class="habit-list" id="habitList">
               <!-- Populated by app.js -->
+            </div>
+
+            <div class="archived-habits-wrap hidden" id="archivedHabitsWrap">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleArchived" data-i18n="showArchived">Archived Habits</button>
+              <div class="archived-list hidden" id="archivedHabitsList"></div>
             </div>
           </div>
         </div>
@@ -287,18 +307,37 @@
         <div class="card mt-20">
           <div class="card-header">
             <div>
-              <h2 data-i18n="heatmapTitle">Last 14 Days — Salah Overview</h2>
-              <p class="card-desc" data-i18n="heatmapDesc">Visual history of your 5 daily prayers across the past two weeks.</p>
+              <h2 data-i18n="heatmapTitle">Salah Overview</h2>
+              <p class="card-desc" data-i18n="heatmapDesc">Visual history of your 5 daily prayers. Tap any date to edit.</p>
             </div>
-            <div class="legend">
-              <span class="legend-item"><i class="dot dot-jamaah"></i> <span data-i18n="statusJamaah">Jamaah</span></span>
-              <span class="legend-item"><i class="dot dot-ontime"></i> <span data-i18n="statusOnTime">On Time</span></span>
-              <span class="legend-item"><i class="dot dot-qada"></i> <span data-i18n="statusQada">Qada</span></span>
-              <span class="legend-item"><i class="dot dot-missed"></i> <span data-i18n="statusMissed">Missed</span></span>
-              <span class="legend-item"><i class="dot dot-none"></i> <span data-i18n="statusNotLogged">Not Logged</span></span>
+            <div class="header-right-actions">
+              <div class="range-pills" id="heatmapRange">
+                <button type="button" class="btn btn-sm btn-outline" data-days="7">7d</button>
+                <button type="button" class="btn btn-sm btn-primary" data-days="14">14d</button>
+                <button type="button" class="btn btn-sm btn-outline" data-days="30">30d</button>
+              </div>
             </div>
           </div>
+          <div class="legend mb-12">
+            <span class="legend-item"><i class="dot dot-jamaah"></i> <span data-i18n="statusJamaah">Jamaah</span></span>
+            <span class="legend-item"><i class="dot dot-ontime"></i> <span data-i18n="statusOnTime">On Time</span></span>
+            <span class="legend-item"><i class="dot dot-qada"></i> <span data-i18n="statusQada">Qada</span></span>
+            <span class="legend-item"><i class="dot dot-missed"></i> <span data-i18n="statusMissed">Missed</span></span>
+            <span class="legend-item"><i class="dot dot-none"></i> <span data-i18n="statusNotLogged">Not Logged</span></span>
+          </div>
           <div class="heatmap-wrapper" id="salahHeatmap">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="card-header">
+            <div>
+              <h2 data-i18n="prayerBreakdownTitle">Prayer-by-Prayer Consistency</h2>
+              <p class="card-desc" data-i18n="prayerBreakdownDesc">On-time &amp; Jamaah rate for each of the 5 daily prayers.</p>
+            </div>
+          </div>
+          <div class="habit-analytics-list" id="prayerBreakdownList">
             <!-- Populated by app.js -->
           </div>
         </div>
@@ -328,6 +367,15 @@
               <button class="btn btn-sm btn-primary" data-sheet="Salah_Log">Salah_Log</button>
               <button class="btn btn-sm btn-outline" data-sheet="Personal_Improvement">Personal_Improvement</button>
               <button class="btn btn-sm btn-outline" data-sheet="Daily_Journal">Daily_Journal</button>
+              <button class="btn btn-sm btn-outline" data-sheet="Summary">Summary</button>
+            </div>
+          </div>
+
+          <div class="preview-toolbar">
+            <input type="search" id="excelSearchInput" class="text-input search-input" data-i18n-placeholder="excelSearchPlaceholder" placeholder="Filter rows by date or text..." />
+            <div class="header-right-actions">
+              <span class="badge badge-emerald" id="excelRowCount">0 rows</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv" data-i18n="btnExportCsv">Export CSV</button>
             </div>
           </div>
 
@@ -346,7 +394,13 @@
 
     <footer class="app-footer">
       <div class="footer-inner">
-        <span class="footer-note" data-i18n="footerNote">Master Cottage Salah Tracker — 100% local &amp; private. No data ever leaves your device.</span>
+        <div class="footer-meta">
+          <span class="footer-note" data-i18n="footerNote">Master Cottage Salah Tracker — 100% local &amp; private. No data ever leaves your device.</span>
+          <div class="footer-badges">
+            <span class="storage-stats" id="storageStats"></span>
+            <span class="net-pill" id="networkStatusPill">Online</span>
+          </div>
+        </div>
         <div class="footer-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="btnBackupJson" data-i18n="btnBackupJson">Backup JSON</button>
           <label class="btn btn-ghost btn-sm" for="inputRestoreJson">
