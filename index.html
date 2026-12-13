@@ -79,6 +79,8 @@
 
           <button class="btn btn-ghost btn-icon" id="btnShortcutsHelp" title="Keyboard shortcuts &amp; tips" aria-label="Keyboard shortcuts">?</button>
 
+          <button class="btn btn-ghost btn-icon" id="btnOpenSettings" title="Display &amp; Accessibility Settings" aria-label="Settings">&#9881;</button>
+
           <button class="btn btn-ghost btn-icon" id="btnThemeToggle" title="Toggle dark/light theme" aria-label="Toggle theme">
             <svg id="iconSun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -176,6 +178,28 @@
           </div>
         </div>
 
+        <!-- Prayer Times & Next Prayer Countdown Bar (I4) -->
+        <div class="prayer-times-bar" id="prayerTimesBar">
+          <div class="prayer-times-summary">
+            <span class="next-prayer-dot" aria-hidden="true"></span>
+            <span class="next-prayer-text" id="nextPrayerText">Next: Fajr — 05:00</span>
+          </div>
+          <div class="prayer-times-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnTogglePrayerReminder" aria-pressed="false" data-i18n="btnRemindersOff">Reminders: Off</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnTogglePrayerTimes" aria-expanded="false" aria-controls="prayerTimesPanel" data-i18n="btnEditTimes">Times</button>
+          </div>
+        </div>
+        <div class="prayer-times-panel hidden" id="prayerTimesPanel">
+          <div class="prayer-times-grid" id="prayerTimesGrid">
+            <label class="prayer-time-field"><span data-i18n="prayerFajr">Fajr</span><input type="time" data-prayer-time="Fajr" /></label>
+            <label class="prayer-time-field"><span data-i18n="prayerDhuhr">Dhuhr</span><input type="time" data-prayer-time="Dhuhr" /></label>
+            <label class="prayer-time-field"><span data-prayer-time="AsrLabel" data-i18n="prayerAsr">Asr</span><input type="time" data-prayer-time="Asr" /></label>
+            <label class="prayer-time-field"><span data-i18n="prayerMaghrib">Maghrib</span><input type="time" data-prayer-time="Maghrib" /></label>
+            <label class="prayer-time-field"><span data-i18n="prayerIsha">Isha</span><input type="time" data-prayer-time="Isha" /></label>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetPrayerTimes" data-i18n="btnResetTimes">Reset Times</button>
+        </div>
+
         <div class="grid-two-col">
           <!-- Left Column: Salah Tracker -->
           <div class="card">
@@ -186,8 +210,10 @@
               </div>
               <div class="header-right-actions">
                 <span class="salah-breakdown-pill" id="salahBreakdownPill"></span>
+                <button type="button" class="qaza-backlog-badge hidden" id="qazaBacklogBadge" title=""></button>
                 <button type="button" class="btn btn-outline btn-sm" id="btnMarkAllOnTime" data-i18n="btnMarkAllOnTime">All On Time</button>
                 <button type="button" class="btn btn-outline btn-sm" id="btnMarkRemainingJamaah" data-i18n="btnMarkRemainingJamaah">+ Jamaah</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnCopyYesterdaySalah" data-i18n="btnCopyYesterdaySalah">Copy Yesterday</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="btnClearSalahDay" data-i18n="btnClearDay">Clear</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="btnPrintToday" data-i18n="btnPrint">Print</button>
                 <span class="badge badge-emerald" id="salahDayBadge">0%</span>
@@ -201,31 +227,42 @@
             <div class="divider"></div>
 
             <div class="nafl-section">
-              <h3 class="sub-heading" data-i18n="naflHeading">Sunnah &amp; Voluntary Prayers</h3>
-              <div class="nafl-grid">
-                <label class="nafl-chip">
-                  <input type="checkbox" id="chkSunnah" />
-                  <span data-i18n="naflSunnah">Sunnah Rawatib</span>
-                </label>
-                <label class="nafl-chip">
-                  <input type="checkbox" id="chkWitr" />
-                  <span data-i18n="naflWitr">Witr</span>
-                </label>
-                <label class="nafl-chip">
-                  <input type="checkbox" id="chkTahajjud" />
-                  <span data-i18n="naflTahajjud">Tahajjud</span>
-                </label>
-                <label class="nafl-chip">
-                  <input type="checkbox" id="chkDuha" />
-                  <span data-i18n="naflDuha">Duha</span>
-                </label>
+              <button type="button" class="nafl-toggle-btn" id="btnToggleNafl" aria-expanded="true" aria-controls="naflGridWrap">
+                <span class="nafl-toggle-left">
+                  <span class="sub-heading" data-i18n="naflHeading">Sunnah &amp; Voluntary Prayers</span>
+                  <span class="nafl-count-badge" id="naflCountBadge">0/4</span>
+                </span>
+                <span class="nafl-chevron" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="nafl-grid-wrap" id="naflGridWrap">
+                <div class="nafl-grid">
+                  <label class="nafl-chip">
+                    <input type="checkbox" id="chkSunnah" />
+                    <span data-i18n="naflSunnah">Sunnah Rawatib</span>
+                  </label>
+                  <label class="nafl-chip">
+                    <input type="checkbox" id="chkWitr" />
+                    <span data-i18n="naflWitr">Witr</span>
+                  </label>
+                  <label class="nafl-chip">
+                    <input type="checkbox" id="chkTahajjud" />
+                    <span data-i18n="naflTahajjud">Tahajjud</span>
+                  </label>
+                  <label class="nafl-chip">
+                    <input type="checkbox" id="chkDuha" />
+                    <span data-i18n="naflDuha">Duha</span>
+                  </label>
+                </div>
               </div>
             </div>
 
             <div class="field-group mt-16">
               <div class="field-label-row">
                 <label for="salahNotes" class="field-label" data-i18n="salahNotesLabel">Prayer Focus / Khushu Note</label>
-                <span class="char-count" id="salahNotesCount">0/200</span>
+                <div class="field-meta-right">
+                  <span class="save-indicator" id="salahSaveStatus" aria-live="polite"></span>
+                  <span class="char-count" id="salahNotesCount">0/200</span>
+                </div>
               </div>
               <input type="text" id="salahNotes" maxlength="200" class="text-input" data-i18n-placeholder="salahNotesPlaceholder" placeholder="e.g., Prayed Fajr in Jamaah, focused on Surah Al-Mulk..." />
             </div>
@@ -241,7 +278,33 @@
               <div class="header-right-actions">
                 <button type="button" class="btn btn-ghost btn-sm" id="btnCopyYesterdayHabits" data-i18n="btnCopyYesterdayHabits">Copy Yesterday</button>
                 <button type="button" class="btn btn-outline btn-sm" id="btnCheckAllHabits" data-i18n="btnCheckAllHabits">Check All</button>
-                <button class="btn btn-outline btn-sm" id="btnOpenAddHabit" data-i18n="btnAddHabit">+ Add Habit</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnToggleTemplates" aria-expanded="false" aria-controls="habitTemplatesDrawer" data-i18n="btnTemplates">Templates</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnToggleBulkHabits" aria-pressed="false" data-i18n="btnBulkSelect">Select</button>
+                <button class="btn btn-outline btn-sm" id="btnOpenAddHabit" aria-expanded="false" aria-controls="addHabitForm" data-i18n="btnAddHabit">+ Add Habit</button>
+              </div>
+            </div>
+
+            <!-- Habit Template Library Drawer (I9) -->
+            <div class="habit-templates-drawer hidden" id="habitTemplatesDrawer">
+              <div class="templates-header">
+                <span class="sub-heading" data-i18n="templatesTitle">Quick Habit Templates</span>
+              </div>
+              <div class="templates-grid" id="habitTemplatesGrid"></div>
+            </div>
+
+            <!-- Bulk Habit Actions Bar (I12) -->
+            <div class="bulk-habits-bar hidden" id="bulkHabitsBar">
+              <span class="bulk-count" id="bulkSelectedCount">0 selected</span>
+              <div class="bulk-actions">
+                <select id="bulkCategorySelect" class="select-input select-sm">
+                  <option value="" data-i18n="bulkMoveCat">Move Category...</option>
+                  <option value="Spiritual" data-i18n="catSpiritual">Spiritual</option>
+                  <option value="Knowledge" data-i18n="catKnowledge">Knowledge</option>
+                  <option value="Health" data-i18n="catHealth">Health</option>
+                  <option value="Character" data-i18n="catCharacter">Character</option>
+                  <option value="Productivity" data-i18n="catProductivity">Productivity</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="btnBulkArchive" data-i18n="btnBulkArchive">Archive</button>
               </div>
             </div>
 
@@ -259,6 +322,12 @@
               </div>
               <div class="form-row">
                 <input type="text" id="newHabitTarget" class="text-input" data-i18n-placeholder="newHabitTargetPlaceholder" placeholder="Daily target (e.g., 20 min, 4 pages)" />
+                <select id="newHabitSchedule" class="select-input">
+                  <option value="daily" data-i18n="schedDaily">Every Day</option>
+                  <option value="mon_thu" data-i18n="schedMonThu">Mon &amp; Thu (Sunnah)</option>
+                  <option value="friday" data-i18n="schedFriday">Fridays Only</option>
+                  <option value="weekdays" data-i18n="schedWeekdays">Weekdays</option>
+                </select>
                 <div class="form-actions">
                   <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitHabit" data-i18n="btnSaveHabit">Save Habit</button>
                   <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAddHabit" data-i18n="btnCancel">Cancel</button>
@@ -286,7 +355,7 @@
             </div>
 
             <div class="archived-habits-wrap hidden" id="archivedHabitsWrap">
-              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleArchived" data-i18n="showArchived">Archived Habits</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleArchived" aria-expanded="false" aria-controls="archivedHabitsList" data-i18n="showArchived">Archived Habits</button>
               <div class="archived-list hidden" id="archivedHabitsList"></div>
             </div>
           </div>
@@ -299,7 +368,9 @@
               <h2 data-i18n="journalTitle">Daily Muhasabah &amp; Reflection</h2>
               <p class="card-desc" data-i18n="journalDesc">Pause to reflect on your day, express gratitude, and set a sincere intention.</p>
             </div>
-            <div class="mood-selector" id="moodSelector" role="group" aria-label="Daily Mood">
+            <div class="journal-header-right">
+              <span class="save-indicator" id="journalSaveStatus" aria-live="polite"></span>
+              <div class="mood-selector" id="moodSelector" role="group" aria-label="Daily Mood">
               <button type="button" class="mood-btn" data-mood="Peaceful" title="Peaceful" data-i18n="moodPeaceful">&#128524; Peaceful</button>
               <button type="button" class="mood-btn" data-mood="Grateful" title="Grateful" data-i18n="moodGrateful">&#129330; Grateful</button>
               <button type="button" class="mood-btn" data-mood="Focused" title="Focused" data-i18n="moodFocused">&#127919; Focused</button>
@@ -309,8 +380,15 @@
           </div>
 
           <div class="journal-prompt-bar" id="journalPromptBar">
-            <span class="prompt-text" id="journalPromptText"></span>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnNextPrompt" data-i18n="btnNextPrompt">Next Prompt</button>
+            <div class="prompt-main">
+              <span class="prompt-counter" id="journalPromptCounter">1/6</span>
+              <span class="prompt-text" id="journalPromptText"></span>
+            </div>
+            <div class="prompt-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnPrevPrompt" aria-label="Previous prompt">&#8249;</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnNextPrompt" data-i18n="btnNextPrompt">Next Prompt</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnUsePrompt" data-i18n="btnUsePrompt">Use in Reflection</button>
+            </div>
           </div>
 
           <div class="journal-grid">
@@ -341,6 +419,20 @@
 
       <!-- TAB 2: ANALYTICS & STREAKS -->
       <section class="tab-panel" id="panel-analytics">
+        <div class="print-brand-header">
+          <strong>Master Cottage Salah Tracker</strong>
+          <span id="printReportDate"></span>
+        </div>
+
+        <div class="analytics-scope-bar">
+          <span class="scope-label" data-i18n="analyticsScopeLabel">Analytics Range:</span>
+          <div class="range-pills" id="analyticsScopeRange">
+            <button type="button" class="btn btn-sm btn-outline" data-scope="30" data-i18n="scope30">Last 30 Days</button>
+            <button type="button" class="btn btn-sm btn-outline" data-scope="90" data-i18n="scope90">Last 90 Days</button>
+            <button type="button" class="btn btn-sm btn-primary" data-scope="all" data-i18n="scopeAll">All Time</button>
+          </div>
+        </div>
+
         <div class="analytics-kpis">
           <div class="card kpi-card">
             <span class="kpi-label" data-i18n="kpiDaysLogged">Days Logged</span>
@@ -371,6 +463,7 @@
                 <button type="button" class="btn btn-sm btn-outline" data-days="7">7d</button>
                 <button type="button" class="btn btn-sm btn-primary" data-days="14">14d</button>
                 <button type="button" class="btn btn-sm btn-outline" data-days="30">30d</button>
+                <button type="button" class="btn btn-sm btn-outline" data-days="90">90d</button>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="btnPrintAnalytics" data-i18n="btnPrint">Print</button>
             </div>
@@ -444,6 +537,45 @@
           </div>
         </div>
 
+        <div class="grid-two-col mt-20">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="bestWeakestTitle">Best &amp; Weakest Prayer</h2>
+                <p class="card-desc" data-i18n="bestWeakestDesc">Highest Jamaah/On-Time prayer vs. prayer needing attention.</p>
+              </div>
+            </div>
+            <div class="best-weakest-grid" id="bestWeakestPrayerCard"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="moodCorrTitle">Mood vs. Salah Score</h2>
+                <p class="card-desc" data-i18n="moodCorrDesc">Average daily Salah completed by recorded mood.</p>
+              </div>
+            </div>
+            <div class="habit-analytics-list" id="moodCorrelationList"></div>
+          </div>
+        </div>
+
+        <div class="card mt-20" id="goalChallengeCard">
+          <div class="card-header">
+            <div>
+              <h2 data-i18n="challengeTitle">30-Day Goal Challenge</h2>
+              <p class="card-desc" data-i18n="challengeDesc">Stay consistent for 30 days on your chosen spiritual milestone.</p>
+            </div>
+            <div class="header-right-actions">
+              <select id="challengeTypeSelect" class="select-input select-sm">
+                <option value="ontime5" data-i18n="chalOntime5">5/5 On-Time Salah</option>
+                <option value="fajr_jamaah" data-i18n="chalFajrJamaah">Fajr in Jamaah</option>
+                <option value="all_prayers" data-i18n="chalAll5">All 5 Prayers Logged</option>
+              </select>
+            </div>
+          </div>
+          <div class="challenge-body" id="challengeBody"></div>
+        </div>
+
         <div class="card mt-20">
           <div class="card-header">
             <div>
@@ -469,21 +601,33 @@
               <button class="btn btn-sm btn-primary" data-sheet="Salah_Log">Salah_Log</button>
               <button class="btn btn-sm btn-outline" data-sheet="Personal_Improvement">Personal_Improvement</button>
               <button class="btn btn-sm btn-outline" data-sheet="Daily_Journal">Daily_Journal</button>
+              <button class="btn btn-sm btn-outline" data-sheet="Habit_Summary">Habit_Summary</button>
               <button class="btn btn-sm btn-outline" data-sheet="Summary">Summary</button>
             </div>
           </div>
 
           <div class="preview-toolbar">
             <input type="search" id="excelSearchInput" class="text-input search-input" data-i18n-placeholder="excelSearchPlaceholder" placeholder="Filter rows by date or text..." />
+            <div class="excel-date-filters">
+              <input type="date" id="excelDateFrom" class="date-input date-input-sm" aria-label="From date" />
+              <span class="date-sep">&ndash;</span>
+              <input type="date" id="excelDateTo" class="date-input date-input-sm" aria-label="To date" />
+            </div>
             <div class="header-right-actions">
               <select id="importModeSelect" class="select-input select-sm" aria-label="Import mode">
                 <option value="merge" data-i18n="importMerge">Import: Merge</option>
                 <option value="replace" data-i18n="importReplace">Import: Replace</option>
               </select>
-              <span class="badge badge-emerald" id="excelRowCount">0 rows</span>
+              <button type="button" class="badge badge-emerald sync-detail-btn" id="excelRowCount" title="Sync &amp; Row Details">0 rows</button>
+              <label class="btn btn-outline btn-sm" for="inputImportCsv">
+                <span data-i18n="btnImportCsv">Import CSV</span>
+                <input type="file" id="inputImportCsv" accept=".csv,text/csv" class="sr-only" />
+              </label>
               <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv" data-i18n="btnExportCsv">Export CSV</button>
             </div>
           </div>
+          <div class="sync-details-popover hidden" id="syncDetailsPopover"></div>
+          <div class="excel-col-toggles hidden" id="excelColToggles"></div>
 
           <div class="table-container" id="excelPreviewTable">
             <!-- Populated by app.js -->
@@ -517,6 +661,7 @@
         </div>
         <div class="footer-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="btnBackupJson" data-i18n="btnBackupJson">Backup JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnEncryptedBackupJson" data-i18n="btnEncryptedBackup">Encrypted Backup</button>
           <label class="btn btn-ghost btn-sm" for="inputRestoreJson">
             <span data-i18n="btnRestoreJson">Restore JSON</span>
             <input type="file" id="inputRestoreJson" accept=".json,application/json" class="sr-only" />
@@ -525,6 +670,21 @@
         </div>
       </div>
     </footer>
+
+    <!-- Pre-Import Diff Preview Modal (I19) -->
+    <div class="modal-backdrop hidden" id="importPreviewModal" role="dialog" aria-modal="true" aria-labelledby="importPreviewTitle">
+      <div class="modal-card">
+        <div class="card-header">
+          <h2 id="importPreviewTitle" data-i18n="importPreviewTitle">Confirm Excel Import</h2>
+          <button type="button" class="btn-close" id="btnCancelImportX" aria-label="Close">&times;</button>
+        </div>
+        <div class="import-preview-body" id="importPreviewBody"></div>
+        <div class="modal-actions mt-16">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCancelImport" data-i18n="btnCancel">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnConfirmImport" data-i18n="btnConfirmImport">Confirm Import</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Keyboard Shortcuts & Tips Modal -->
     <div class="modal-backdrop hidden" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
@@ -536,6 +696,42 @@
         <div class="shortcuts-list" id="shortcutsList"></div>
       </div>
     </div>
+
+    <!-- Settings & Accessibility Modal (I27, I30) -->
+    <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-card">
+        <div class="card-header">
+          <h2 id="settingsModalTitle" data-i18n="settingsTitle">Display &amp; Accessibility</h2>
+          <button type="button" class="btn-close" id="btnCloseSettings" aria-label="Close">&times;</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span data-i18n="settingCompact">Compact Layout Density</span>
+            <input type="checkbox" id="chkCompactDensity" />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="settingShowHijri">Show Hijri Date Badge</span>
+            <input type="checkbox" id="chkShowHijri" checked />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="settingHighContrast">High Contrast Mode</span>
+            <input type="checkbox" id="chkHighContrast" />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="settingReducedMotion">Reduced Motion</span>
+            <input type="checkbox" id="chkReducedMotion" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Sticky Bottom Navigation (I25) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+      <button type="button" class="mob-nav-btn active" data-mob-tab="today" data-i18n="mobNavToday">Today</button>
+      <button type="button" class="mob-nav-btn" data-mob-tab="habits" data-i18n="mobNavHabits">Habits</button>
+      <button type="button" class="mob-nav-btn" data-mob-tab="analytics" data-i18n="mobNavAnalytics">Analytics</button>
+      <button type="button" class="mob-nav-btn" data-mob-tab="excel" data-i18n="mobNavExcel">Excel</button>
+    </nav>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast" role="status" aria-live="polite">

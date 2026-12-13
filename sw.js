@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mc-salah-cache-v5';
+const CACHE_NAME = 'mc-salah-cache-v6';
 const APP_SHELL = [
   './',
   './index.html',
