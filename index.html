@@ -40,8 +40,11 @@
           <div class="excel-status-group" id="excelStatusGroup">
             <span class="status-dot" id="excelStatusDot"></span>
             <span class="status-text" id="excelStatusText">Excel: Not Linked</span>
-            <button class="btn btn-primary btn-sm" id="btnLinkExcel" title="Link or create a local .xlsx file for automatic saving on every entry">
+            <button class="btn btn-primary btn-sm" id="btnLinkExcel" title="Create or link a new .xlsx file for automatic saving on every entry">
               Link Excel File
+            </button>
+            <button class="btn btn-outline btn-sm hidden" id="btnOpenExcel" title="Open an existing .xlsx file, load its data, and link it for auto-save">
+              Open .xlsx
             </button>
             <button class="btn btn-outline btn-sm hidden" id="btnReconnectExcel" title="Reconnect your previously linked Excel file">
               Reconnect
