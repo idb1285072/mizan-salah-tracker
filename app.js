@@ -2376,6 +2376,7 @@
       }
       el.btnReconnectExcel.classList.add('hidden');
     }
+    el.excelStatusText.title = el.excelStatusText.textContent;
   }
 
   // --- Import .xlsx ---
