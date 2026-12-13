@@ -122,7 +122,7 @@
       }
     },
     bn: {
-      brandTitle: 'মাস্টার কটেজ',
+      brandTitle: 'Master Cottage',
       brandSubtitle: 'সালাহ ট্র্যাকার ও আত্ম-উন্নয়ন',
       exportXlsx: 'এক্সেল ডাউনলোড',
       importXlsx: 'এক্সেল ইমপোর্ট',
@@ -187,7 +187,7 @@
       habitAnalyticsDesc: 'আপনার প্রতিটি ব্যক্তিগত উন্নয়ন অভ্যাসের সম্পন্ন হওয়ার হার।',
       excelPreviewTitle: 'এক্সেল ওয়ার্কবুক প্রিভিউ',
       excelPreviewDesc: 'আপনার <code>.xlsx</code> ফাইলে সেভ হওয়া ৩টি ডাটা শীটের লাইভ প্রিভিউ (+ Summary শীট)।',
-      footerNote: 'মাস্টার কটেজ সালাহ ট্র্যাকার — ১০০% লোকাল ও নিরাপদ। কোনো তথ্য আপনার ডিভাইসের বাইরে যায় না।',
+      footerNote: 'Master Cottage সালাহ ট্র্যাকার — ১০০% লোকাল ও নিরাপদ। কোনো তথ্য আপনার ডিভাইসের বাইরে যায় না।',
       btnBackupJson: 'JSON ব্যাকআপ',
       btnRestoreJson: 'JSON রিস্টোর',
       btnResetData: 'ডাটা রিসেট',
@@ -586,7 +586,7 @@
 
   function applyLanguage(lang) {
     document.documentElement.setAttribute('lang', lang);
-    document.title = lang === 'bn' ? 'মাস্টার কটেজ সালাহ ট্র্যাকার' : 'Master Cottage Salah Tracker';
+    document.title = lang === 'bn' ? 'Master Cottage সালাহ ট্র্যাকার' : 'Master Cottage Salah Tracker';
     el.btnLangToggle.textContent = lang === 'bn' ? 'বাংলা / EN' : 'EN / বাংলা';
 
     document.querySelectorAll('[data-i18n]').forEach(node => {
