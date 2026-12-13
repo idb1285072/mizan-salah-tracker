@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f5c3a" />
+  <meta name="description" content="Mizan — 100% client-side Salah tracker, personal improvement habit log, and daily Muhasabah journal with automatic Excel (.xlsx) sync." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Mizan — Salah Tracker &amp; Personal Improvement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- SheetJS for real .xlsx read & write in the browser (no backend required) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2L22.2 10.6L31.6 12L24.8 18.6L26.4 28L18 23.6L9.6 28L11.2 18.6L4.4 12L13.8 10.6L18 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="18" cy="18" r="4.5" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Mizan <span class="arabic-sub">ميزان</span></h1>
+            <p class="brand-subtitle">Salah Tracker &amp; Personal Improvement</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Live Excel Sync Status & Controls -->
+          <div class="excel-status-group" id="excelStatusGroup">
+            <span class="status-dot" id="excelStatusDot"></span>
+            <span class="status-text" id="excelStatusText">Excel: Not Linked</span>
+            <button class="btn btn-primary btn-sm" id="btnLinkExcel" title="Link or create a local .xlsx file for automatic saving on every entry">
+              Link Excel File
+            </button>
+            <button class="btn btn-outline btn-sm hidden" id="btnReconnectExcel" title="Reconnect your previously linked Excel file">
+              Reconnect
+            </button>
+          </div>
+
+          <button class="btn btn-ghost btn-icon" id="btnExportExcel" title="Download .xlsx workbook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="hide-sm">Export .xlsx</span>
+          </button>
+
+          <label class="btn btn-ghost btn-icon" for="inputImportExcel" title="Import existing .xlsx workbook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span class="hide-sm">Import .xlsx</span>
+            <input type="file" id="inputImportExcel" accept=".xlsx,.xls" class="sr-only" />
+          </label>
+
+          <button class="btn btn-ghost btn-icon" id="btnThemeToggle" title="Toggle dark/light theme" aria-label="Toggle theme">
+            <svg id="iconSun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="iconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation & Date Bar -->
+      <div class="subbar">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="today" role="tab" aria-selected="true">Today's Log</button>
+          <button class="tab" data-tab="analytics" role="tab" aria-selected="false">Analytics &amp; Streaks</button>
+          <button class="tab" data-tab="excel" role="tab" aria-selected="false">Excel Data Preview</button>
+        </nav>
+
+        <div class="date-controls">
+          <button class="btn btn-ghost btn-sm" id="btnPrevDay" title="Previous day">&larr;</button>
+          <input type="date" id="datePicker" class="date-input" aria-label="Select date" />
+          <button class="btn btn-ghost btn-sm" id="btnNextDay" title="Next day">&rarr;</button>
+          <button class="btn btn-outline btn-sm" id="btnToday">Today</button>
+          <span class="hijri-badge" id="hijriDate" title="Approximate Hijri Date"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Info Banner for Excel Sync -->
+    <div class="sync-banner" id="syncBanner">
+      <div class="sync-banner-content">
+        <span class="sync-banner-icon">&#128196;</span>
+        <div>
+          <strong>100% Client-Side Excel Storage:</strong> Click <em>"Link Excel File"</em> to choose or create an <code>.xlsx</code> file on your computer. Every Salah, habit, or reflection entry will automatically save straight into your Excel workbook.
+          <span id="fsApiFallbackNote" class="hidden"> (Your browser doesn't support direct file writing—your data is saved locally and you can export <code>.xlsx</code> anytime or enable Auto-Download below.)</span>
+        </div>
+      </div>
+      <div class="sync-banner-actions">
+        <label class="toggle-inline" title="Automatically download an updated .xlsx file after each entry (useful if not using Link Excel File)">
+          <input type="checkbox" id="chkAutoDownload" />
+          <span>Auto-download .xlsx on entry</span>
+        </label>
+        <button class="btn-close" id="btnDismissBanner" aria-label="Dismiss banner">&times;</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: TODAY'S LOG -->
+      <section class="tab-panel active" id="panel-today">
+        <!-- Quick Summary Strip -->
+        <div class="summary-strip">
+          <div class="stat-pill">
+            <span class="stat-label">Today's Salah</span>
+            <span class="stat-value" id="todaySalahScore">0 / 5</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Habits Done</span>
+            <span class="stat-value" id="todayHabitsScore">0 / 0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Current Streak</span>
+            <span class="stat-value" id="currentStreakVal">0 days</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Last Excel Sync</span>
+            <span class="stat-value stat-muted" id="lastSyncVal">Local only</span>
+          </div>
+        </div>
+
+        <div class="grid-two-col">
+          <!-- Left Column: Salah Tracker -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Daily Salah</h2>
+                <p class="card-desc">Tap your prayer status. Changes save &amp; sync to Excel immediately.</p>
+              </div>
+              <span class="badge badge-emerald" id="salahDayBadge">0%</span>
+            </div>
+
+            <div class="salah-list" id="salahList">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="nafl-section">
+              <h3 class="sub-heading">Sunnah &amp; Voluntary Prayers</h3>
+              <div class="nafl-grid">
+                <label class="nafl-chip">
+                  <input type="checkbox" id="chkSunnah" />
+                  <span>Sunnah Rawatib</span>
+                </label>
+                <label class="nafl-chip">
+                  <input type="checkbox" id="chkWitr" />
+                  <span>Witr</span>
+                </label>
+                <label class="nafl-chip">
+                  <input type="checkbox" id="chkTahajjud" />
+                  <span>Tahajjud</span>
+                </label>
+                <label class="nafl-chip">
+                  <input type="checkbox" id="chkDuha" />
+                  <span>Duha</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group mt-16">
+              <label for="salahNotes" class="field-label">Prayer Focus / Khushu Note</label>
+              <input type="text" id="salahNotes" class="text-input" placeholder="e.g., Prayed Fajr in Jamaah, focused on Surah Al-Mulk..." />
+            </div>
+          </div>
+
+          <!-- Right Column: Personal Improvement Habits -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Personal Improvement</h2>
+                <p class="card-desc">Track daily spiritual, health, character &amp; learning habits.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="btnOpenAddHabit">+ Add Habit</button>
+            </div>
+
+            <!-- Add Habit Form (Collapsible) -->
+            <form class="add-habit-form hidden" id="addHabitForm">
+              <div class="form-row">
+                <input type="text" id="newHabitName" class="text-input" placeholder="Habit name (e.g., Read 4 pages Quran)" required />
+                <select id="newHabitCategory" class="select-input">
+                  <option value="Spiritual">Spiritual</option>
+                  <option value="Knowledge">Knowledge</option>
+                  <option value="Health">Health</option>
+                  <option value="Character">Character</option>
+                  <option value="Productivity">Productivity</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input type="text" id="newHabitTarget" class="text-input" placeholder="Daily target (e.g., 20 min, 4 pages)" />
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Habit</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAddHabit">Cancel</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="habit-list" id="habitList">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Muhasabah & Gratitude Journal -->
+        <div class="card mt-20">
+          <div class="card-header">
+            <div>
+              <h2>Daily Muhasabah &amp; Reflection</h2>
+              <p class="card-desc">Pause to reflect on your day, express gratitude, and set a sincere intention.</p>
+            </div>
+            <div class="mood-selector" id="moodSelector" role="group" aria-label="Daily Mood">
+              <button type="button" class="mood-btn" data-mood="Peaceful" title="Peaceful">&#128524; Peaceful</button>
+              <button type="button" class="mood-btn" data-mood="Grateful" title="Grateful">&#129330; Grateful</button>
+              <button type="button" class="mood-btn" data-mood="Focused" title="Focused">&#127919; Focused</button>
+              <button type="button" class="mood-btn" data-mood="Tired" title="Tired">&#128564; Tired</button>
+              <button type="button" class="mood-btn" data-mood="Struggling" title="Struggling">&#127783; Struggling</button>
+            </div>
+          </div>
+
+          <div class="journal-grid">
+            <div class="field-group">
+              <label for="journalGratitude" class="field-label">Alhamdulillah (Gratitude)</label>
+              <textarea id="journalGratitude" class="textarea-input" rows="3" placeholder="What blessings are you grateful for today?"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="journalReflection" class="field-label">Muhasabah (Self-Reflection &amp; Lessons)</label>
+              <textarea id="journalReflection" class="textarea-input" rows="3" placeholder="What went well? What can I improve tomorrow?"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="journalDua" class="field-label">Dua &amp; Tomorrow's Intention</label>
+              <textarea id="journalDua" class="textarea-input" rows="3" placeholder="A sincere Dua or key goal for tomorrow..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ANALYTICS & STREAKS -->
+      <section class="tab-panel" id="panel-analytics">
+        <div class="analytics-kpis">
+          <div class="card kpi-card">
+            <span class="kpi-label">Days Logged</span>
+            <span class="kpi-value" id="kpiTotalDays">0</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">On-Time / Jamaah Rate</span>
+            <span class="kpi-value" id="kpiOnTimeRate">0%</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Jamaah Rate</span>
+            <span class="kpi-value" id="kpiJamaahRate">0%</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Best Salah Streak</span>
+            <span class="kpi-value" id="kpiBestStreak">0 days</span>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="card-header">
+            <div>
+              <h2>Last 14 Days — Salah Overview</h2>
+              <p class="card-desc">Visual history of your 5 daily prayers across the past two weeks.</p>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><i class="dot dot-jamaah"></i> Jamaah</span>
+              <span class="legend-item"><i class="dot dot-ontime"></i> On Time</span>
+              <span class="legend-item"><i class="dot dot-qada"></i> Qada</span>
+              <span class="legend-item"><i class="dot dot-missed"></i> Missed</span>
+              <span class="legend-item"><i class="dot dot-none"></i> Not Logged</span>
+            </div>
+          </div>
+          <div class="heatmap-wrapper" id="salahHeatmap">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="card-header">
+            <div>
+              <h2>Habit Consistency (All Logged Days)</h2>
+              <p class="card-desc">Completion rate across each of your personal improvement habits.</p>
+            </div>
+          </div>
+          <div class="habit-analytics-list" id="habitAnalyticsList">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXCEL DATA PREVIEW -->
+      <section class="tab-panel" id="panel-excel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Excel Workbook Preview</h2>
+              <p class="card-desc">Live preview of the 3 data sheets written to your <code>.xlsx</code> workbook (+ a Summary sheet).</p>
+            </div>
+            <div class="sheet-tabs" id="sheetTabs">
+              <button class="btn btn-sm btn-primary" data-sheet="Salah_Log">Salah_Log</button>
+              <button class="btn btn-sm btn-outline" data-sheet="Personal_Improvement">Personal_Improvement</button>
+              <button class="btn btn-sm btn-outline" data-sheet="Daily_Journal">Daily_Journal</button>
+            </div>
+          </div>
+
+          <div class="table-container" id="excelPreviewTable">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      <div class="noscript-banner">
+        Mizan requires JavaScript to track your Salah, habits, and sync with Excel locally in your browser.
+      </div>
+    </noscript>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <span class="footer-note">Mizan — 100% local &amp; private. No data ever leaves your device.</span>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnBackupJson">Backup JSON</button>
+          <label class="btn btn-ghost btn-sm" for="inputRestoreJson">
+            Restore JSON
+            <input type="file" id="inputRestoreJson" accept=".json,application/json" class="sr-only" />
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm btn-danger-text" id="btnResetData">Reset Data</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
