@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mizan-cache-v1';
+const CACHE_NAME = 'mizan-cache-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -26,23 +26,17 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
 
-  // Network-first for external CDN assets (SheetJS, Fonts), cache-first for app shell
-  if (url.origin !== self.location.origin) {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
+  // Network-first with cache fallback so updates deploy immediately while still working offline
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return res;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
