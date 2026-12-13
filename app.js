@@ -15,6 +15,14 @@
   ];
 
   const PRAYER_STATUSES = ['Jamaah', 'On Time', 'Qada', 'Missed'];
+  const VALID_SALAH_STATUSES = new Set([...PRAYER_STATUSES, 'Not Logged']);
+  const CAT_KEY_MAP = {
+    Spiritual: 'catSpiritual',
+    Knowledge: 'catKnowledge',
+    Health: 'catHealth',
+    Character: 'catCharacter',
+    Productivity: 'catProductivity'
+  };
 
   const DEFAULT_HABITS = [
     { id: 'h_quran', name: 'Quran Reading', category: 'Spiritual', target: '4 pages' },
@@ -58,12 +66,36 @@
       newHabitPlaceholder: 'Habit name (e.g., Read 4 pages Quran)',
       newHabitTargetPlaceholder: 'Daily target (e.g., 20 min, 4 pages)',
       btnSaveHabit: 'Save Habit',
+      btnUpdateHabit: 'Update Habit',
       btnCancel: 'Cancel',
+      catAll: 'All',
       catSpiritual: 'Spiritual',
       catKnowledge: 'Knowledge',
       catHealth: 'Health',
       catCharacter: 'Character',
       catProductivity: 'Productivity',
+      btnMarkAllOnTime: 'All On Time',
+      btnClearDay: 'Clear',
+      showArchived: 'Archived Habits ({n})',
+      restoreHabit: 'Restore',
+      restoreDefaults: 'Restore Default Habits',
+      prayerBreakdownTitle: 'Prayer-by-Prayer Consistency',
+      prayerBreakdownDesc: 'On-time & Jamaah rate for each of the 5 daily prayers.',
+      excelSearchPlaceholder: 'Filter rows by date or text...',
+      btnExportCsv: 'Export CSV',
+      rowsUnit: 'rows',
+      hijriTitle: 'Approximate Hijri Date',
+      dismissBanner: 'Dismiss banner',
+      savingLabel: 'Saving...',
+      onlineLabel: 'Online',
+      offlineLabel: 'Offline (Local Mode)',
+      storageStatsText: '{days} days logged • {habits} habits',
+      noAnalyticsYet: 'Log your first prayer or habit in Today\'s Log to see analytics here.',
+      toastMarkedAllOnTime: 'Marked all 5 prayers On Time',
+      toastClearedSalah: 'Cleared Salah log for this day',
+      toastRestoredHabit: 'Restored habit: {name}',
+      toastRestoredDefaults: 'Restored default habits',
+      toastExportedCsv: 'Downloaded {file}',
       journalTitle: 'Daily Muhasabah & Reflection',
       journalDesc: 'Pause to reflect on your day, express gratitude, and set a sincere intention.',
       moodPeaceful: '😌 Peaceful',
@@ -173,12 +205,36 @@
       newHabitPlaceholder: 'অভ্যাসের নাম (যেমন: ৪ পৃষ্ঠা কুরআন পড়া)',
       newHabitTargetPlaceholder: 'দৈনিক লক্ষ্য (যেমন: ২০ মিনিট, ৪ পৃষ্ঠা)',
       btnSaveHabit: 'সেভ করুন',
+      btnUpdateHabit: 'আপডেট করুন',
       btnCancel: 'বাতিল',
+      catAll: 'সকল',
       catSpiritual: 'আধ্যাত্মিক',
       catKnowledge: 'জ্ঞান',
       catHealth: 'স্বাস্থ্য',
       catCharacter: 'চরিত্র',
       catProductivity: 'উৎপাদনশীলতা',
+      btnMarkAllOnTime: 'সব সময়মতো',
+      btnClearDay: 'মুছুন',
+      showArchived: 'আর্কাইভ করা অভ্যাস ({n})',
+      restoreHabit: 'ফিরিয়ে আনুন',
+      restoreDefaults: 'ডিফল্ট অভ্যাস ফিরিয়ে আনুন',
+      prayerBreakdownTitle: 'ওয়াক্ত অনুযায়ী ধারাবাহিকতা',
+      prayerBreakdownDesc: 'প্রতিটি ৫ ওয়াক্ত নামাযের সময়মতো ও জামাতের হার।',
+      excelSearchPlaceholder: 'তারিখ বা লেখা দিয়ে খুঁজুন...',
+      btnExportCsv: 'CSV ডাউনলোড',
+      rowsUnit: 'সারি',
+      hijriTitle: 'আনুমানিক হিজরি তারিখ',
+      dismissBanner: 'ব্যানার বন্ধ করুন',
+      savingLabel: 'সেভ হচ্ছে...',
+      onlineLabel: 'অনলাইন',
+      offlineLabel: 'অফলাইন (লোকাল মোড)',
+      storageStatsText: '{days} দিন লগ • {habits}টি অভ্যাস',
+      noAnalyticsYet: 'বিশ্লেষণ দেখতে আজকের লগে আপনার প্রথম সালাহ বা অভ্যাস যোগ করুন।',
+      toastMarkedAllOnTime: '৫ ওয়াক্ত নামায সময়মতো চিহ্নিত হয়েছে',
+      toastClearedSalah: 'এই দিনের সালাহ লগ মুছে ফেলা হয়েছে',
+      toastRestoredHabit: 'অভ্যাস ফিরিয়ে আনা হয়েছে: {name}',
+      toastRestoredDefaults: 'ডিফল্ট অভ্যাস ফিরিয়ে আনা হয়েছে',
+      toastExportedCsv: 'ডাউনলোড হয়েছে: {file}',
       journalTitle: 'দৈনিক মুহাসাবা ও আত্মপর্যালোচনা',
       journalDesc: 'দিনের হিসাব নিন, আল্লাহর শুকরিয়া আদায় করুন এবং আগামীকালের নিয়ত করুন।',
       moodPeaceful: '😌 প্রশান্ত',
@@ -272,6 +328,8 @@
   let selectedDate = getTodayISO();
   let lastKnownToday = selectedDate;
   let activeExcelSheet = 'Salah_Log';
+  let activeHabitFilter = 'All';
+  let heatmapDays = 14;
   let linkedFileHandle = null;
   let linkedFileHandleName = '';
   let needsReconnectHandle = false;
@@ -290,6 +348,8 @@
 
     salahList: document.getElementById('salahList'),
     salahDayBadge: document.getElementById('salahDayBadge'),
+    btnMarkAllOnTime: document.getElementById('btnMarkAllOnTime'),
+    btnClearSalahDay: document.getElementById('btnClearSalahDay'),
     chkSunnah: document.getElementById('chkSunnah'),
     chkWitr: document.getElementById('chkWitr'),
     chkTahajjud: document.getElementById('chkTahajjud'),
@@ -297,8 +357,13 @@
     salahNotes: document.getElementById('salahNotes'),
 
     habitList: document.getElementById('habitList'),
+    habitFilterPills: document.getElementById('habitFilterPills'),
+    archivedHabitsWrap: document.getElementById('archivedHabitsWrap'),
+    btnToggleArchived: document.getElementById('btnToggleArchived'),
+    archivedHabitsList: document.getElementById('archivedHabitsList'),
     btnOpenAddHabit: document.getElementById('btnOpenAddHabit'),
     addHabitForm: document.getElementById('addHabitForm'),
+    btnSubmitHabit: document.getElementById('btnSubmitHabit'),
     btnCancelAddHabit: document.getElementById('btnCancelAddHabit'),
     newHabitName: document.getElementById('newHabitName'),
     newHabitCategory: document.getElementById('newHabitCategory'),
@@ -311,6 +376,8 @@
 
     todaySalahScore: document.getElementById('todaySalahScore'),
     todayHabitsScore: document.getElementById('todayHabitsScore'),
+    todaySalahBar: document.getElementById('todaySalahBar'),
+    todayHabitsBar: document.getElementById('todayHabitsBar'),
     currentStreakVal: document.getElementById('currentStreakVal'),
     lastSyncVal: document.getElementById('lastSyncVal'),
 
@@ -335,11 +402,18 @@
     kpiOnTimeRate: document.getElementById('kpiOnTimeRate'),
     kpiJamaahRate: document.getElementById('kpiJamaahRate'),
     kpiBestStreak: document.getElementById('kpiBestStreak'),
+    heatmapRange: document.getElementById('heatmapRange'),
     salahHeatmap: document.getElementById('salahHeatmap'),
+    prayerBreakdownList: document.getElementById('prayerBreakdownList'),
     habitAnalyticsList: document.getElementById('habitAnalyticsList'),
 
     sheetTabs: document.getElementById('sheetTabs'),
+    excelSearchInput: document.getElementById('excelSearchInput'),
+    excelRowCount: document.getElementById('excelRowCount'),
+    btnExportCsv: document.getElementById('btnExportCsv'),
     excelPreviewTable: document.getElementById('excelPreviewTable'),
+    storageStats: document.getElementById('storageStats'),
+    networkStatusPill: document.getElementById('networkStatusPill'),
     btnBackupJson: document.getElementById('btnBackupJson'),
     inputRestoreJson: document.getElementById('inputRestoreJson'),
     btnResetData: document.getElementById('btnResetData'),
@@ -367,8 +441,58 @@
 
     el.datePicker.max = getTodayISO();
     el.datePicker.value = selectedDate;
+    updateNetworkStatus();
     bindEvents();
     renderAll();
+  }
+
+  function isValidISODate(str) {
+    return typeof str === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(str);
+  }
+
+  function normalizeHabits(list) {
+    if (!Array.isArray(list) || !list.length) return DEFAULT_HABITS.map(h => ({ ...h }));
+    return list
+      .filter(h => h && typeof h === 'object' && String(h.name || '').trim())
+      .map((h, idx) => ({
+        id: String(h.id || `h_norm_${idx}`),
+        name: String(h.name).trim(),
+        category: CAT_KEY_MAP[h.category] ? h.category : 'Spiritual',
+        target: String(h.target || 'Daily').trim(),
+        archived: Boolean(h.archived),
+        customized: Boolean(h.customized)
+      }));
+  }
+
+  function normalizeDays(daysObj) {
+    if (!daysObj || typeof daysObj !== 'object') return {};
+    const out = {};
+    Object.keys(daysObj).forEach(k => {
+      if (!isValidISODate(k)) return;
+      const d = daysObj[k];
+      if (!d || typeof d !== 'object') return;
+      const empty = createEmptyDay();
+      const s = d.salah || {};
+      PRAYERS.forEach(p => {
+        if (VALID_SALAH_STATUSES.has(s[p.key])) empty.salah[p.key] = s[p.key];
+      });
+      empty.salah.sunnah = Boolean(s.sunnah);
+      empty.salah.witr = Boolean(s.witr);
+      empty.salah.tahajjud = Boolean(s.tahajjud);
+      empty.salah.duha = Boolean(s.duha);
+      empty.salah.notes = typeof s.notes === 'string' ? s.notes : '';
+      if (d.habits && typeof d.habits === 'object') empty.habits = d.habits;
+      if (d.journal && typeof d.journal === 'object') {
+        empty.journal = {
+          mood: typeof d.journal.mood === 'string' ? d.journal.mood : '',
+          gratitude: typeof d.journal.gratitude === 'string' ? d.journal.gratitude : '',
+          reflection: typeof d.journal.reflection === 'string' ? d.journal.reflection : '',
+          dua: typeof d.journal.dua === 'string' ? d.journal.dua : ''
+        };
+      }
+      out[k] = empty;
+    });
+    return out;
   }
 
   function loadState() {
@@ -377,8 +501,8 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
-          habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : [...DEFAULT_HABITS],
-          days: parsed.days || {},
+          habits: normalizeHabits(parsed.habits),
+          days: normalizeDays(parsed.days),
           settings: parsed.settings || { theme: 'light', autoDownload: false, bannerDismissed: false },
           lastSyncedAt: parsed.lastSyncedAt || null
         };
@@ -387,7 +511,7 @@
       console.warn('Could not load saved state:', e);
     }
     return {
-      habits: [...DEFAULT_HABITS],
+      habits: DEFAULT_HABITS.map(h => ({ ...h })),
       days: {},
       settings: { theme: 'light', autoDownload: false, bannerDismissed: false },
       lastSyncedAt: null
@@ -495,6 +619,8 @@
     // Tabs
     document.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => {
+        flushPendingSync();
+        closeHabitForm();
         document.querySelectorAll('.tab').forEach(t => {
           t.classList.remove('active');
           t.setAttribute('aria-selected', 'false');
@@ -512,15 +638,20 @@
 
     // Date navigation
     el.datePicker.addEventListener('change', (e) => {
-      if (e.target.value) {
-        const today = getTodayISO();
-        selectedDate = e.target.value > today ? today : e.target.value;
+      flushPendingSync();
+      closeHabitForm();
+      if (!e.target.value) {
         el.datePicker.value = selectedDate;
-        renderAll();
+        return;
       }
+      const today = getTodayISO();
+      selectedDate = e.target.value > today ? today : e.target.value;
+      el.datePicker.value = selectedDate;
+      renderAll();
     });
     el.btnPrevDay.addEventListener('click', () => {
       flushPendingSync();
+      closeHabitForm();
       selectedDate = shiftDate(selectedDate, -1);
       el.datePicker.value = selectedDate;
       renderAll();
@@ -529,6 +660,7 @@
       const today = getTodayISO();
       if (selectedDate >= today) return;
       flushPendingSync();
+      closeHabitForm();
       const next = shiftDate(selectedDate, 1);
       selectedDate = next > today ? today : next;
       el.datePicker.value = selectedDate;
@@ -536,9 +668,36 @@
     });
     el.btnToday.addEventListener('click', () => {
       flushPendingSync();
+      closeHabitForm();
       selectedDate = getTodayISO();
       el.datePicker.value = selectedDate;
       renderAll();
+    });
+
+    // Quick Salah Day Actions
+    el.btnMarkAllOnTime.addEventListener('click', () => {
+      const day = getDayRecord(selectedDate);
+      PRAYERS.forEach(p => {
+        if (!day.salah[p.key] || day.salah[p.key] === 'Not Logged') {
+          day.salah[p.key] = 'On Time';
+        }
+      });
+      renderSalah();
+      commitEntry();
+      showToast(t('toastMarkedAllOnTime'));
+    });
+
+    el.btnClearSalahDay.addEventListener('click', () => {
+      const day = getDayRecord(selectedDate);
+      PRAYERS.forEach(p => { day.salah[p.key] = 'Not Logged'; });
+      day.salah.sunnah = false;
+      day.salah.witr = false;
+      day.salah.tahajjud = false;
+      day.salah.duha = false;
+      day.salah.notes = '';
+      renderSalah();
+      commitEntry();
+      showToast(t('toastClearedSalah'));
     });
 
     // Nafl & Salah Notes
@@ -562,18 +721,19 @@
 
     // Add / Edit Habit
     el.btnOpenAddHabit.addEventListener('click', () => {
+      const wasOpen = !el.addHabitForm.classList.contains('hidden');
+      const wasEditing = Boolean(editingHabitId);
       editingHabitId = null;
       el.addHabitForm.reset();
-      el.addHabitForm.classList.toggle('hidden');
-      if (!el.addHabitForm.classList.contains('hidden')) {
+      el.btnSubmitHabit.textContent = t('btnSaveHabit');
+      if (wasOpen && !wasEditing) {
+        el.addHabitForm.classList.add('hidden');
+      } else {
+        el.addHabitForm.classList.remove('hidden');
         el.newHabitName.focus();
       }
     });
-    el.btnCancelAddHabit.addEventListener('click', () => {
-      editingHabitId = null;
-      el.addHabitForm.classList.add('hidden');
-      el.addHabitForm.reset();
-    });
+    el.btnCancelAddHabit.addEventListener('click', closeHabitForm);
     el.addHabitForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = el.newHabitName.value.trim();
@@ -587,10 +747,9 @@
           existing.name = name;
           existing.category = category;
           existing.target = target;
+          existing.customized = true;
         }
-        editingHabitId = null;
-        el.addHabitForm.reset();
-        el.addHabitForm.classList.add('hidden');
+        closeHabitForm();
         commitEntry();
         renderHabits();
         showToast(t('toastUpdatedHabit').replace('{name}', name));
@@ -601,14 +760,29 @@
         id: 'h_' + Date.now(),
         name,
         category,
-        target
+        target,
+        customized: true
       };
       state.habits.push(newHabit);
-      el.addHabitForm.reset();
-      el.addHabitForm.classList.add('hidden');
+      closeHabitForm();
       commitEntry();
       renderHabits();
       showToast(t('toastAddedHabit').replace('{name}', name));
+    });
+
+    // Habit Category Filter & Archived Toggle
+    el.habitFilterPills.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeHabitFilter = btn.dataset.cat;
+        el.habitFilterPills.querySelectorAll('.filter-pill').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderHabits();
+      });
+    });
+
+    el.btnToggleArchived.addEventListener('click', () => {
+      el.archivedHabitsList.classList.toggle('hidden');
     });
 
     // Mood & Journal
@@ -669,7 +843,7 @@
       updateExcelStatusUI(Boolean(linkedFileHandle), linkedFileHandleName, needsReconnectHandle);
     });
 
-    // Lifecycle: flush pending sync & handle midnight rollover
+    // Lifecycle: flush pending sync, midnight rollover, online/offline, keyboard shortcuts
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         flushPendingSync();
@@ -679,6 +853,42 @@
     });
     window.addEventListener('focus', checkMidnightRollover);
     window.addEventListener('beforeunload', flushPendingSync);
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !el.addHabitForm.classList.contains('hidden')) {
+        closeHabitForm();
+        return;
+      }
+      if (!e.altKey) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        el.btnPrevDay.click();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        el.btnNextDay.click();
+      } else if (e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        el.btnToday.click();
+      }
+    });
+
+    // Analytics Heatmap Range
+    el.heatmapRange.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        heatmapDays = Number(btn.dataset.days) || 14;
+        el.heatmapRange.querySelectorAll('button').forEach(b => {
+          b.classList.toggle('btn-primary', b === btn);
+          b.classList.toggle('btn-outline', b !== btn);
+        });
+        renderAnalytics();
+      });
+    });
+
+    // Excel Preview Search & CSV Export
+    el.excelSearchInput.addEventListener('input', renderExcelPreview);
+    el.btnExportCsv.addEventListener('click', exportActiveSheetCsv);
 
     // Data Backup / Restore / Reset
     el.btnBackupJson.addEventListener('click', handleBackupJson);
@@ -731,6 +941,31 @@
     }
     el.btnReconnectExcel.textContent = t('reconnect');
     el.btnOpenExcel.textContent = t('openExcel');
+    el.btnSubmitHabit.textContent = editingHabitId ? t('btnUpdateHabit') : t('btnSaveHabit');
+    el.hijriDate.title = t('hijriTitle');
+    el.btnDismissBanner.setAttribute('aria-label', t('dismissBanner'));
+    updateNetworkStatus();
+  }
+
+  function closeHabitForm() {
+    editingHabitId = null;
+    el.addHabitForm.classList.add('hidden');
+    el.addHabitForm.reset();
+    el.btnSubmitHabit.textContent = t('btnSaveHabit');
+  }
+
+  function updateNetworkStatus() {
+    const isOnline = navigator.onLine !== false;
+    el.networkStatusPill.textContent = isOnline ? t('onlineLabel') : t('offlineLabel');
+    el.networkStatusPill.classList.toggle('offline', !isOnline);
+  }
+
+  function renderStorageStats() {
+    const dayCount = Object.keys(state.days).filter(isValidISODate).length;
+    const habitCount = getActiveHabits().length;
+    el.storageStats.textContent = t('storageStatsText')
+      .replace('{days}', dayCount)
+      .replace('{habits}', habitCount);
   }
 
   // --- Commit & Auto-Sync to Excel ---
@@ -743,6 +978,7 @@
   function commitEntryDebounced() {
     pendingSync = true;
     saveStateLocal();
+    el.lastSyncVal.textContent = t('savingLabel');
     clearTimeout(syncDebounceTimer);
     syncDebounceTimer = setTimeout(() => {
       pendingSync = false;
@@ -859,16 +1095,17 @@
     el.salahDayBadge.textContent = `${Math.round((completedCount / 5) * 100)}%`;
   }
 
-  const CAT_KEY_MAP = {
-    Spiritual: 'catSpiritual',
-    Knowledge: 'catKnowledge',
-    Health: 'catHealth',
-    Character: 'catCharacter',
-    Productivity: 'catProductivity'
-  };
-
   function getActiveHabits() {
     return state.habits.filter(h => !h.archived);
+  }
+
+  function getHabitDisplayInfo(habit) {
+    const defHabit = !habit.customized ? I18N[getLang()].defaultHabits[habit.id] : null;
+    return {
+      name: defHabit ? defHabit.name : habit.name,
+      target: defHabit ? defHabit.target : habit.target,
+      cat: CAT_KEY_MAP[habit.category] ? t(CAT_KEY_MAP[habit.category]) : habit.category
+    };
   }
 
   function renderHabits() {
@@ -876,20 +1113,43 @@
     el.habitList.innerHTML = '';
 
     const activeHabits = getActiveHabits();
+    const filteredHabits = activeHabitFilter === 'All'
+      ? activeHabits
+      : activeHabits.filter(h => h.category === activeHabitFilter);
+
     if (activeHabits.length === 0) {
+      el.habitList.innerHTML = `
+        <div class="empty-habits">
+          <p class="card-desc">${t('noHabits')}</p>
+          <button type="button" class="btn btn-outline btn-sm mt-16" id="btnRestoreDefaults">${t('restoreDefaults')}</button>
+        </div>
+      `;
+      document.getElementById('btnRestoreDefaults')?.addEventListener('click', () => {
+        DEFAULT_HABITS.forEach(dh => {
+          const existing = state.habits.find(h => h.id === dh.id);
+          if (existing) {
+            existing.archived = false;
+          } else {
+            state.habits.push({ ...dh });
+          }
+        });
+        commitEntry();
+        renderHabits();
+        showToast(t('toastRestoredDefaults'));
+      });
+    } else if (filteredHabits.length === 0) {
       el.habitList.innerHTML = `<p class="card-desc">${t('noHabits')}</p>`;
-      return;
     }
 
-    activeHabits.forEach(habit => {
+    const allDates = Object.keys(state.days).filter(isValidISODate);
+
+    filteredHabits.forEach(habit => {
       const entry = day.habits[habit.id] || { completed: false, value: '' };
       const item = document.createElement('div');
       item.className = 'habit-item' + (entry.completed ? ' completed' : '');
 
-      const defHabit = I18N[getLang()].defaultHabits[habit.id];
-      const displayName = defHabit ? defHabit.name : habit.name;
-      const displayTarget = defHabit ? defHabit.target : habit.target;
-      const displayCat = CAT_KEY_MAP[habit.category] ? t(CAT_KEY_MAP[habit.category]) : habit.category;
+      const infoObj = getHabitDisplayInfo(habit);
+      const doneTotal = allDates.filter(d => state.days[d]?.habits?.[habit.id]?.completed).length;
 
       const left = document.createElement('div');
       left.className = 'habit-left';
@@ -909,10 +1169,11 @@
       const info = document.createElement('div');
       info.className = 'habit-info';
       info.innerHTML = `
-        <span class="habit-title">${escapeHtml(displayName)}</span>
+        <span class="habit-title">${escapeHtml(infoObj.name)}</span>
         <div class="habit-meta">
-          <span class="cat-badge">${escapeHtml(displayCat)}</span>
-          <span>${t('targetPrefix')} ${escapeHtml(displayTarget)}</span>
+          <span class="cat-badge">${escapeHtml(infoObj.cat)}</span>
+          <span>${t('targetPrefix')} ${escapeHtml(infoObj.target)}</span>
+          <span class="habit-streak-badge">${doneTotal}d</span>
         </div>
       `;
 
@@ -943,6 +1204,7 @@
         el.newHabitName.value = habit.name;
         el.newHabitCategory.value = habit.category || 'Spiritual';
         el.newHabitTarget.value = habit.target || '';
+        el.btnSubmitHabit.textContent = t('btnUpdateHabit');
         el.addHabitForm.classList.remove('hidden');
         el.newHabitName.focus();
       });
@@ -953,7 +1215,7 @@
       delBtn.title = t('removeHabitTitle');
       delBtn.innerHTML = '&times;';
       delBtn.addEventListener('click', () => {
-        const msg = t('confirmDeleteHabit').replace('{name}', displayName);
+        const msg = t('confirmDeleteHabit').replace('{name}', infoObj.name);
         if (!window.confirm(msg)) return;
         const hasHistory = Object.values(state.days).some(d => d?.habits?.[habit.id]);
         if (hasHistory) {
@@ -963,7 +1225,7 @@
         }
         renderHabits();
         commitEntry();
-        showToast(t('toastRemovedHabit').replace('{name}', displayName));
+        showToast(t('toastRemovedHabit').replace('{name}', infoObj.name));
       });
 
       right.appendChild(valInput);
@@ -973,6 +1235,30 @@
       item.appendChild(left);
       item.appendChild(right);
       el.habitList.appendChild(item);
+    });
+
+    // Render Archived Habits section
+    const archivedHabits = state.habits.filter(h => h.archived);
+    el.archivedHabitsWrap.classList.toggle('hidden', archivedHabits.length === 0);
+    el.btnToggleArchived.textContent = t('showArchived').replace('{n}', archivedHabits.length);
+    el.archivedHabitsList.innerHTML = '';
+    archivedHabits.forEach(h => {
+      const infoObj = getHabitDisplayInfo(h);
+      const row = document.createElement('div');
+      row.className = 'archived-item';
+      row.innerHTML = `<span>${escapeHtml(infoObj.name)} <small class="cat-badge">${escapeHtml(infoObj.cat)}</small></span>`;
+      const resBtn = document.createElement('button');
+      resBtn.type = 'button';
+      resBtn.className = 'btn btn-outline btn-sm';
+      resBtn.textContent = t('restoreHabit');
+      resBtn.addEventListener('click', () => {
+        h.archived = false;
+        commitEntry();
+        renderHabits();
+        showToast(t('toastRestoredHabit').replace('{name}', infoObj.name));
+      });
+      row.appendChild(resBtn);
+      el.archivedHabitsList.appendChild(row);
     });
   }
 
@@ -994,6 +1280,8 @@
 
     el.todaySalahScore.textContent = `${salahDone} / 5`;
     el.todayHabitsScore.textContent = `${habitsDone} / ${activeHabits.length}`;
+    el.todaySalahBar.style.width = `${Math.round((salahDone / 5) * 100)}%`;
+    el.todayHabitsBar.style.width = activeHabits.length ? `${Math.round((habitsDone / activeHabits.length) * 100)}%` : '0%';
 
     const streaks = calculateStreaks();
     el.currentStreakVal.textContent = `${streaks.current} ${streaks.current === 1 ? t('daySingular') : t('dayPlural')}`;
@@ -1004,6 +1292,7 @@
     } else {
       el.lastSyncVal.textContent = t('localOnly');
     }
+    renderStorageStats();
   }
 
   function countSalahCompleted(salah) {
@@ -1022,6 +1311,7 @@
     let current = 0;
     let checkDate = today;
 
+    // If today isn't fully logged yet, start checking from yesterday
     if (!state.days[today] || !isFullSalahOnTimeDay(state.days[today].salah)) {
       checkDate = shiftDate(today, -1);
     }
@@ -1031,7 +1321,8 @@
       checkDate = shiftDate(checkDate, -1);
     }
 
-    const sortedDates = Object.keys(state.days).sort();
+    // Best streak across all recorded dates
+    const sortedDates = Object.keys(state.days).filter(isValidISODate).sort();
     let best = 0;
     let run = 0;
     let prevDate = null;
@@ -1055,7 +1346,7 @@
   }
 
   function renderAnalytics() {
-    const dates = Object.keys(state.days).sort();
+    const dates = Object.keys(state.days).filter(isValidISODate).sort();
     el.kpiTotalDays.textContent = dates.length;
 
     let totalPrayers = 0;
@@ -1078,21 +1369,22 @@
     el.kpiJamaahRate.textContent = totalPrayers ? `${Math.round((jamaahCount / totalPrayers) * 100)}%` : '0%';
     el.kpiBestStreak.textContent = `${calculateStreaks().best} ${t('daysUnit')}`;
 
-    const last14 = [];
-    for (let i = 13; i >= 0; i--) {
-      last14.push(shiftDate(getTodayISO(), -i));
+    // N-day heatmap (7, 14, or 30)
+    const rangeDates = [];
+    for (let i = heatmapDays - 1; i >= 0; i--) {
+      rangeDates.push(shiftDate(getTodayISO(), -i));
     }
 
     let html = `<table class="heatmap-table"><thead><tr><th>${t('prayerCol')}</th>`;
-    last14.forEach(d => {
-      html += `<th>${d.slice(5)}</th>`;
+    rangeDates.forEach(d => {
+      html += `<th><button type="button" class="heatmap-date-btn" data-jump-date="${d}" title="${d}">${d.slice(5)}</button></th>`;
     });
     html += `</tr></thead><tbody>`;
 
     PRAYERS.forEach(p => {
       const prayerLabel = I18N[getLang()].prayers[p.key] || p.key;
       html += `<tr><td>${prayerLabel}</td>`;
-      last14.forEach(d => {
+      rangeDates.forEach(d => {
         const status = state.days[d]?.salah?.[p.key] || 'Not Logged';
         const cls = status === 'On Time' ? 'OnTime' : status === 'Not Logged' ? 'None' : status;
         const abbr = status === 'Jamaah' ? 'J' : status === 'On Time' ? 'T' : status === 'Qada' ? 'Q' : status === 'Missed' ? 'M' : '–';
@@ -1103,6 +1395,51 @@
     html += `</tbody></table>`;
     el.salahHeatmap.innerHTML = html;
 
+    el.salahHeatmap.querySelectorAll('.heatmap-date-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedDate = btn.dataset.jumpDate;
+        el.datePicker.value = selectedDate;
+        document.querySelector('.tab[data-tab="today"]')?.click();
+        renderAll();
+      });
+    });
+
+    // Prayer-by-prayer breakdown
+    el.prayerBreakdownList.innerHTML = '';
+    if (dates.length === 0) {
+      el.prayerBreakdownList.innerHTML = `<p class="card-desc">${t('noAnalyticsYet')}</p>`;
+    } else {
+      PRAYERS.forEach(p => {
+        let logged = 0;
+        let onTime = 0;
+        let jamaah = 0;
+        dates.forEach(d => {
+          const st = state.days[d]?.salah?.[p.key];
+          if (st && st !== 'Not Logged') {
+            logged++;
+            if (st === 'On Time' || st === 'Jamaah') onTime++;
+            if (st === 'Jamaah') jamaah++;
+          }
+        });
+        const pct = logged ? Math.round((onTime / logged) * 100) : 0;
+        const jamaahPct = logged ? Math.round((jamaah / logged) * 100) : 0;
+        const label = I18N[getLang()].prayers[p.key] || p.key;
+        const row = document.createElement('div');
+        row.className = 'habit-bar-row';
+        row.innerHTML = `
+          <div class="habit-bar-head">
+            <span>${label}</span>
+            <span>${onTime}/${logged} (${pct}% ${t('statusOnTime')} • ${jamaahPct}% ${t('statusJamaah')})</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        `;
+        el.prayerBreakdownList.appendChild(row);
+      });
+    }
+
+    // Habit consistency
     el.habitAnalyticsList.innerHTML = '';
     const totalDays = Math.max(dates.length, 1);
     state.habits.forEach(h => {
@@ -1133,8 +1470,14 @@
     return /^[=+\-@\t\r]/.test(val) ? `'${val}` : val;
   }
 
-  function buildSheetRows() {
-    const dates = Object.keys(state.days).sort((a, b) => b.localeCompare(a));
+  function unsanitizeExcelCell(val) {
+    if (typeof val !== 'string') return String(val ?? '');
+    return /^'[=+\-@\t\r]/.test(val) ? val.slice(1) : val;
+  }
+
+  function buildSheetRows(forExcel = true) {
+    const dates = Object.keys(state.days).filter(isValidISODate).sort((a, b) => b.localeCompare(a));
+    const safeCell = (v) => (forExcel ? sanitizeExcelCell(v) : v);
 
     const salahRows = dates.map(d => {
       const s = state.days[d].salah;
@@ -1151,7 +1494,7 @@
         Tahajjud: s.tahajjud ? 'Yes' : 'No',
         Duha: s.duha ? 'Yes' : 'No',
         Daily_Score: `${score}/5`,
-        Notes: sanitizeExcelCell(s.notes || '')
+        Notes: safeCell(s.notes || '')
       };
     });
 
@@ -1164,11 +1507,11 @@
           habitRows.push({
             Date: d,
             Habit_ID: h.id,
-            Habit_Name: sanitizeExcelCell(h.name),
+            Habit_Name: safeCell(h.name),
             Category: h.category,
-            Target: sanitizeExcelCell(h.target),
+            Target: safeCell(h.target),
             Completed: entry.completed ? 'Yes' : 'No',
-            Progress_Value: sanitizeExcelCell(entry.value || '')
+            Progress_Value: safeCell(entry.value || '')
           });
         }
       });
@@ -1184,9 +1527,9 @@
         return {
           Date: d,
           Mood: j.mood || '',
-          Gratitude: sanitizeExcelCell(j.gratitude || ''),
-          Reflection: sanitizeExcelCell(j.reflection || ''),
-          Dua_Focus: sanitizeExcelCell(j.dua || '')
+          Gratitude: safeCell(j.gratitude || ''),
+          Reflection: safeCell(j.reflection || ''),
+          Dua_Focus: safeCell(j.dua || '')
         };
       });
 
@@ -1207,9 +1550,19 @@
     };
   }
 
+  function getFilteredPreviewRows() {
+    const sheets = buildSheetRows(false);
+    const allRows = sheets[activeExcelSheet] || [];
+    const q = (el.excelSearchInput?.value || '').trim().toLowerCase();
+    if (!q) return allRows;
+    return allRows.filter(row =>
+      Object.values(row).some(v => String(v ?? '').toLowerCase().includes(q))
+    );
+  }
+
   function renderExcelPreview() {
-    const sheets = buildSheetRows();
-    const rows = sheets[activeExcelSheet] || [];
+    const rows = getFilteredPreviewRows();
+    el.excelRowCount.textContent = `${rows.length} ${t('rowsUnit')}`;
 
     if (rows.length === 0) {
       el.excelPreviewTable.innerHTML = `<p style="padding: 20px; margin: 0; color: var(--text-muted);">${t('noPreviewRows').replace('{sheet}', escapeHtml(activeExcelSheet))}</p>`;
@@ -1231,6 +1584,34 @@
 
     html += `</tbody></table>`;
     el.excelPreviewTable.innerHTML = html;
+  }
+
+  function exportActiveSheetCsv() {
+    const rows = getFilteredPreviewRows();
+    if (rows.length === 0) {
+      showToast(t('noPreviewRows').replace('{sheet}', activeExcelSheet).replace(/<[^>]+>/g, ''));
+      return;
+    }
+    const headers = Object.keys(rows[0]);
+    const csvCell = (val) => {
+      const safe = sanitizeExcelCell(String(val ?? ''));
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
+    const lines = [
+      headers.map(csvCell).join(','),
+      ...rows.map(r => headers.map(h => csvCell(r[h])).join(','))
+    ];
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const filename = `master-cottage-${activeExcelSheet.toLowerCase()}-${getTodayISO()}.csv`;
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(t('toastExportedCsv').replace('{file}', filename));
   }
 
   function buildXLSXWorkbook() {
@@ -1268,7 +1649,7 @@
 
   function downloadWorkbook(notify = true) {
     const data = getWorkbookBytes();
-    const filename = `salah-personal-tracker-${getTodayISO()}.xlsx`;
+    const filename = `master-cottage-salah-${getTodayISO()}.xlsx`;
     const blob = new Blob([data], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     });
@@ -1427,6 +1808,18 @@
   }
 
   // --- Import .xlsx ---
+  function parseExcelDate(raw) {
+    if (typeof raw === 'number' && Number.isFinite(raw)) {
+      const utcMs = Math.round((raw - 25569) * 86400 * 1000);
+      const d = new Date(utcMs);
+      if (!Number.isNaN(d.getTime())) {
+        return d.toISOString().slice(0, 10);
+      }
+    }
+    const str = String(raw ?? '').trim().slice(0, 10);
+    return isValidISODate(str) ? str : null;
+  }
+
   async function importWorkbookBuffer(buf, fileName, shouldSyncAfter = true) {
     if (typeof window.XLSX === 'undefined') {
       showToast(t('toastXlsxNotLoaded'));
@@ -1434,41 +1827,46 @@
     }
 
     const wb = window.XLSX.read(buf, { type: 'array' });
+    const VALID_SALAH_STATUSES = new Set([...PRAYER_STATUSES, 'Not Logged']);
 
     if (wb.Sheets['Salah_Log']) {
       const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Salah_Log']);
       rows.forEach(r => {
-        if (!r.Date) return;
-        const day = getDayRecord(String(r.Date).slice(0, 10));
+        const dateStr = parseExcelDate(r.Date);
+        if (!dateStr) return;
+        const day = getDayRecord(dateStr);
         PRAYERS.forEach(p => {
-          if (r[p.key]) day.salah[p.key] = r[p.key];
+          const val = String(r[p.key] ?? '').trim();
+          if (VALID_SALAH_STATUSES.has(val)) day.salah[p.key] = val;
         });
         day.salah.sunnah = r.Sunnah_Rawatib === 'Yes';
         day.salah.witr = r.Witr === 'Yes';
         day.salah.tahajjud = r.Tahajjud === 'Yes';
         day.salah.duha = r.Duha === 'Yes';
-        if (r.Notes) day.salah.notes = String(r.Notes);
+        if (r.Notes != null) day.salah.notes = unsanitizeExcelCell(String(r.Notes));
       });
     }
 
     if (wb.Sheets['Personal_Improvement']) {
       const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Personal_Improvement']);
       rows.forEach(r => {
-        if (!r.Date || !r.Habit_Name) return;
-        const dateStr = String(r.Date).slice(0, 10);
+        const dateStr = parseExcelDate(r.Date);
+        const habitName = unsanitizeExcelCell(String(r.Habit_Name ?? '')).trim();
+        if (!dateStr || !habitName) return;
         const day = getDayRecord(dateStr);
-        const hid = r.Habit_ID || ('h_' + r.Habit_Name.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+        const hid = r.Habit_ID ? String(r.Habit_ID).trim() : ('h_' + habitName.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
         if (!state.habits.some(h => h.id === hid)) {
           state.habits.push({
             id: hid,
-            name: String(r.Habit_Name),
-            category: r.Category || 'Spiritual',
-            target: r.Target || 'Daily'
+            name: habitName,
+            category: r.Category ? unsanitizeExcelCell(String(r.Category)).trim() : 'Spiritual',
+            target: r.Target ? unsanitizeExcelCell(String(r.Target)).trim() : 'Daily',
+            archived: false
           });
         }
         day.habits[hid] = {
           completed: r.Completed === 'Yes',
-          value: r.Progress_Value ? String(r.Progress_Value) : ''
+          value: r.Progress_Value != null ? unsanitizeExcelCell(String(r.Progress_Value)) : ''
         };
       });
     }
@@ -1476,12 +1874,13 @@
     if (wb.Sheets['Daily_Journal']) {
       const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Daily_Journal']);
       rows.forEach(r => {
-        if (!r.Date) return;
-        const day = getDayRecord(String(r.Date).slice(0, 10));
-        day.journal.mood = r.Mood || '';
-        day.journal.gratitude = r.Gratitude || '';
-        day.journal.reflection = r.Reflection || '';
-        day.journal.dua = r.Dua_Focus || '';
+        const dateStr = parseExcelDate(r.Date);
+        if (!dateStr) return;
+        const day = getDayRecord(dateStr);
+        day.journal.mood = r.Mood != null ? unsanitizeExcelCell(String(r.Mood)) : '';
+        day.journal.gratitude = r.Gratitude != null ? unsanitizeExcelCell(String(r.Gratitude)) : '';
+        day.journal.reflection = r.Reflection != null ? unsanitizeExcelCell(String(r.Reflection)) : '';
+        day.journal.dua = r.Dua_Focus != null ? unsanitizeExcelCell(String(r.Dua_Focus)) : '';
       });
     }
 
@@ -1584,8 +1983,8 @@
         throw new Error('Invalid backup structure');
       }
       state = {
-        habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : [...DEFAULT_HABITS],
-        days: parsed.days || {},
+        habits: normalizeHabits(parsed.habits),
+        days: normalizeDays(parsed.days),
         settings: { ...state.settings, ...(parsed.settings || {}) },
         lastSyncedAt: parsed.lastSyncedAt || null
       };
@@ -1664,6 +2063,10 @@
     const buildSheetXml = (def) => {
       const headers = def.rows.length ? Object.keys(def.rows[0]) : def.headers;
       const allRows = [headers, ...def.rows.map(r => headers.map(h => r[h] ?? ''))];
+      const colsXml = headers.map((h, i) => {
+        const maxLen = Math.min(48, Math.max(String(h).length + 4, ...def.rows.slice(0, 50).map(r => String(r[h] ?? '').length + 2), 12));
+        return `<col min="${i + 1}" max="${i + 1}" width="${maxLen}" customWidth="1"/>`;
+      }).join('');
       const rowsXml = allRows.map((row, rIdx) => {
         const cells = row.map((val, cIdx) => {
           const ref = `${colName(cIdx)}${rIdx + 1}`;
@@ -1674,13 +2077,13 @@
         }).join('');
         return `<row r="${rIdx + 1}">${cells}</row>`;
       }).join('');
-      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rowsXml}</sheetData></worksheet>`;
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${colsXml}</cols><sheetData>${rowsXml}</sheetData></worksheet>`;
     };
 
     const files = [
       {
         name: '[Content_Types].xml',
-        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
       },
       {
         name: '_rels/.rels',
@@ -1792,6 +2195,8 @@
   // --- Utilities ---
   function showToast(msg) {
     el.toast.textContent = msg;
+    el.toast.classList.remove('show');
+    void el.toast.offsetWidth;
     el.toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2800);
