@@ -170,6 +170,8 @@ button, input, select, textarea, label {
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .excel-status-group {
@@ -177,11 +179,18 @@ button, input, select, textarea, label {
   align-items: center;
   gap: 6px;
   flex: 1 1 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   justify-content: space-between;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   padding: 5px 6px 5px 10px;
   border-radius: 999px;
+}
+
+.excel-status-group .btn {
+  flex-shrink: 0;
 }
 
 .status-dot {
@@ -201,8 +210,9 @@ button, input, select, textarea, label {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text);
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1171,9 +1181,13 @@ button, input, select, textarea, label {
 
   .excel-status-group {
     flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .status-text {
+    flex: 1 1 auto;
+    min-width: 0;
     max-width: 180px;
   }
 
