@@ -758,19 +758,53 @@
     return `${ny}-${nm}-${nd}`;
   }
 
-  function formatHijri(dateStr) {
-    try {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const locale = getLang() === 'bn' ? 'bn-BD-u-ca-islamic-umalqura' : 'en-TN-u-ca-islamic-umalqura';
-      return new Intl.DateTimeFormat(locale, {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      }).format(dt);
-    } catch {
-      return '';
+  function gregorianToHijriFallback(y, m, d) {
+    const jd = Math.floor((1461 * (y + 4800 + Math.floor((m - 14) / 12))) / 4)
+      + Math.floor((367 * (m - 2 - 12 * Math.floor((m - 14) / 12))) / 12)
+      - Math.floor((3 * Math.floor((y + 4900 + Math.floor((m - 14) / 12)) / 100)) / 4)
+      + d - 32075;
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719))
+      + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+    l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50))
+      - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+    const hm = Math.floor((24 * l) / 709);
+    const hd = l - Math.floor((709 * hm) / 24);
+    const hy = 30 * n + j - 30;
+    const enMonths = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Awwal', 'Jumada al-Akhirah', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah'];
+    const bnMonths = ['মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জুমাদাল উলা', 'জুমাদাল আখিরাহ', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
+    if (getLang() === 'bn') {
+      const toBnDigits = (num) => String(num).replace(/\d/g, ch => '০১২৩৪৫৬৭৮৯'[ch]);
+      return `${toBnDigits(hd)} ${bnMonths[hm - 1] || ''} ${toBnDigits(hy)} হিজরি`;
     }
+    return `${enMonths[hm - 1] || ''} ${hd}, ${hy} AH`;
+  }
+
+  function formatHijri(dateStr) {
+    if (!isValidISODate(dateStr)) return '';
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d, 12, 0, 0);
+    const candidates = getLang() === 'bn'
+      ? ['bn-BD-u-ca-islamic-umalqura', 'bn-u-ca-islamic-umalqura', 'bn-u-ca-islamic']
+      : ['en-u-ca-islamic-umalqura', 'en-TN-u-ca-islamic-umalqura', 'en-u-ca-islamic'];
+    for (const loc of candidates) {
+      try {
+        const fmt = new Intl.DateTimeFormat(loc, {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        const cal = fmt.resolvedOptions()?.calendar || '';
+        if (cal.startsWith('islamic')) {
+          return fmt.format(dt);
+        }
+      } catch {
+        // try next locale
+      }
+    }
+    return gregorianToHijriFallback(y, m, d);
   }
 
   // --- Event Bindings ---
