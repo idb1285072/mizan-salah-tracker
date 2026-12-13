@@ -98,6 +98,7 @@
       btnResetData: 'Reset Data',
       excelNotLinked: 'Excel: Not Linked',
       linkExcelFile: 'Link Excel File',
+      openExcel: 'Open .xlsx',
       changeFile: 'Change File',
       reconnect: 'Reconnect',
       syncedPrefix: 'Synced:',
@@ -111,6 +112,25 @@
       daysUnit: 'days',
       noPreviewRows: 'No entries recorded for <strong>{sheet}</strong> yet. Log a prayer, habit, or reflection in Today\'s Log.',
       confirmReset: 'Reset all Salah, habit, and journal data stored in this browser? Make sure you have exported your Excel or JSON backup first.',
+      confirmDeleteHabit: 'Remove "{name}" from your daily list? Past logged history will be preserved in Excel & Analytics.',
+      editHabitTitle: 'Edit habit',
+      removeHabitTitle: 'Remove habit',
+      toastAddedHabit: 'Added habit: {name}',
+      toastUpdatedHabit: 'Updated habit: {name}',
+      toastRemovedHabit: 'Removed habit: {name}',
+      toastAutoDlOn: 'Auto-download .xlsx enabled',
+      toastAutoDlOff: 'Auto-download .xlsx disabled',
+      toastDownloaded: 'Downloaded {file}',
+      toastLinked: 'Linked & synced to {file}',
+      toastLinkFailed: 'Could not link file. Try Export .xlsx instead.',
+      toastReconnected: 'Reconnected to {file}',
+      toastXlsxNotLoaded: 'Excel library not loaded (offline).',
+      toastImported: 'Imported data from {file}',
+      toastImportFailed: 'Failed to read Excel file. Make sure it is a valid .xlsx.',
+      toastBackupJson: 'Downloaded JSON backup',
+      toastRestoredJson: 'Restored backup from {file}',
+      toastInvalidJson: 'Invalid JSON backup file.',
+      toastResetDone: 'All local data has been reset',
       prayers: { Fajr: 'Fajr', Dhuhr: 'Dhuhr', Asr: 'Asr', Maghrib: 'Maghrib', Isha: 'Isha' },
       defaultHabits: {
         h_quran: { name: 'Quran Reading', target: '4 pages' },
@@ -193,6 +213,7 @@
       btnResetData: 'ডাটা রিসেট',
       excelNotLinked: 'এক্সেল: সংযুক্ত নয়',
       linkExcelFile: 'এক্সেল ফাইল যুক্ত করুন',
+      openExcel: 'ফাইল খুলুন',
       changeFile: 'ফাইল পরিবর্তন',
       reconnect: 'পুনঃসংযোগ',
       syncedPrefix: 'সিঙ্ক হয়েছে:',
@@ -206,6 +227,25 @@
       daysUnit: 'দিন',
       noPreviewRows: '<strong>{sheet}</strong>-এর জন্য এখনো কোনো এন্ট্রি নেই। আজকের লগ থেকে সালাহ, অভ্যাস বা মুহাসাবা যোগ করুন।',
       confirmReset: 'এই ব্রাউজারে সেভ থাকা সকল সালাহ, অভ্যাস ও জার্নাল ডাটা মুছে ফেলবেন? আগে এক্সেল বা JSON ব্যাকআপ নিয়েছেন কিনা নিশ্চিত করুন।',
+      confirmDeleteHabit: 'দৈনিক তালিকা থেকে "{name}" সরিয়ে ফেলবেন? আগের লগ করা তথ্য এক্সেল ও বিশ্লেষণে সংরক্ষিত থাকবে।',
+      editHabitTitle: 'সম্পাদনা',
+      removeHabitTitle: 'মুছে ফেলুন',
+      toastAddedHabit: 'নতুন অভ্যাস যোগ হয়েছে: {name}',
+      toastUpdatedHabit: 'অভ্যাস আপডেট হয়েছে: {name}',
+      toastRemovedHabit: 'অভ্যাস মুছে ফেলা হয়েছে: {name}',
+      toastAutoDlOn: 'স্বয়ংক্রিয় .xlsx ডাউনলোড চালু হয়েছে',
+      toastAutoDlOff: 'স্বয়ংক্রিয় .xlsx ডাউনলোড বন্ধ হয়েছে',
+      toastDownloaded: 'ডাউনলোড হয়েছে: {file}',
+      toastLinked: 'যুক্ত ও সিঙ্ক হয়েছে: {file}',
+      toastLinkFailed: 'ফাইল যুক্ত করা যায়নি। Export .xlsx ব্যবহার করুন।',
+      toastReconnected: 'পুনঃসংযোগ হয়েছে: {file}',
+      toastXlsxNotLoaded: 'এক্সেল লাইব্রেরি লোড হয়নি (অফলাইন)।',
+      toastImported: '{file} থেকে ডাটা ইমপোর্ট হয়েছে',
+      toastImportFailed: 'এক্সেল ফাইল পড়া যায়নি। সঠিক .xlsx ফাইল কিনা দেখুন।',
+      toastBackupJson: 'JSON ব্যাকআপ ডাউনলোড হয়েছে',
+      toastRestoredJson: '{file} থেকে ব্যাকআপ রিস্টোর হয়েছে',
+      toastInvalidJson: 'সঠিক JSON ব্যাকআপ ফাইল নয়।',
+      toastResetDone: 'সকল লোকাল ডাটা রিসেট হয়েছে',
       prayers: { Fajr: 'ফজর', Dhuhr: 'যোহর', Asr: 'আসর', Maghrib: 'মাগরিব', Isha: 'ইশা' },
       defaultHabits: {
         h_quran: { name: 'কুরআন তিলাওয়াত', target: '৪ পৃষ্ঠা' },
@@ -230,8 +270,13 @@
   // Application State
   let state = loadState();
   let selectedDate = getTodayISO();
+  let lastKnownToday = selectedDate;
   let activeExcelSheet = 'Salah_Log';
   let linkedFileHandle = null;
+  let linkedFileHandleName = '';
+  let needsReconnectHandle = false;
+  let editingHabitId = null;
+  let pendingSync = false;
   let syncDebounceTimer = null;
   let toastTimer = null;
 
@@ -272,6 +317,7 @@
     excelStatusDot: document.getElementById('excelStatusDot'),
     excelStatusText: document.getElementById('excelStatusText'),
     btnLinkExcel: document.getElementById('btnLinkExcel'),
+    btnOpenExcel: document.getElementById('btnOpenExcel'),
     btnReconnectExcel: document.getElementById('btnReconnectExcel'),
     btnExportExcel: document.getElementById('btnExportExcel'),
     inputImportExcel: document.getElementById('inputImportExcel'),
@@ -315,9 +361,11 @@
       el.btnLinkExcel.textContent = t('exportXlsx');
       el.btnLinkExcel.title = 'Direct file linking requires Chrome/Edge on localhost or HTTPS. Click to export .xlsx.';
     } else {
+      el.btnOpenExcel.classList.remove('hidden');
       await checkSavedFileHandle();
     }
 
+    el.datePicker.max = getTodayISO();
     el.datePicker.value = selectedDate;
     bindEvents();
     renderAll();
@@ -347,6 +395,7 @@
   }
 
   function saveStateLocal() {
+    pruneEmptyDays();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -354,29 +403,57 @@
     }
   }
 
+  function createEmptyDay() {
+    return {
+      salah: {
+        Fajr: 'Not Logged',
+        Dhuhr: 'Not Logged',
+        Asr: 'Not Logged',
+        Maghrib: 'Not Logged',
+        Isha: 'Not Logged',
+        sunnah: false,
+        witr: false,
+        tahajjud: false,
+        duha: false,
+        notes: ''
+      },
+      habits: {},
+      journal: {
+        mood: '',
+        gratitude: '',
+        reflection: '',
+        dua: ''
+      }
+    };
+  }
+
+  function isDayEmpty(day) {
+    if (!day) return true;
+    const s = day.salah || {};
+    const anyPrayer = PRAYERS.some(p => s[p.key] && s[p.key] !== 'Not Logged');
+    const anyNafl = Boolean(s.sunnah || s.witr || s.tahajjud || s.duha || (s.notes && s.notes.trim()));
+    const habits = day.habits || {};
+    const anyHabit = Object.values(habits).some(h => h && (h.completed || (h.value && String(h.value).trim())));
+    const j = day.journal || {};
+    const anyJournal = Boolean(j.mood || (j.gratitude && j.gratitude.trim()) || (j.reflection && j.reflection.trim()) || (j.dua && j.dua.trim()));
+    return !(anyPrayer || anyNafl || anyHabit || anyJournal);
+  }
+
+  function pruneEmptyDays() {
+    Object.keys(state.days).forEach(d => {
+      if (isDayEmpty(state.days[d])) {
+        delete state.days[d];
+      }
+    });
+  }
+
+  function peekDayRecord(dateStr) {
+    return state.days[dateStr] || createEmptyDay();
+  }
+
   function getDayRecord(dateStr) {
     if (!state.days[dateStr]) {
-      state.days[dateStr] = {
-        salah: {
-          Fajr: 'Not Logged',
-          Dhuhr: 'Not Logged',
-          Asr: 'Not Logged',
-          Maghrib: 'Not Logged',
-          Isha: 'Not Logged',
-          sunnah: false,
-          witr: false,
-          tahajjud: false,
-          duha: false,
-          notes: ''
-        },
-        habits: {},
-        journal: {
-          mood: '',
-          gratitude: '',
-          reflection: '',
-          dua: ''
-        }
-      };
+      state.days[dateStr] = createEmptyDay();
     }
     return state.days[dateStr];
   }
@@ -402,7 +479,8 @@
     try {
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
-      return new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', {
+      const locale = getLang() === 'bn' ? 'bn-BD-u-ca-islamic-umalqura' : 'en-TN-u-ca-islamic-umalqura';
+      return new Intl.DateTimeFormat(locale, {
         day: 'numeric',
         month: 'long',
         year: 'numeric'
@@ -435,21 +513,29 @@
     // Date navigation
     el.datePicker.addEventListener('change', (e) => {
       if (e.target.value) {
-        selectedDate = e.target.value;
+        const today = getTodayISO();
+        selectedDate = e.target.value > today ? today : e.target.value;
+        el.datePicker.value = selectedDate;
         renderAll();
       }
     });
     el.btnPrevDay.addEventListener('click', () => {
+      flushPendingSync();
       selectedDate = shiftDate(selectedDate, -1);
       el.datePicker.value = selectedDate;
       renderAll();
     });
     el.btnNextDay.addEventListener('click', () => {
-      selectedDate = shiftDate(selectedDate, 1);
+      const today = getTodayISO();
+      if (selectedDate >= today) return;
+      flushPendingSync();
+      const next = shiftDate(selectedDate, 1);
+      selectedDate = next > today ? today : next;
       el.datePicker.value = selectedDate;
       renderAll();
     });
     el.btnToday.addEventListener('click', () => {
+      flushPendingSync();
       selectedDate = getTodayISO();
       el.datePicker.value = selectedDate;
       renderAll();
@@ -474,14 +560,17 @@
       commitEntryDebounced();
     });
 
-    // Add Habit
+    // Add / Edit Habit
     el.btnOpenAddHabit.addEventListener('click', () => {
+      editingHabitId = null;
+      el.addHabitForm.reset();
       el.addHabitForm.classList.toggle('hidden');
       if (!el.addHabitForm.classList.contains('hidden')) {
         el.newHabitName.focus();
       }
     });
     el.btnCancelAddHabit.addEventListener('click', () => {
+      editingHabitId = null;
       el.addHabitForm.classList.add('hidden');
       el.addHabitForm.reset();
     });
@@ -489,18 +578,37 @@
       e.preventDefault();
       const name = el.newHabitName.value.trim();
       if (!name) return;
+      const category = el.newHabitCategory.value;
+      const target = el.newHabitTarget.value.trim() || 'Daily';
+
+      if (editingHabitId) {
+        const existing = state.habits.find(h => h.id === editingHabitId);
+        if (existing) {
+          existing.name = name;
+          existing.category = category;
+          existing.target = target;
+        }
+        editingHabitId = null;
+        el.addHabitForm.reset();
+        el.addHabitForm.classList.add('hidden');
+        commitEntry();
+        renderHabits();
+        showToast(t('toastUpdatedHabit').replace('{name}', name));
+        return;
+      }
+
       const newHabit = {
         id: 'h_' + Date.now(),
         name,
-        category: el.newHabitCategory.value,
-        target: el.newHabitTarget.value.trim() || 'Daily'
+        category,
+        target
       };
       state.habits.push(newHabit);
       el.addHabitForm.reset();
       el.addHabitForm.classList.add('hidden');
       commitEntry();
       renderHabits();
-      showToast(`Added habit: ${name}`);
+      showToast(t('toastAddedHabit').replace('{name}', name));
     });
 
     // Mood & Journal
@@ -526,6 +634,7 @@
 
     // Excel Controls
     el.btnLinkExcel.addEventListener('click', handleLinkOrExportClick);
+    el.btnOpenExcel.addEventListener('click', handleOpenExistingExcel);
     el.btnReconnectExcel.addEventListener('click', reconnectSavedHandle);
     el.btnExportExcel.addEventListener('click', () => downloadWorkbook(true));
     el.inputImportExcel.addEventListener('change', handleImportExcel);
@@ -533,7 +642,7 @@
     el.chkAutoDownload.addEventListener('change', () => {
       state.settings.autoDownload = el.chkAutoDownload.checked;
       saveStateLocal();
-      showToast(state.settings.autoDownload ? 'Auto-download .xlsx enabled' : 'Auto-download .xlsx disabled');
+      showToast(t(state.settings.autoDownload ? 'toastAutoDlOn' : 'toastAutoDlOff'));
     });
 
     el.btnDismissBanner.addEventListener('click', () => {
@@ -557,8 +666,19 @@
       saveStateLocal();
       applyLanguage(next);
       renderAll();
-      updateExcelStatusUI(Boolean(linkedFileHandle), linkedFileHandle ? linkedFileHandle.name : '', false);
+      updateExcelStatusUI(Boolean(linkedFileHandle), linkedFileHandleName, needsReconnectHandle);
     });
+
+    // Lifecycle: flush pending sync & handle midnight rollover
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        flushPendingSync();
+      } else {
+        checkMidnightRollover();
+      }
+    });
+    window.addEventListener('focus', checkMidnightRollover);
+    window.addEventListener('beforeunload', flushPendingSync);
 
     // Data Backup / Restore / Reset
     el.btnBackupJson.addEventListener('click', handleBackupJson);
@@ -610,6 +730,7 @@
       el.btnLinkExcel.textContent = t('linkExcelFile');
     }
     el.btnReconnectExcel.textContent = t('reconnect');
+    el.btnOpenExcel.textContent = t('openExcel');
   }
 
   // --- Commit & Auto-Sync to Excel ---
@@ -620,12 +741,37 @@
   }
 
   function commitEntryDebounced() {
+    pendingSync = true;
     saveStateLocal();
     clearTimeout(syncDebounceTimer);
     syncDebounceTimer = setTimeout(() => {
+      pendingSync = false;
       renderSummaryStrip();
       syncToExcelIfConfigured();
     }, 600);
+  }
+
+  function flushPendingSync() {
+    if (!pendingSync) return;
+    clearTimeout(syncDebounceTimer);
+    pendingSync = false;
+    saveStateLocal();
+    renderSummaryStrip();
+    syncToExcelIfConfigured();
+  }
+
+  function checkMidnightRollover() {
+    const newToday = getTodayISO();
+    if (newToday !== lastKnownToday) {
+      const wasOnYesterday = selectedDate === lastKnownToday;
+      lastKnownToday = newToday;
+      el.datePicker.max = newToday;
+      if (wasOnYesterday) {
+        selectedDate = newToday;
+        el.datePicker.value = selectedDate;
+      }
+      renderAll();
+    }
   }
 
   async function syncToExcelIfConfigured() {
@@ -641,6 +787,9 @@
 
   // --- Rendering ---
   function renderAll() {
+    const today = getTodayISO();
+    el.datePicker.max = today;
+    el.btnNextDay.disabled = selectedDate >= today;
     el.hijriDate.textContent = formatHijri(selectedDate);
     renderSalah();
     renderHabits();
@@ -655,7 +804,7 @@
   }
 
   function renderSalah() {
-    const day = getDayRecord(selectedDate);
+    const day = peekDayRecord(selectedDate);
     el.salahList.innerHTML = '';
 
     PRAYERS.forEach(p => {
@@ -681,11 +830,14 @@
       PRAYER_STATUSES.forEach(status => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'status-btn' + (currentStatus === status ? ' active' : '');
+        const isActive = currentStatus === status;
+        btn.className = 'status-btn' + (isActive ? ' active' : '');
         btn.dataset.status = status;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         btn.textContent = t(statusKeyMap[status]);
         btn.addEventListener('click', () => {
-          day.salah[p.key] = currentStatus === status ? 'Not Logged' : status;
+          const writeDay = getDayRecord(selectedDate);
+          writeDay.salah[p.key] = currentStatus === status ? 'Not Logged' : status;
           renderSalah();
           commitEntry();
         });
@@ -707,24 +859,29 @@
     el.salahDayBadge.textContent = `${Math.round((completedCount / 5) * 100)}%`;
   }
 
+  const CAT_KEY_MAP = {
+    Spiritual: 'catSpiritual',
+    Knowledge: 'catKnowledge',
+    Health: 'catHealth',
+    Character: 'catCharacter',
+    Productivity: 'catProductivity'
+  };
+
+  function getActiveHabits() {
+    return state.habits.filter(h => !h.archived);
+  }
+
   function renderHabits() {
-    const day = getDayRecord(selectedDate);
+    const day = peekDayRecord(selectedDate);
     el.habitList.innerHTML = '';
 
-    if (state.habits.length === 0) {
+    const activeHabits = getActiveHabits();
+    if (activeHabits.length === 0) {
       el.habitList.innerHTML = `<p class="card-desc">${t('noHabits')}</p>`;
       return;
     }
 
-    const catKeyMap = {
-      Spiritual: 'catSpiritual',
-      Knowledge: 'catKnowledge',
-      Health: 'catHealth',
-      Character: 'catCharacter',
-      Productivity: 'catProductivity'
-    };
-
-    state.habits.forEach(habit => {
+    activeHabits.forEach(habit => {
       const entry = day.habits[habit.id] || { completed: false, value: '' };
       const item = document.createElement('div');
       item.className = 'habit-item' + (entry.completed ? ' completed' : '');
@@ -732,7 +889,7 @@
       const defHabit = I18N[getLang()].defaultHabits[habit.id];
       const displayName = defHabit ? defHabit.name : habit.name;
       const displayTarget = defHabit ? defHabit.target : habit.target;
-      const displayCat = catKeyMap[habit.category] ? t(catKeyMap[habit.category]) : habit.category;
+      const displayCat = CAT_KEY_MAP[habit.category] ? t(CAT_KEY_MAP[habit.category]) : habit.category;
 
       const left = document.createElement('div');
       left.className = 'habit-left';
@@ -742,7 +899,9 @@
       cb.className = 'habit-checkbox';
       cb.checked = Boolean(entry.completed);
       cb.addEventListener('change', () => {
-        day.habits[habit.id] = { ...entry, completed: cb.checked };
+        const writeDay = getDayRecord(selectedDate);
+        const cur = writeDay.habits[habit.id] || { completed: false, value: '' };
+        writeDay.habits[habit.id] = { ...cur, completed: cb.checked };
         renderHabits();
         commitEntry();
       });
@@ -769,23 +928,46 @@
       valInput.placeholder = t('qtyPlaceholder');
       valInput.value = entry.value || '';
       valInput.addEventListener('input', () => {
-        day.habits[habit.id] = { ...entry, completed: cb.checked, value: valInput.value };
+        const writeDay = getDayRecord(selectedDate);
+        writeDay.habits[habit.id] = { completed: cb.checked, value: valInput.value };
         commitEntryDebounced();
+      });
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn-edit-habit';
+      editBtn.title = t('editHabitTitle');
+      editBtn.innerHTML = '&#9998;';
+      editBtn.addEventListener('click', () => {
+        editingHabitId = habit.id;
+        el.newHabitName.value = habit.name;
+        el.newHabitCategory.value = habit.category || 'Spiritual';
+        el.newHabitTarget.value = habit.target || '';
+        el.addHabitForm.classList.remove('hidden');
+        el.newHabitName.focus();
       });
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'btn-delete-habit';
-      delBtn.title = 'Remove habit';
+      delBtn.title = t('removeHabitTitle');
       delBtn.innerHTML = '&times;';
       delBtn.addEventListener('click', () => {
-        state.habits = state.habits.filter(h => h.id !== habit.id);
+        const msg = t('confirmDeleteHabit').replace('{name}', displayName);
+        if (!window.confirm(msg)) return;
+        const hasHistory = Object.values(state.days).some(d => d?.habits?.[habit.id]);
+        if (hasHistory) {
+          habit.archived = true;
+        } else {
+          state.habits = state.habits.filter(h => h.id !== habit.id);
+        }
         renderHabits();
         commitEntry();
-        showToast(`Removed habit: ${habit.name}`);
+        showToast(t('toastRemovedHabit').replace('{name}', displayName));
       });
 
       right.appendChild(valInput);
+      right.appendChild(editBtn);
       right.appendChild(delBtn);
 
       item.appendChild(left);
@@ -795,7 +977,7 @@
   }
 
   function renderJournal() {
-    const day = getDayRecord(selectedDate);
+    const day = peekDayRecord(selectedDate);
     el.moodSelector.querySelectorAll('.mood-btn').forEach(btn => {
       btn.classList.toggle('active', day.journal.mood === btn.dataset.mood);
     });
@@ -805,12 +987,13 @@
   }
 
   function renderSummaryStrip() {
-    const day = getDayRecord(selectedDate);
+    const day = peekDayRecord(selectedDate);
+    const activeHabits = getActiveHabits();
     const salahDone = countSalahCompleted(day.salah);
-    const habitsDone = state.habits.filter(h => day.habits[h.id]?.completed).length;
+    const habitsDone = activeHabits.filter(h => day.habits[h.id]?.completed).length;
 
     el.todaySalahScore.textContent = `${salahDone} / 5`;
-    el.todayHabitsScore.textContent = `${habitsDone} / ${state.habits.length}`;
+    el.todayHabitsScore.textContent = `${habitsDone} / ${activeHabits.length}`;
 
     const streaks = calculateStreaks();
     el.currentStreakVal.textContent = `${streaks.current} ${streaks.current === 1 ? t('daySingular') : t('dayPlural')}`;
@@ -924,14 +1107,16 @@
     const totalDays = Math.max(dates.length, 1);
     state.habits.forEach(h => {
       const doneCount = dates.filter(d => state.days[d]?.habits?.[h.id]?.completed).length;
+      if (h.archived && doneCount === 0) return;
       const pct = dates.length ? Math.round((doneCount / totalDays) * 100) : 0;
       const defHabit = I18N[getLang()].defaultHabits[h.id];
       const displayName = defHabit ? defHabit.name : h.name;
+      const displayCat = CAT_KEY_MAP[h.category] ? t(CAT_KEY_MAP[h.category]) : h.category;
       const row = document.createElement('div');
       row.className = 'habit-bar-row';
       row.innerHTML = `
         <div class="habit-bar-head">
-          <span>${escapeHtml(displayName)} <small class="cat-badge">${escapeHtml(h.category)}</small></span>
+          <span>${escapeHtml(displayName)} <small class="cat-badge">${escapeHtml(displayCat)}</small></span>
           <span>${doneCount} / ${dates.length} ${t('daysUnit')} (${pct}%)</span>
         </div>
         <div class="progress-track">
@@ -943,6 +1128,11 @@
   }
 
   // --- Excel Data Builders ---
+  function sanitizeExcelCell(val) {
+    if (typeof val !== 'string') return val;
+    return /^[=+\-@\t\r]/.test(val) ? `'${val}` : val;
+  }
+
   function buildSheetRows() {
     const dates = Object.keys(state.days).sort((a, b) => b.localeCompare(a));
 
@@ -961,7 +1151,7 @@
         Tahajjud: s.tahajjud ? 'Yes' : 'No',
         Duha: s.duha ? 'Yes' : 'No',
         Daily_Score: `${score}/5`,
-        Notes: s.notes || ''
+        Notes: sanitizeExcelCell(s.notes || '')
       };
     });
 
@@ -974,11 +1164,11 @@
           habitRows.push({
             Date: d,
             Habit_ID: h.id,
-            Habit_Name: h.name,
+            Habit_Name: sanitizeExcelCell(h.name),
             Category: h.category,
-            Target: h.target,
+            Target: sanitizeExcelCell(h.target),
             Completed: entry.completed ? 'Yes' : 'No',
-            Progress_Value: entry.value || ''
+            Progress_Value: sanitizeExcelCell(entry.value || '')
           });
         }
       });
@@ -994,9 +1184,9 @@
         return {
           Date: d,
           Mood: j.mood || '',
-          Gratitude: j.gratitude || '',
-          Reflection: j.reflection || '',
-          Dua_Focus: j.dua || ''
+          Gratitude: sanitizeExcelCell(j.gratitude || ''),
+          Reflection: sanitizeExcelCell(j.reflection || ''),
+          Dua_Focus: sanitizeExcelCell(j.dua || '')
         };
       });
 
@@ -1005,7 +1195,7 @@
       { Metric: 'Total Days Logged', Value: dates.length },
       { Metric: 'Current Salah Streak (Days)', Value: streaks.current },
       { Metric: 'Best Salah Streak (Days)', Value: streaks.best },
-      { Metric: 'Active Habits Tracked', Value: state.habits.length },
+      { Metric: 'Active Habits Tracked', Value: getActiveHabits().length },
       { Metric: 'Last Updated', Value: new Date().toLocaleString() }
     ];
 
@@ -1022,7 +1212,7 @@
     const rows = sheets[activeExcelSheet] || [];
 
     if (rows.length === 0) {
-      el.excelPreviewTable.innerHTML = `<p style="padding: 20px; margin: 0; color: var(--text-muted);">${t('noPreviewRows').replace('{sheet}', activeExcelSheet)}</p>`;
+      el.excelPreviewTable.innerHTML = `<p style="padding: 20px; margin: 0; color: var(--text-muted);">${t('noPreviewRows').replace('{sheet}', escapeHtml(activeExcelSheet))}</p>`;
       return;
     }
 
@@ -1094,7 +1284,7 @@
     state.lastSyncedAt = new Date().toISOString();
     saveStateLocal();
     renderSummaryStrip();
-    if (notify) showToast(`Downloaded ${filename}`);
+    if (notify) showToast(t('toastDownloaded').replace('{file}', filename));
   }
 
   // --- File System Access API (Live Excel Sync) ---
@@ -1120,11 +1310,45 @@
       await saveHandleToIDB(handle);
       await writeWorkbookToHandle(handle);
       updateExcelStatusUI(true, handle.name);
-      showToast(`Linked & synced to ${handle.name}`);
+      showToast(t('toastLinked').replace('{file}', handle.name));
     } catch (err) {
       if (err.name !== 'AbortError') {
         console.error('File link failed:', err);
-        showToast('Could not link file. Try Export .xlsx instead.');
+        showToast(t('toastLinkFailed'));
+      }
+    }
+  }
+
+  async function handleOpenExistingExcel() {
+    if (typeof window.showOpenFilePicker !== 'function') return;
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{
+          description: 'Excel Workbook',
+          accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] }
+        }],
+        multiple: false
+      });
+      if (!handle) return;
+
+      const perm = await handle.requestPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') return;
+
+      const file = await handle.getFile();
+      const buf = await file.arrayBuffer();
+      if (buf.byteLength > 0 && typeof window.XLSX !== 'undefined') {
+        await importWorkbookBuffer(buf, handle.name, false);
+      }
+
+      linkedFileHandle = handle;
+      await saveHandleToIDB(handle);
+      await writeWorkbookToHandle(handle);
+      updateExcelStatusUI(true, handle.name);
+      showToast(t('toastLinked').replace('{file}', handle.name));
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        console.error('Open & link failed:', err);
+        showToast(t('toastImportFailed'));
       }
     }
   }
@@ -1172,7 +1396,7 @@
       if (perm === 'granted') {
         linkedFileHandle = handle;
         await writeWorkbookToHandle(handle);
-        showToast(`Reconnected to ${handle.name}`);
+        showToast(t('toastReconnected').replace('{file}', handle.name));
       }
     } catch (err) {
       console.error('Reconnect failed:', err);
@@ -1180,91 +1404,105 @@
   }
 
   function updateExcelStatusUI(isSynced, fileName = '', needsReconnect = false) {
+    linkedFileHandleName = fileName || '';
+    needsReconnectHandle = Boolean(needsReconnect && !isSynced && fileName);
     if (isSynced) {
       el.excelStatusDot.classList.add('synced');
       el.excelStatusText.textContent = `${t('syncedPrefix')} ${fileName}`;
       el.btnLinkExcel.textContent = t('changeFile');
       el.btnReconnectExcel.classList.add('hidden');
-    } else if (needsReconnect && fileName) {
+    } else if (needsReconnectHandle) {
       el.excelStatusDot.classList.remove('synced');
       el.excelStatusText.textContent = `${t('pausedPrefix')} ${fileName}`;
+      el.btnLinkExcel.textContent = t('linkExcelFile');
       el.btnReconnectExcel.classList.remove('hidden');
     } else {
       el.excelStatusDot.classList.remove('synced');
       el.excelStatusText.textContent = t('excelNotLinked');
+      if (supportsFileSystemAccess()) {
+        el.btnLinkExcel.textContent = t('linkExcelFile');
+      }
       el.btnReconnectExcel.classList.add('hidden');
     }
   }
 
   // --- Import .xlsx ---
+  async function importWorkbookBuffer(buf, fileName, shouldSyncAfter = true) {
+    if (typeof window.XLSX === 'undefined') {
+      showToast(t('toastXlsxNotLoaded'));
+      return false;
+    }
+
+    const wb = window.XLSX.read(buf, { type: 'array' });
+
+    if (wb.Sheets['Salah_Log']) {
+      const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Salah_Log']);
+      rows.forEach(r => {
+        if (!r.Date) return;
+        const day = getDayRecord(String(r.Date).slice(0, 10));
+        PRAYERS.forEach(p => {
+          if (r[p.key]) day.salah[p.key] = r[p.key];
+        });
+        day.salah.sunnah = r.Sunnah_Rawatib === 'Yes';
+        day.salah.witr = r.Witr === 'Yes';
+        day.salah.tahajjud = r.Tahajjud === 'Yes';
+        day.salah.duha = r.Duha === 'Yes';
+        if (r.Notes) day.salah.notes = String(r.Notes);
+      });
+    }
+
+    if (wb.Sheets['Personal_Improvement']) {
+      const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Personal_Improvement']);
+      rows.forEach(r => {
+        if (!r.Date || !r.Habit_Name) return;
+        const dateStr = String(r.Date).slice(0, 10);
+        const day = getDayRecord(dateStr);
+        const hid = r.Habit_ID || ('h_' + r.Habit_Name.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+        if (!state.habits.some(h => h.id === hid)) {
+          state.habits.push({
+            id: hid,
+            name: String(r.Habit_Name),
+            category: r.Category || 'Spiritual',
+            target: r.Target || 'Daily'
+          });
+        }
+        day.habits[hid] = {
+          completed: r.Completed === 'Yes',
+          value: r.Progress_Value ? String(r.Progress_Value) : ''
+        };
+      });
+    }
+
+    if (wb.Sheets['Daily_Journal']) {
+      const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Daily_Journal']);
+      rows.forEach(r => {
+        if (!r.Date) return;
+        const day = getDayRecord(String(r.Date).slice(0, 10));
+        day.journal.mood = r.Mood || '';
+        day.journal.gratitude = r.Gratitude || '';
+        day.journal.reflection = r.Reflection || '';
+        day.journal.dua = r.Dua_Focus || '';
+      });
+    }
+
+    saveStateLocal();
+    renderAll();
+    if (shouldSyncAfter) {
+      await syncToExcelIfConfigured();
+      showToast(t('toastImported').replace('{file}', fileName));
+    }
+    return true;
+  }
+
   async function handleImportExcel(e) {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (typeof window.XLSX === 'undefined') {
-      showToast('Excel library not loaded.');
-      return;
-    }
-
     try {
       const buf = await file.arrayBuffer();
-      const wb = window.XLSX.read(buf, { type: 'array' });
-
-      if (wb.Sheets['Salah_Log']) {
-        const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Salah_Log']);
-        rows.forEach(r => {
-          if (!r.Date) return;
-          const day = getDayRecord(String(r.Date).slice(0, 10));
-          PRAYERS.forEach(p => {
-            if (r[p.key]) day.salah[p.key] = r[p.key];
-          });
-          day.salah.sunnah = r.Sunnah_Rawatib === 'Yes';
-          day.salah.witr = r.Witr === 'Yes';
-          day.salah.tahajjud = r.Tahajjud === 'Yes';
-          day.salah.duha = r.Duha === 'Yes';
-          if (r.Notes) day.salah.notes = String(r.Notes);
-        });
-      }
-
-      if (wb.Sheets['Personal_Improvement']) {
-        const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Personal_Improvement']);
-        rows.forEach(r => {
-          if (!r.Date || !r.Habit_Name) return;
-          const dateStr = String(r.Date).slice(0, 10);
-          const day = getDayRecord(dateStr);
-          const hid = r.Habit_ID || ('h_' + r.Habit_Name.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
-          if (!state.habits.some(h => h.id === hid)) {
-            state.habits.push({
-              id: hid,
-              name: String(r.Habit_Name),
-              category: r.Category || 'Spiritual',
-              target: r.Target || 'Daily'
-            });
-          }
-          day.habits[hid] = {
-            completed: r.Completed === 'Yes',
-            value: r.Progress_Value ? String(r.Progress_Value) : ''
-          };
-        });
-      }
-
-      if (wb.Sheets['Daily_Journal']) {
-        const rows = window.XLSX.utils.sheet_to_json(wb.Sheets['Daily_Journal']);
-        rows.forEach(r => {
-          if (!r.Date) return;
-          const day = getDayRecord(String(r.Date).slice(0, 10));
-          day.journal.mood = r.Mood || '';
-          day.journal.gratitude = r.Gratitude || '';
-          day.journal.reflection = r.Reflection || '';
-          day.journal.dua = r.Dua_Focus || '';
-        });
-      }
-
-      saveStateLocal();
-      renderAll();
-      showToast(`Imported data from ${file.name}`);
+      await importWorkbookBuffer(buf, file.name, true);
     } catch (err) {
       console.error('Import failed:', err);
-      showToast('Failed to read Excel file. Make sure it is a valid .xlsx.');
+      showToast(t('toastImportFailed'));
     } finally {
       e.target.value = '';
     }
@@ -1300,6 +1538,20 @@
     });
   }
 
+  async function clearHandleFromIDB() {
+    try {
+      const db = await openHandleDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(HANDLE_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {
+      return undefined;
+    }
+  }
+
   // --- PWA Service Worker ---
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
@@ -1315,12 +1567,12 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mizan-backup-${getTodayISO()}.json`;
+    a.download = `master-cottage-salah-backup-${getTodayISO()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('Downloaded JSON backup');
+    showToast(t('toastBackupJson'));
   }
 
   async function handleRestoreJson(e) {
@@ -1339,30 +1591,46 @@
       };
       saveStateLocal();
       applyTheme(state.settings.theme || 'light');
+      applyLanguage(getLang());
+      el.chkAutoDownload.checked = Boolean(state.settings.autoDownload);
       renderAll();
-      syncToExcelIfConfigured();
-      showToast(`Restored backup from ${file.name}`);
+      updateExcelStatusUI(Boolean(linkedFileHandle), linkedFileHandleName, needsReconnectHandle);
+      await syncToExcelIfConfigured();
+      showToast(t('toastRestoredJson').replace('{file}', file.name));
     } catch (err) {
       console.error('Restore failed:', err);
-      showToast('Invalid JSON backup file.');
+      showToast(t('toastInvalidJson'));
     } finally {
       e.target.value = '';
     }
   }
 
-  function handleResetData() {
+  async function handleResetData() {
     const confirmed = window.confirm(t('confirmReset'));
     if (!confirmed) return;
+    clearTimeout(syncDebounceTimer);
+    pendingSync = false;
     localStorage.removeItem(STORAGE_KEY);
+    linkedFileHandle = null;
+    linkedFileHandleName = '';
+    needsReconnectHandle = false;
+    await clearHandleFromIDB();
     state = {
       habits: [...DEFAULT_HABITS],
       days: {},
-      settings: { theme: state.settings.theme || 'light', autoDownload: false, bannerDismissed: false },
+      settings: {
+        theme: state.settings.theme || 'light',
+        lang: getLang(),
+        autoDownload: false,
+        bannerDismissed: false
+      },
       lastSyncedAt: null
     };
+    el.chkAutoDownload.checked = false;
     saveStateLocal();
+    updateExcelStatusUI(false);
     renderAll();
-    showToast('All local data has been reset');
+    showToast(t('toastResetDone'));
   }
 
   // --- Zero-Dependency Offline .xlsx (OOXML ZIP) Fallback ---
@@ -1412,7 +1680,7 @@
     const files = [
       {
         name: '[Content_Types].xml',
-        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
       },
       {
         name: '_rels/.rels',
