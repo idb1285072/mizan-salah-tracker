@@ -408,10 +408,19 @@ button, input, select, textarea, label {
 }
 
 /* Main Layout */
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 .main-content {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 14px 14px 64px;
+  padding: 14px 14px 48px;
+  flex: 1 0 auto;
 }
 
 .tab-panel {
@@ -1294,6 +1303,8 @@ button, input, select, textarea, label {
 }
 
 .app-footer {
+  margin-top: auto;
+  flex-shrink: 0;
   border-top: 1px solid var(--border);
   background: var(--bg-elevated);
   padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
