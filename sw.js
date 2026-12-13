@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mc-salah-cache-v3';
+const CACHE_NAME = 'mc-salah-cache-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,10 +7,21 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './icon.svg'
 ];
+const CDN_ASSETS = [
+  'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.allSettled(APP_SHELL.map((url) => cache.add(url)));
+      await Promise.allSettled(
+        CDN_ASSETS.map(async (url) => {
+          const res = await fetch(url, { mode: 'no-cors' });
+          if (res) await cache.put(url, res);
+        })
+      );
+    })
   );
   self.skipWaiting();
 });
@@ -27,11 +38,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Network-first with cache fallback so updates deploy immediately while still working offline
+  // Network-first with cache fallback (supports opaque CDN responses too)
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        if (res && res.ok) {
+        if (res && (res.ok || res.type === 'opaque')) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
