@@ -27,6 +27,7 @@
 
   const I18N = {
     en: {
+      brandTitle: 'Master Cottage',
       brandSubtitle: 'Salah Tracker & Personal Improvement',
       exportXlsx: 'Export .xlsx',
       importXlsx: 'Import .xlsx',
@@ -91,7 +92,7 @@
       habitAnalyticsDesc: 'Completion rate across each of your personal improvement habits.',
       excelPreviewTitle: 'Excel Workbook Preview',
       excelPreviewDesc: 'Live preview of the 3 data sheets written to your <code>.xlsx</code> workbook (+ a Summary sheet).',
-      footerNote: 'Mizan — 100% local & private. No data ever leaves your device.',
+      footerNote: 'Master Cottage Salah Tracker — 100% local & private. No data ever leaves your device.',
       btnBackupJson: 'Backup JSON',
       btnRestoreJson: 'Restore JSON',
       btnResetData: 'Reset Data',
@@ -121,6 +122,7 @@
       }
     },
     bn: {
+      brandTitle: 'মাস্টার কটেজ',
       brandSubtitle: 'সালাহ ট্র্যাকার ও আত্ম-উন্নয়ন',
       exportXlsx: 'এক্সেল ডাউনলোড',
       importXlsx: 'এক্সেল ইমপোর্ট',
@@ -185,7 +187,7 @@
       habitAnalyticsDesc: 'আপনার প্রতিটি ব্যক্তিগত উন্নয়ন অভ্যাসের সম্পন্ন হওয়ার হার।',
       excelPreviewTitle: 'এক্সেল ওয়ার্কবুক প্রিভিউ',
       excelPreviewDesc: 'আপনার <code>.xlsx</code> ফাইলে সেভ হওয়া ৩টি ডাটা শীটের লাইভ প্রিভিউ (+ Summary শীট)।',
-      footerNote: 'মিজান — ১০০% লোকাল ও নিরাপদ। কোনো তথ্য আপনার ডিভাইসের বাইরে যায় না।',
+      footerNote: 'মাস্টার কটেজ সালাহ ট্র্যাকার — ১০০% লোকাল ও নিরাপদ। কোনো তথ্য আপনার ডিভাইসের বাইরে যায় না।',
       btnBackupJson: 'JSON ব্যাকআপ',
       btnRestoreJson: 'JSON রিস্টোর',
       btnResetData: 'ডাটা রিসেট',
@@ -584,6 +586,7 @@
 
   function applyLanguage(lang) {
     document.documentElement.setAttribute('lang', lang);
+    document.title = lang === 'bn' ? 'মাস্টার কটেজ সালাহ ট্র্যাকার' : 'Master Cottage Salah Tracker';
     el.btnLangToggle.textContent = lang === 'bn' ? 'বাংলা / EN' : 'EN / বাংলা';
 
     document.querySelectorAll('[data-i18n]').forEach(node => {
@@ -1409,7 +1412,7 @@
     const files = [
       {
         name: '[Content_Types].xml',
-        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
       },
       {
         name: '_rels/.rels',
