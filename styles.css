@@ -1911,3 +1911,104 @@ button, input, select, textarea, label {
   cursor: pointer;
   pointer-events: auto;
 }
+
+/* =========================================================
+   MOBILE-FIRST PRODUCTION POLISH (320px - 639px & SAFE AREAS)
+   ========================================================= */
+.topbar {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.hijri-badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-card {
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.table-container,
+.heatmap-wrapper {
+  overscroll-behavior-x: contain;
+}
+
+.toast {
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 379px) {
+  .salah-status-pills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-strip,
+  .analytics-kpis,
+  .weekly-compare-grid,
+  .nafl-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .topbar-inner {
+    padding: 10px 12px 8px;
+    gap: 8px;
+  }
+
+  .subbar {
+    padding: 0 12px 10px;
+    gap: 8px;
+  }
+
+  .main-content {
+    padding: 12px 12px 36px;
+  }
+
+  .card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .header-right-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .habit-right {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .habit-val-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    min-height: 40px;
+  }
+
+  .btn-reorder-habit,
+  .btn-edit-habit,
+  .btn-delete-habit {
+    min-width: 36px;
+    min-height: 40px;
+  }
+
+  .journal-prompt-bar {
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .trend-bars {
+    gap: 2px;
+    height: 96px;
+  }
+}
