@@ -25,6 +25,206 @@
     { id: 'h_speech', name: 'Guard Tongue & Lower Gaze', category: 'Character', target: 'Mindful' }
   ];
 
+  const I18N = {
+    en: {
+      brandSubtitle: 'Salah Tracker & Personal Improvement',
+      exportXlsx: 'Export .xlsx',
+      importXlsx: 'Import .xlsx',
+      tabToday: "Today's Log",
+      tabAnalytics: 'Analytics & Streaks',
+      tabExcel: 'Excel Data Preview',
+      btnToday: 'Today',
+      syncBannerText: '<strong>100% Client-Side Excel Storage:</strong> Click <em>"Link Excel File"</em> to choose or create an <code>.xlsx</code> file on your computer. Every Salah, habit, or reflection entry will automatically save straight into your Excel workbook.',
+      fsApiFallback: ' (Your browser doesn\'t support direct file writing—your data is saved locally and you can export <code>.xlsx</code> anytime or enable Auto-Download below.)',
+      autoDownload: 'Auto-download .xlsx on entry',
+      statTodaySalah: "Today's Salah",
+      statHabitsDone: 'Habits Done',
+      statCurrentStreak: 'Current Streak',
+      statLastSync: 'Last Excel Sync',
+      localOnly: 'Local only',
+      dailySalahTitle: 'Daily Salah',
+      dailySalahDesc: 'Tap your prayer status. Changes save & sync to Excel immediately.',
+      naflHeading: 'Sunnah & Voluntary Prayers',
+      naflSunnah: 'Sunnah Rawatib',
+      naflWitr: 'Witr',
+      naflTahajjud: 'Tahajjud',
+      naflDuha: 'Duha',
+      salahNotesLabel: 'Prayer Focus / Khushu Note',
+      salahNotesPlaceholder: 'e.g., Prayed Fajr in Jamaah, focused on Surah Al-Mulk...',
+      personalImpTitle: 'Personal Improvement',
+      personalImpDesc: 'Track daily spiritual, health, character & learning habits.',
+      btnAddHabit: '+ Add Habit',
+      newHabitPlaceholder: 'Habit name (e.g., Read 4 pages Quran)',
+      newHabitTargetPlaceholder: 'Daily target (e.g., 20 min, 4 pages)',
+      btnSaveHabit: 'Save Habit',
+      btnCancel: 'Cancel',
+      catSpiritual: 'Spiritual',
+      catKnowledge: 'Knowledge',
+      catHealth: 'Health',
+      catCharacter: 'Character',
+      catProductivity: 'Productivity',
+      journalTitle: 'Daily Muhasabah & Reflection',
+      journalDesc: 'Pause to reflect on your day, express gratitude, and set a sincere intention.',
+      moodPeaceful: '😌 Peaceful',
+      moodGrateful: '🤲 Grateful',
+      moodFocused: '🎯 Focused',
+      moodTired: '😴 Tired',
+      moodStruggling: '🌧 Struggling',
+      labelGratitude: 'Alhamdulillah (Gratitude)',
+      phGratitude: 'What blessings are you grateful for today?',
+      labelReflection: 'Muhasabah (Self-Reflection & Lessons)',
+      phReflection: 'What went well? What can I improve tomorrow?',
+      labelDua: "Dua & Tomorrow's Intention",
+      phDua: 'A sincere Dua or key goal for tomorrow...',
+      kpiDaysLogged: 'Days Logged',
+      kpiOnTimeRate: 'On-Time / Jamaah Rate',
+      kpiJamaahRate: 'Jamaah Rate',
+      kpiBestStreak: 'Best Salah Streak',
+      heatmapTitle: 'Last 14 Days — Salah Overview',
+      heatmapDesc: 'Visual history of your 5 daily prayers across the past two weeks.',
+      statusJamaah: 'Jamaah',
+      statusOnTime: 'On Time',
+      statusQada: 'Qada',
+      statusMissed: 'Missed',
+      statusNotLogged: 'Not Logged',
+      habitAnalyticsTitle: 'Habit Consistency (All Logged Days)',
+      habitAnalyticsDesc: 'Completion rate across each of your personal improvement habits.',
+      excelPreviewTitle: 'Excel Workbook Preview',
+      excelPreviewDesc: 'Live preview of the 3 data sheets written to your <code>.xlsx</code> workbook (+ a Summary sheet).',
+      footerNote: 'Mizan — 100% local & private. No data ever leaves your device.',
+      btnBackupJson: 'Backup JSON',
+      btnRestoreJson: 'Restore JSON',
+      btnResetData: 'Reset Data',
+      excelNotLinked: 'Excel: Not Linked',
+      linkExcelFile: 'Link Excel File',
+      changeFile: 'Change File',
+      reconnect: 'Reconnect',
+      syncedPrefix: 'Synced:',
+      pausedPrefix: 'Paused:',
+      prayerCol: 'Prayer',
+      noHabits: 'No habits yet. Click "+ Add Habit" to create one.',
+      targetPrefix: 'Target:',
+      qtyPlaceholder: 'Qty/Note',
+      daySingular: 'day',
+      dayPlural: 'days',
+      daysUnit: 'days',
+      noPreviewRows: 'No entries recorded for <strong>{sheet}</strong> yet. Log a prayer, habit, or reflection in Today\'s Log.',
+      confirmReset: 'Reset all Salah, habit, and journal data stored in this browser? Make sure you have exported your Excel or JSON backup first.',
+      prayers: { Fajr: 'Fajr', Dhuhr: 'Dhuhr', Asr: 'Asr', Maghrib: 'Maghrib', Isha: 'Isha' },
+      defaultHabits: {
+        h_quran: { name: 'Quran Reading', target: '4 pages' },
+        h_adhkar: { name: 'Morning & Evening Adhkar', target: '2x daily' },
+        h_sadaqah: { name: 'Sadaqah or Act of Kindness', target: '1 daily' },
+        h_health: { name: 'Exercise / Walk', target: '20 min' },
+        h_learning: { name: 'Beneficial Reading / Study', target: '20 min' },
+        h_speech: { name: 'Guard Tongue & Lower Gaze', target: 'Mindful' }
+      }
+    },
+    bn: {
+      brandSubtitle: 'সালাহ ট্র্যাকার ও আত্ম-উন্নয়ন',
+      exportXlsx: 'এক্সেল ডাউনলোড',
+      importXlsx: 'এক্সেল ইমপোর্ট',
+      tabToday: 'আজকের লগ',
+      tabAnalytics: 'বিশ্লেষণ ও স্ট্রিক',
+      tabExcel: 'এক্সেল প্রিভিউ',
+      btnToday: 'আজ',
+      syncBannerText: '<strong>১০০% লোকাল এক্সেল স্টোরেজ:</strong> আপনার কম্পিউটারে একটি <code>.xlsx</code> ফাইল যুক্ত বা তৈরি করতে <em>"এক্সেল ফাইল যুক্ত করুন"</em> বাটনে ক্লিক করুন। প্রতিটি সালাহ, অভ্যাস বা প্রতিফলন সরাসরি এক্সেলে সেভ হবে।',
+      fsApiFallback: ' (আপনার ব্রাউজার সরাসরি ফাইল রাইটিং সাপোর্ট করে না—তথ্য ব্রাউজারে সেভ হচ্ছে এবং আপনি যেকোনো সময় <code>.xlsx</code> ডাউনলোড করতে পারবেন।)',
+      autoDownload: 'প্রতি এন্ট্রিতে স্বয়ংক্রিয় .xlsx ডাউনলোড',
+      statTodaySalah: 'আজকের সালাহ',
+      statHabitsDone: 'সম্পন্ন অভ্যাস',
+      statCurrentStreak: 'বর্তমান স্ট্রিক',
+      statLastSync: 'সর্বশেষ এক্সেল সিঙ্ক',
+      localOnly: 'শুধু লোকাল',
+      dailySalahTitle: 'দৈনিক সালাহ',
+      dailySalahDesc: 'নামাযের অবস্থা সিলেক্ট করুন। সাথে সাথে সেভ ও এক্সেলে সিঙ্ক হবে।',
+      naflHeading: 'সুন্নাত ও নফল নামায',
+      naflSunnah: 'সুন্নাতে রাওয়াতিব',
+      naflWitr: 'বিতর',
+      naflTahajjud: 'তাহাজ্জুদ',
+      naflDuha: 'দুহা (চাশত)',
+      salahNotesLabel: 'নামাযে মনোযোগ / খুশু নোট',
+      salahNotesPlaceholder: 'যেমন: ফজর জামাতে আদায় করেছি, সূরা মুলক তিলাওয়াত...',
+      personalImpTitle: 'ব্যক্তিগত উন্নয়ন',
+      personalImpDesc: 'দৈনিক আধ্যাত্মিক, স্বাস্থ্য, চরিত্র ও জ্ঞানার্জনের অভ্যাস ট্র্যাক করুন।',
+      btnAddHabit: '+ অভ্যাস যোগ করুন',
+      newHabitPlaceholder: 'অভ্যাসের নাম (যেমন: ৪ পৃষ্ঠা কুরআন পড়া)',
+      newHabitTargetPlaceholder: 'দৈনিক লক্ষ্য (যেমন: ২০ মিনিট, ৪ পৃষ্ঠা)',
+      btnSaveHabit: 'সেভ করুন',
+      btnCancel: 'বাতিল',
+      catSpiritual: 'আধ্যাত্মিক',
+      catKnowledge: 'জ্ঞান',
+      catHealth: 'স্বাস্থ্য',
+      catCharacter: 'চরিত্র',
+      catProductivity: 'উৎপাদনশীলতা',
+      journalTitle: 'দৈনিক মুহাসাবা ও আত্মপর্যালোচনা',
+      journalDesc: 'দিনের হিসাব নিন, আল্লাহর শুকরিয়া আদায় করুন এবং আগামীকালের নিয়ত করুন।',
+      moodPeaceful: '😌 প্রশান্ত',
+      moodGrateful: '🤲 কৃতজ্ঞ',
+      moodFocused: '🎯 মনোযোগী',
+      moodTired: '😴 ক্লান্ত',
+      moodStruggling: '🌧 সংগ্রামরত',
+      labelGratitude: 'আলহামদুলিল্লাহ (কৃতজ্ঞতা)',
+      phGratitude: 'আজ কোন কোন নিয়ামতের জন্য আপনি কৃতজ্ঞ?',
+      labelReflection: 'মুহাসাবা (আত্মপর্যালোচনা ও শিক্ষা)',
+      phReflection: 'আজ কী ভালো হয়েছে? আগামীকাল কী আরও ভালো করা যায়?',
+      labelDua: 'দোয়া ও আগামীকালের নিয়ত',
+      phDua: 'একটি আন্তরিক দোয়া বা আগামীকালের মূল লক্ষ্য...',
+      kpiDaysLogged: 'মোট দিন',
+      kpiOnTimeRate: 'সময়মতো / জামাত হার',
+      kpiJamaahRate: 'জামাত হার',
+      kpiBestStreak: 'সেরা সালাহ স্ট্রিক',
+      heatmapTitle: 'গত ১৪ দিনের সালাহ চিত্র',
+      heatmapDesc: 'গত দুই সপ্তাহের ৫ ওয়াক্ত নামাযের ভিজ্যুয়াল ইতিহাস।',
+      statusJamaah: 'জামাত',
+      statusOnTime: 'সময়মতো',
+      statusQada: 'কাযা',
+      statusMissed: 'মিস',
+      statusNotLogged: 'লগ করা হয়নি',
+      habitAnalyticsTitle: 'অভ্যাসের ধারাবাহিকতা (সকল দিন)',
+      habitAnalyticsDesc: 'আপনার প্রতিটি ব্যক্তিগত উন্নয়ন অভ্যাসের সম্পন্ন হওয়ার হার।',
+      excelPreviewTitle: 'এক্সেল ওয়ার্কবুক প্রিভিউ',
+      excelPreviewDesc: 'আপনার <code>.xlsx</code> ফাইলে সেভ হওয়া ৩টি ডাটা শীটের লাইভ প্রিভিউ (+ Summary শীট)।',
+      footerNote: 'মিজান — ১০০% লোকাল ও নিরাপদ। কোনো তথ্য আপনার ডিভাইসের বাইরে যায় না।',
+      btnBackupJson: 'JSON ব্যাকআপ',
+      btnRestoreJson: 'JSON রিস্টোর',
+      btnResetData: 'ডাটা রিসেট',
+      excelNotLinked: 'এক্সেল: সংযুক্ত নয়',
+      linkExcelFile: 'এক্সেল ফাইল যুক্ত করুন',
+      changeFile: 'ফাইল পরিবর্তন',
+      reconnect: 'পুনঃসংযোগ',
+      syncedPrefix: 'সিঙ্ক হয়েছে:',
+      pausedPrefix: 'বিরতি:',
+      prayerCol: 'নামায',
+      noHabits: 'এখনো কোনো অভ্যাস নেই। নতুন যোগ করতে "+ অভ্যাস যোগ করুন" এ ক্লিক করুন।',
+      targetPrefix: 'লক্ষ্য:',
+      qtyPlaceholder: 'পরিমাণ/নোট',
+      daySingular: 'দিন',
+      dayPlural: 'দিন',
+      daysUnit: 'দিন',
+      noPreviewRows: '<strong>{sheet}</strong>-এর জন্য এখনো কোনো এন্ট্রি নেই। আজকের লগ থেকে সালাহ, অভ্যাস বা মুহাসাবা যোগ করুন।',
+      confirmReset: 'এই ব্রাউজারে সেভ থাকা সকল সালাহ, অভ্যাস ও জার্নাল ডাটা মুছে ফেলবেন? আগে এক্সেল বা JSON ব্যাকআপ নিয়েছেন কিনা নিশ্চিত করুন।',
+      prayers: { Fajr: 'ফজর', Dhuhr: 'যোহর', Asr: 'আসর', Maghrib: 'মাগরিব', Isha: 'ইশা' },
+      defaultHabits: {
+        h_quran: { name: 'কুরআন তিলাওয়াত', target: '৪ পৃষ্ঠা' },
+        h_adhkar: { name: 'সকাল-সন্ধ্যার যিকর (আযকার)', target: 'দৈনিক ২ বার' },
+        h_sadaqah: { name: 'সাদাকাহ বা ভালো কাজ', target: 'দৈনিক ১টি' },
+        h_health: { name: 'ব্যায়াম / হাঁটা', target: '২০ মিনিট' },
+        h_learning: { name: 'উপকারী পড়াশোনা / ইলম', target: '২০ মিনিট' },
+        h_speech: { name: 'জবান ও দৃষ্টি সংযত রাখা', target: 'সচেতন থাকা' }
+      }
+    }
+  };
+
+  function getLang() {
+    return state?.settings?.lang === 'bn' ? 'bn' : 'en';
+  }
+
+  function t(key) {
+    const lang = getLang();
+    return I18N[lang][key] ?? I18N.en[key] ?? key;
+  }
+
   // Application State
   let state = loadState();
   let selectedDate = getTodayISO();
@@ -79,6 +279,7 @@
     fsApiFallbackNote: document.getElementById('fsApiFallbackNote'),
 
     btnThemeToggle: document.getElementById('btnThemeToggle'),
+    btnLangToggle: document.getElementById('btnLangToggle'),
     iconSun: document.getElementById('iconSun'),
     iconMoon: document.getElementById('iconMoon'),
 
@@ -101,6 +302,7 @@
   async function init() {
     registerServiceWorker();
     applyTheme(state.settings.theme || 'light');
+    applyLanguage(getLang());
     el.chkAutoDownload.checked = Boolean(state.settings.autoDownload);
     if (state.settings.bannerDismissed) {
       el.syncBanner.classList.add('hidden');
@@ -108,7 +310,7 @@
 
     if (!supportsFileSystemAccess()) {
       el.fsApiFallbackNote.classList.remove('hidden');
-      el.btnLinkExcel.textContent = 'Export .xlsx';
+      el.btnLinkExcel.textContent = t('exportXlsx');
       el.btnLinkExcel.title = 'Direct file linking requires Chrome/Edge on localhost or HTTPS. Click to export .xlsx.';
     } else {
       await checkSavedFileHandle();
@@ -346,6 +548,16 @@
       saveStateLocal();
     });
 
+    // Language (English / বাংলা)
+    el.btnLangToggle.addEventListener('click', () => {
+      const next = getLang() === 'en' ? 'bn' : 'en';
+      state.settings.lang = next;
+      saveStateLocal();
+      applyLanguage(next);
+      renderAll();
+      updateExcelStatusUI(Boolean(linkedFileHandle), linkedFileHandle ? linkedFileHandle.name : '', false);
+    });
+
     // Data Backup / Restore / Reset
     el.btnBackupJson.addEventListener('click', handleBackupJson);
     el.inputRestoreJson.addEventListener('change', handleRestoreJson);
@@ -368,6 +580,33 @@
     document.documentElement.setAttribute('data-theme', theme);
     el.iconSun.classList.toggle('hidden', theme !== 'dark');
     el.iconMoon.classList.toggle('hidden', theme === 'dark');
+  }
+
+  function applyLanguage(lang) {
+    document.documentElement.setAttribute('lang', lang);
+    el.btnLangToggle.textContent = lang === 'bn' ? 'বাংলা / EN' : 'EN / বাংলা';
+
+    document.querySelectorAll('[data-i18n]').forEach(node => {
+      const key = node.dataset.i18n;
+      const val = I18N[lang][key];
+      if (val !== undefined) {
+        if (val.includes('<')) node.innerHTML = val;
+        else node.textContent = val;
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(node => {
+      const key = node.dataset.i18nPlaceholder;
+      const val = I18N[lang][key];
+      if (val !== undefined) node.setAttribute('placeholder', val);
+    });
+
+    if (!supportsFileSystemAccess()) {
+      el.btnLinkExcel.textContent = t('exportXlsx');
+    } else if (!linkedFileHandle) {
+      el.btnLinkExcel.textContent = t('linkExcelFile');
+    }
+    el.btnReconnectExcel.textContent = t('reconnect');
   }
 
   // --- Commit & Auto-Sync to Excel ---
@@ -423,17 +662,25 @@
 
       const nameGroup = document.createElement('div');
       nameGroup.className = 'salah-name-group';
-      nameGroup.innerHTML = `<span class="salah-name">${p.key}</span><span class="salah-arabic">${p.arabic}</span>`;
+      const prayerLabel = I18N[getLang()].prayers[p.key] || p.key;
+      nameGroup.innerHTML = `<span class="salah-name">${prayerLabel}</span><span class="salah-arabic">${p.arabic}</span>`;
 
       const pills = document.createElement('div');
       pills.className = 'salah-status-pills';
+
+      const statusKeyMap = {
+        'Jamaah': 'statusJamaah',
+        'On Time': 'statusOnTime',
+        'Qada': 'statusQada',
+        'Missed': 'statusMissed'
+      };
 
       PRAYER_STATUSES.forEach(status => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'status-btn' + (currentStatus === status ? ' active' : '');
         btn.dataset.status = status;
-        btn.textContent = status;
+        btn.textContent = t(statusKeyMap[status]);
         btn.addEventListener('click', () => {
           day.salah[p.key] = currentStatus === status ? 'Not Logged' : status;
           renderSalah();
@@ -462,14 +709,27 @@
     el.habitList.innerHTML = '';
 
     if (state.habits.length === 0) {
-      el.habitList.innerHTML = `<p class="card-desc">No habits yet. Click "+ Add Habit" to create one.</p>`;
+      el.habitList.innerHTML = `<p class="card-desc">${t('noHabits')}</p>`;
       return;
     }
+
+    const catKeyMap = {
+      Spiritual: 'catSpiritual',
+      Knowledge: 'catKnowledge',
+      Health: 'catHealth',
+      Character: 'catCharacter',
+      Productivity: 'catProductivity'
+    };
 
     state.habits.forEach(habit => {
       const entry = day.habits[habit.id] || { completed: false, value: '' };
       const item = document.createElement('div');
       item.className = 'habit-item' + (entry.completed ? ' completed' : '');
+
+      const defHabit = I18N[getLang()].defaultHabits[habit.id];
+      const displayName = defHabit ? defHabit.name : habit.name;
+      const displayTarget = defHabit ? defHabit.target : habit.target;
+      const displayCat = catKeyMap[habit.category] ? t(catKeyMap[habit.category]) : habit.category;
 
       const left = document.createElement('div');
       left.className = 'habit-left';
@@ -487,10 +747,10 @@
       const info = document.createElement('div');
       info.className = 'habit-info';
       info.innerHTML = `
-        <span class="habit-title">${escapeHtml(habit.name)}</span>
+        <span class="habit-title">${escapeHtml(displayName)}</span>
         <div class="habit-meta">
-          <span class="cat-badge">${escapeHtml(habit.category)}</span>
-          <span>Target: ${escapeHtml(habit.target)}</span>
+          <span class="cat-badge">${escapeHtml(displayCat)}</span>
+          <span>${t('targetPrefix')} ${escapeHtml(displayTarget)}</span>
         </div>
       `;
 
@@ -503,7 +763,7 @@
       const valInput = document.createElement('input');
       valInput.type = 'text';
       valInput.className = 'habit-val-input';
-      valInput.placeholder = 'Qty/Note';
+      valInput.placeholder = t('qtyPlaceholder');
       valInput.value = entry.value || '';
       valInput.addEventListener('input', () => {
         day.habits[habit.id] = { ...entry, completed: cb.checked, value: valInput.value };
@@ -550,13 +810,13 @@
     el.todayHabitsScore.textContent = `${habitsDone} / ${state.habits.length}`;
 
     const streaks = calculateStreaks();
-    el.currentStreakVal.textContent = `${streaks.current} day${streaks.current === 1 ? '' : 's'}`;
+    el.currentStreakVal.textContent = `${streaks.current} ${streaks.current === 1 ? t('daySingular') : t('dayPlural')}`;
 
     if (state.lastSyncedAt) {
       const dt = new Date(state.lastSyncedAt);
       el.lastSyncVal.textContent = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     } else {
-      el.lastSyncVal.textContent = 'Local only';
+      el.lastSyncVal.textContent = t('localOnly');
     }
   }
 
@@ -630,21 +890,22 @@
 
     el.kpiOnTimeRate.textContent = totalPrayers ? `${Math.round((onTimeOrJamaah / totalPrayers) * 100)}%` : '0%';
     el.kpiJamaahRate.textContent = totalPrayers ? `${Math.round((jamaahCount / totalPrayers) * 100)}%` : '0%';
-    el.kpiBestStreak.textContent = `${calculateStreaks().best} days`;
+    el.kpiBestStreak.textContent = `${calculateStreaks().best} ${t('daysUnit')}`;
 
     const last14 = [];
     for (let i = 13; i >= 0; i--) {
       last14.push(shiftDate(getTodayISO(), -i));
     }
 
-    let html = `<table class="heatmap-table"><thead><tr><th>Prayer</th>`;
+    let html = `<table class="heatmap-table"><thead><tr><th>${t('prayerCol')}</th>`;
     last14.forEach(d => {
       html += `<th>${d.slice(5)}</th>`;
     });
     html += `</tr></thead><tbody>`;
 
     PRAYERS.forEach(p => {
-      html += `<tr><td>${p.key}</td>`;
+      const prayerLabel = I18N[getLang()].prayers[p.key] || p.key;
+      html += `<tr><td>${prayerLabel}</td>`;
       last14.forEach(d => {
         const status = state.days[d]?.salah?.[p.key] || 'Not Logged';
         const cls = status === 'On Time' ? 'OnTime' : status === 'Not Logged' ? 'None' : status;
@@ -661,12 +922,14 @@
     state.habits.forEach(h => {
       const doneCount = dates.filter(d => state.days[d]?.habits?.[h.id]?.completed).length;
       const pct = dates.length ? Math.round((doneCount / totalDays) * 100) : 0;
+      const defHabit = I18N[getLang()].defaultHabits[h.id];
+      const displayName = defHabit ? defHabit.name : h.name;
       const row = document.createElement('div');
       row.className = 'habit-bar-row';
       row.innerHTML = `
         <div class="habit-bar-head">
-          <span>${escapeHtml(h.name)} <small class="cat-badge">${escapeHtml(h.category)}</small></span>
-          <span>${doneCount} / ${dates.length} days (${pct}%)</span>
+          <span>${escapeHtml(displayName)} <small class="cat-badge">${escapeHtml(h.category)}</small></span>
+          <span>${doneCount} / ${dates.length} ${t('daysUnit')} (${pct}%)</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width: ${pct}%"></div>
@@ -756,7 +1019,7 @@
     const rows = sheets[activeExcelSheet] || [];
 
     if (rows.length === 0) {
-      el.excelPreviewTable.innerHTML = `<p style="padding: 20px; margin: 0; color: var(--text-muted);">No entries recorded for <strong>${activeExcelSheet}</strong> yet. Log a prayer, habit, or reflection in Today's Log.</p>`;
+      el.excelPreviewTable.innerHTML = `<p style="padding: 20px; margin: 0; color: var(--text-muted);">${t('noPreviewRows').replace('{sheet}', activeExcelSheet)}</p>`;
       return;
     }
 
@@ -916,16 +1179,16 @@
   function updateExcelStatusUI(isSynced, fileName = '', needsReconnect = false) {
     if (isSynced) {
       el.excelStatusDot.classList.add('synced');
-      el.excelStatusText.textContent = `Synced: ${fileName}`;
-      el.btnLinkExcel.textContent = 'Change File';
+      el.excelStatusText.textContent = `${t('syncedPrefix')} ${fileName}`;
+      el.btnLinkExcel.textContent = t('changeFile');
       el.btnReconnectExcel.classList.add('hidden');
     } else if (needsReconnect && fileName) {
       el.excelStatusDot.classList.remove('synced');
-      el.excelStatusText.textContent = `Paused: ${fileName}`;
+      el.excelStatusText.textContent = `${t('pausedPrefix')} ${fileName}`;
       el.btnReconnectExcel.classList.remove('hidden');
     } else {
       el.excelStatusDot.classList.remove('synced');
-      el.excelStatusText.textContent = 'Excel: Not Linked';
+      el.excelStatusText.textContent = t('excelNotLinked');
       el.btnReconnectExcel.classList.add('hidden');
     }
   }
@@ -1085,7 +1348,7 @@
   }
 
   function handleResetData() {
-    const confirmed = window.confirm('Reset all Salah, habit, and journal data stored in this browser? Make sure you have exported your Excel or JSON backup first.');
+    const confirmed = window.confirm(t('confirmReset'));
     if (!confirmed) return;
     localStorage.removeItem(STORAGE_KEY);
     state = {
@@ -1146,7 +1409,7 @@
     const files = [
       {
         name: '[Content_Types].xml',
-        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
+        content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetDefs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`
       },
       {
         name: '_rels/.rels',

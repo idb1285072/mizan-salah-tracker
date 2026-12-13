@@ -11,7 +11,7 @@
   <title>Mizan — Salah Tracker &amp; Personal Improvement</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <!-- SheetJS for real .xlsx read & write in the browser (no backend required) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
@@ -31,7 +31,7 @@
           </div>
           <div>
             <h1 class="brand-title">Mizan <span class="arabic-sub">ميزان</span></h1>
-            <p class="brand-subtitle">Salah Tracker &amp; Personal Improvement</p>
+            <p class="brand-subtitle" data-i18n="brandSubtitle">Salah Tracker &amp; Personal Improvement</p>
           </div>
         </div>
 
@@ -54,7 +54,7 @@
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span class="hide-sm">Export .xlsx</span>
+            <span class="hide-sm" data-i18n="exportXlsx">Export .xlsx</span>
           </button>
 
           <label class="btn btn-ghost btn-icon" for="inputImportExcel" title="Import existing .xlsx workbook">
@@ -63,9 +63,13 @@
               <polyline points="17 8 12 3 7 8"/>
               <line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
-            <span class="hide-sm">Import .xlsx</span>
+            <span class="hide-sm" data-i18n="importXlsx">Import .xlsx</span>
             <input type="file" id="inputImportExcel" accept=".xlsx,.xls" class="sr-only" />
           </label>
+
+          <button class="btn btn-outline btn-sm lang-toggle" id="btnLangToggle" title="Switch language (English / বাংলা)" aria-label="Switch language">
+            EN / বাংলা
+          </button>
 
           <button class="btn btn-ghost btn-icon" id="btnThemeToggle" title="Toggle dark/light theme" aria-label="Toggle theme">
             <svg id="iconSun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -84,16 +88,16 @@
       <!-- Navigation & Date Bar -->
       <div class="subbar">
         <nav class="tabs" role="tablist">
-          <button class="tab active" data-tab="today" role="tab" aria-selected="true">Today's Log</button>
-          <button class="tab" data-tab="analytics" role="tab" aria-selected="false">Analytics &amp; Streaks</button>
-          <button class="tab" data-tab="excel" role="tab" aria-selected="false">Excel Data Preview</button>
+          <button class="tab active" data-tab="today" role="tab" aria-selected="true" data-i18n="tabToday">Today's Log</button>
+          <button class="tab" data-tab="analytics" role="tab" aria-selected="false" data-i18n="tabAnalytics">Analytics &amp; Streaks</button>
+          <button class="tab" data-tab="excel" role="tab" aria-selected="false" data-i18n="tabExcel">Excel Data Preview</button>
         </nav>
 
         <div class="date-controls">
           <button class="btn btn-ghost btn-sm" id="btnPrevDay" title="Previous day">&larr;</button>
           <input type="date" id="datePicker" class="date-input" aria-label="Select date" />
           <button class="btn btn-ghost btn-sm" id="btnNextDay" title="Next day">&rarr;</button>
-          <button class="btn btn-outline btn-sm" id="btnToday">Today</button>
+          <button class="btn btn-outline btn-sm" id="btnToday" data-i18n="btnToday">Today</button>
           <span class="hijri-badge" id="hijriDate" title="Approximate Hijri Date"></span>
         </div>
       </div>
@@ -104,14 +108,14 @@
       <div class="sync-banner-content">
         <span class="sync-banner-icon">&#128196;</span>
         <div>
-          <strong>100% Client-Side Excel Storage:</strong> Click <em>"Link Excel File"</em> to choose or create an <code>.xlsx</code> file on your computer. Every Salah, habit, or reflection entry will automatically save straight into your Excel workbook.
-          <span id="fsApiFallbackNote" class="hidden"> (Your browser doesn't support direct file writing—your data is saved locally and you can export <code>.xlsx</code> anytime or enable Auto-Download below.)</span>
+          <span data-i18n="syncBannerText"><strong>100% Client-Side Excel Storage:</strong> Click <em>"Link Excel File"</em> to choose or create an <code>.xlsx</code> file on your computer. Every Salah, habit, or reflection entry will automatically save straight into your Excel workbook.</span>
+          <span id="fsApiFallbackNote" class="hidden" data-i18n="fsApiFallback"> (Your browser doesn't support direct file writing—your data is saved locally and you can export <code>.xlsx</code> anytime or enable Auto-Download below.)</span>
         </div>
       </div>
       <div class="sync-banner-actions">
         <label class="toggle-inline" title="Automatically download an updated .xlsx file after each entry (useful if not using Link Excel File)">
           <input type="checkbox" id="chkAutoDownload" />
-          <span>Auto-download .xlsx on entry</span>
+          <span data-i18n="autoDownload">Auto-download .xlsx on entry</span>
         </label>
         <button class="btn-close" id="btnDismissBanner" aria-label="Dismiss banner">&times;</button>
       </div>
@@ -124,19 +128,19 @@
         <!-- Quick Summary Strip -->
         <div class="summary-strip">
           <div class="stat-pill">
-            <span class="stat-label">Today's Salah</span>
+            <span class="stat-label" data-i18n="statTodaySalah">Today's Salah</span>
             <span class="stat-value" id="todaySalahScore">0 / 5</span>
           </div>
           <div class="stat-pill">
-            <span class="stat-label">Habits Done</span>
+            <span class="stat-label" data-i18n="statHabitsDone">Habits Done</span>
             <span class="stat-value" id="todayHabitsScore">0 / 0</span>
           </div>
           <div class="stat-pill">
-            <span class="stat-label">Current Streak</span>
+            <span class="stat-label" data-i18n="statCurrentStreak">Current Streak</span>
             <span class="stat-value" id="currentStreakVal">0 days</span>
           </div>
           <div class="stat-pill">
-            <span class="stat-label">Last Excel Sync</span>
+            <span class="stat-label" data-i18n="statLastSync">Last Excel Sync</span>
             <span class="stat-value stat-muted" id="lastSyncVal">Local only</span>
           </div>
         </div>
@@ -146,8 +150,8 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2>Daily Salah</h2>
-                <p class="card-desc">Tap your prayer status. Changes save &amp; sync to Excel immediately.</p>
+                <h2 data-i18n="dailySalahTitle">Daily Salah</h2>
+                <p class="card-desc" data-i18n="dailySalahDesc">Tap your prayer status. Changes save &amp; sync to Excel immediately.</p>
               </div>
               <span class="badge badge-emerald" id="salahDayBadge">0%</span>
             </div>
@@ -159,30 +163,30 @@
             <div class="divider"></div>
 
             <div class="nafl-section">
-              <h3 class="sub-heading">Sunnah &amp; Voluntary Prayers</h3>
+              <h3 class="sub-heading" data-i18n="naflHeading">Sunnah &amp; Voluntary Prayers</h3>
               <div class="nafl-grid">
                 <label class="nafl-chip">
                   <input type="checkbox" id="chkSunnah" />
-                  <span>Sunnah Rawatib</span>
+                  <span data-i18n="naflSunnah">Sunnah Rawatib</span>
                 </label>
                 <label class="nafl-chip">
                   <input type="checkbox" id="chkWitr" />
-                  <span>Witr</span>
+                  <span data-i18n="naflWitr">Witr</span>
                 </label>
                 <label class="nafl-chip">
                   <input type="checkbox" id="chkTahajjud" />
-                  <span>Tahajjud</span>
+                  <span data-i18n="naflTahajjud">Tahajjud</span>
                 </label>
                 <label class="nafl-chip">
                   <input type="checkbox" id="chkDuha" />
-                  <span>Duha</span>
+                  <span data-i18n="naflDuha">Duha</span>
                 </label>
               </div>
             </div>
 
             <div class="field-group mt-16">
-              <label for="salahNotes" class="field-label">Prayer Focus / Khushu Note</label>
-              <input type="text" id="salahNotes" class="text-input" placeholder="e.g., Prayed Fajr in Jamaah, focused on Surah Al-Mulk..." />
+              <label for="salahNotes" class="field-label" data-i18n="salahNotesLabel">Prayer Focus / Khushu Note</label>
+              <input type="text" id="salahNotes" class="text-input" data-i18n-placeholder="salahNotesPlaceholder" placeholder="e.g., Prayed Fajr in Jamaah, focused on Surah Al-Mulk..." />
             </div>
           </div>
 
@@ -190,29 +194,29 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2>Personal Improvement</h2>
-                <p class="card-desc">Track daily spiritual, health, character &amp; learning habits.</p>
+                <h2 data-i18n="personalImpTitle">Personal Improvement</h2>
+                <p class="card-desc" data-i18n="personalImpDesc">Track daily spiritual, health, character &amp; learning habits.</p>
               </div>
-              <button class="btn btn-outline btn-sm" id="btnOpenAddHabit">+ Add Habit</button>
+              <button class="btn btn-outline btn-sm" id="btnOpenAddHabit" data-i18n="btnAddHabit">+ Add Habit</button>
             </div>
 
             <!-- Add Habit Form (Collapsible) -->
             <form class="add-habit-form hidden" id="addHabitForm">
               <div class="form-row">
-                <input type="text" id="newHabitName" class="text-input" placeholder="Habit name (e.g., Read 4 pages Quran)" required />
+                <input type="text" id="newHabitName" class="text-input" data-i18n-placeholder="newHabitPlaceholder" placeholder="Habit name (e.g., Read 4 pages Quran)" required />
                 <select id="newHabitCategory" class="select-input">
-                  <option value="Spiritual">Spiritual</option>
-                  <option value="Knowledge">Knowledge</option>
-                  <option value="Health">Health</option>
-                  <option value="Character">Character</option>
-                  <option value="Productivity">Productivity</option>
+                  <option value="Spiritual" data-i18n="catSpiritual">Spiritual</option>
+                  <option value="Knowledge" data-i18n="catKnowledge">Knowledge</option>
+                  <option value="Health" data-i18n="catHealth">Health</option>
+                  <option value="Character" data-i18n="catCharacter">Character</option>
+                  <option value="Productivity" data-i18n="catProductivity">Productivity</option>
                 </select>
               </div>
               <div class="form-row">
-                <input type="text" id="newHabitTarget" class="text-input" placeholder="Daily target (e.g., 20 min, 4 pages)" />
+                <input type="text" id="newHabitTarget" class="text-input" data-i18n-placeholder="newHabitTargetPlaceholder" placeholder="Daily target (e.g., 20 min, 4 pages)" />
                 <div class="form-actions">
-                  <button type="submit" class="btn btn-primary btn-sm">Save Habit</button>
-                  <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAddHabit">Cancel</button>
+                  <button type="submit" class="btn btn-primary btn-sm" data-i18n="btnSaveHabit">Save Habit</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAddHabit" data-i18n="btnCancel">Cancel</button>
                 </div>
               </div>
             </form>
@@ -227,30 +231,30 @@
         <div class="card mt-20">
           <div class="card-header">
             <div>
-              <h2>Daily Muhasabah &amp; Reflection</h2>
-              <p class="card-desc">Pause to reflect on your day, express gratitude, and set a sincere intention.</p>
+              <h2 data-i18n="journalTitle">Daily Muhasabah &amp; Reflection</h2>
+              <p class="card-desc" data-i18n="journalDesc">Pause to reflect on your day, express gratitude, and set a sincere intention.</p>
             </div>
             <div class="mood-selector" id="moodSelector" role="group" aria-label="Daily Mood">
-              <button type="button" class="mood-btn" data-mood="Peaceful" title="Peaceful">&#128524; Peaceful</button>
-              <button type="button" class="mood-btn" data-mood="Grateful" title="Grateful">&#129330; Grateful</button>
-              <button type="button" class="mood-btn" data-mood="Focused" title="Focused">&#127919; Focused</button>
-              <button type="button" class="mood-btn" data-mood="Tired" title="Tired">&#128564; Tired</button>
-              <button type="button" class="mood-btn" data-mood="Struggling" title="Struggling">&#127783; Struggling</button>
+              <button type="button" class="mood-btn" data-mood="Peaceful" title="Peaceful" data-i18n="moodPeaceful">&#128524; Peaceful</button>
+              <button type="button" class="mood-btn" data-mood="Grateful" title="Grateful" data-i18n="moodGrateful">&#129330; Grateful</button>
+              <button type="button" class="mood-btn" data-mood="Focused" title="Focused" data-i18n="moodFocused">&#127919; Focused</button>
+              <button type="button" class="mood-btn" data-mood="Tired" title="Tired" data-i18n="moodTired">&#128564; Tired</button>
+              <button type="button" class="mood-btn" data-mood="Struggling" title="Struggling" data-i18n="moodStruggling">&#127783; Struggling</button>
             </div>
           </div>
 
           <div class="journal-grid">
             <div class="field-group">
-              <label for="journalGratitude" class="field-label">Alhamdulillah (Gratitude)</label>
-              <textarea id="journalGratitude" class="textarea-input" rows="3" placeholder="What blessings are you grateful for today?"></textarea>
+              <label for="journalGratitude" class="field-label" data-i18n="labelGratitude">Alhamdulillah (Gratitude)</label>
+              <textarea id="journalGratitude" class="textarea-input" rows="3" data-i18n-placeholder="phGratitude" placeholder="What blessings are you grateful for today?"></textarea>
             </div>
             <div class="field-group">
-              <label for="journalReflection" class="field-label">Muhasabah (Self-Reflection &amp; Lessons)</label>
-              <textarea id="journalReflection" class="textarea-input" rows="3" placeholder="What went well? What can I improve tomorrow?"></textarea>
+              <label for="journalReflection" class="field-label" data-i18n="labelReflection">Muhasabah (Self-Reflection &amp; Lessons)</label>
+              <textarea id="journalReflection" class="textarea-input" rows="3" data-i18n-placeholder="phReflection" placeholder="What went well? What can I improve tomorrow?"></textarea>
             </div>
             <div class="field-group">
-              <label for="journalDua" class="field-label">Dua &amp; Tomorrow's Intention</label>
-              <textarea id="journalDua" class="textarea-input" rows="3" placeholder="A sincere Dua or key goal for tomorrow..."></textarea>
+              <label for="journalDua" class="field-label" data-i18n="labelDua">Dua &amp; Tomorrow's Intention</label>
+              <textarea id="journalDua" class="textarea-input" rows="3" data-i18n-placeholder="phDua" placeholder="A sincere Dua or key goal for tomorrow..."></textarea>
             </div>
           </div>
         </div>
@@ -260,19 +264,19 @@
       <section class="tab-panel" id="panel-analytics">
         <div class="analytics-kpis">
           <div class="card kpi-card">
-            <span class="kpi-label">Days Logged</span>
+            <span class="kpi-label" data-i18n="kpiDaysLogged">Days Logged</span>
             <span class="kpi-value" id="kpiTotalDays">0</span>
           </div>
           <div class="card kpi-card">
-            <span class="kpi-label">On-Time / Jamaah Rate</span>
+            <span class="kpi-label" data-i18n="kpiOnTimeRate">On-Time / Jamaah Rate</span>
             <span class="kpi-value" id="kpiOnTimeRate">0%</span>
           </div>
           <div class="card kpi-card">
-            <span class="kpi-label">Jamaah Rate</span>
+            <span class="kpi-label" data-i18n="kpiJamaahRate">Jamaah Rate</span>
             <span class="kpi-value" id="kpiJamaahRate">0%</span>
           </div>
           <div class="card kpi-card">
-            <span class="kpi-label">Best Salah Streak</span>
+            <span class="kpi-label" data-i18n="kpiBestStreak">Best Salah Streak</span>
             <span class="kpi-value" id="kpiBestStreak">0 days</span>
           </div>
         </div>
@@ -280,15 +284,15 @@
         <div class="card mt-20">
           <div class="card-header">
             <div>
-              <h2>Last 14 Days — Salah Overview</h2>
-              <p class="card-desc">Visual history of your 5 daily prayers across the past two weeks.</p>
+              <h2 data-i18n="heatmapTitle">Last 14 Days — Salah Overview</h2>
+              <p class="card-desc" data-i18n="heatmapDesc">Visual history of your 5 daily prayers across the past two weeks.</p>
             </div>
             <div class="legend">
-              <span class="legend-item"><i class="dot dot-jamaah"></i> Jamaah</span>
-              <span class="legend-item"><i class="dot dot-ontime"></i> On Time</span>
-              <span class="legend-item"><i class="dot dot-qada"></i> Qada</span>
-              <span class="legend-item"><i class="dot dot-missed"></i> Missed</span>
-              <span class="legend-item"><i class="dot dot-none"></i> Not Logged</span>
+              <span class="legend-item"><i class="dot dot-jamaah"></i> <span data-i18n="statusJamaah">Jamaah</span></span>
+              <span class="legend-item"><i class="dot dot-ontime"></i> <span data-i18n="statusOnTime">On Time</span></span>
+              <span class="legend-item"><i class="dot dot-qada"></i> <span data-i18n="statusQada">Qada</span></span>
+              <span class="legend-item"><i class="dot dot-missed"></i> <span data-i18n="statusMissed">Missed</span></span>
+              <span class="legend-item"><i class="dot dot-none"></i> <span data-i18n="statusNotLogged">Not Logged</span></span>
             </div>
           </div>
           <div class="heatmap-wrapper" id="salahHeatmap">
@@ -299,8 +303,8 @@
         <div class="card mt-20">
           <div class="card-header">
             <div>
-              <h2>Habit Consistency (All Logged Days)</h2>
-              <p class="card-desc">Completion rate across each of your personal improvement habits.</p>
+              <h2 data-i18n="habitAnalyticsTitle">Habit Consistency (All Logged Days)</h2>
+              <p class="card-desc" data-i18n="habitAnalyticsDesc">Completion rate across each of your personal improvement habits.</p>
             </div>
           </div>
           <div class="habit-analytics-list" id="habitAnalyticsList">
@@ -314,8 +318,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2>Excel Workbook Preview</h2>
-              <p class="card-desc">Live preview of the 3 data sheets written to your <code>.xlsx</code> workbook (+ a Summary sheet).</p>
+              <h2 data-i18n="excelPreviewTitle">Excel Workbook Preview</h2>
+              <p class="card-desc" data-i18n="excelPreviewDesc">Live preview of the 3 data sheets written to your <code>.xlsx</code> workbook (+ a Summary sheet).</p>
             </div>
             <div class="sheet-tabs" id="sheetTabs">
               <button class="btn btn-sm btn-primary" data-sheet="Salah_Log">Salah_Log</button>
@@ -339,14 +343,14 @@
 
     <footer class="app-footer">
       <div class="footer-inner">
-        <span class="footer-note">Mizan — 100% local &amp; private. No data ever leaves your device.</span>
+        <span class="footer-note" data-i18n="footerNote">Mizan — 100% local &amp; private. No data ever leaves your device.</span>
         <div class="footer-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnBackupJson">Backup JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnBackupJson" data-i18n="btnBackupJson">Backup JSON</button>
           <label class="btn btn-ghost btn-sm" for="inputRestoreJson">
-            Restore JSON
+            <span data-i18n="btnRestoreJson">Restore JSON</span>
             <input type="file" id="inputRestoreJson" accept=".json,application/json" class="sr-only" />
           </label>
-          <button type="button" class="btn btn-ghost btn-sm btn-danger-text" id="btnResetData">Reset Data</button>
+          <button type="button" class="btn btn-ghost btn-sm btn-danger-text" id="btnResetData" data-i18n="btnResetData">Reset Data</button>
         </div>
       </div>
     </footer>
