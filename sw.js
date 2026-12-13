@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mc-salah-cache-v4';
+const CACHE_NAME = 'mc-salah-cache-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -37,6 +37,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (!event.request.url.startsWith('http://') && !event.request.url.startsWith('https://')) return;
 
   // Network-first with cache fallback (supports opaque CDN responses too)
   event.respondWith(

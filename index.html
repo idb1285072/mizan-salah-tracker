@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f5c3a" />
+  <meta name="theme-color" content="#0e5a39" />
   <meta name="description" content="Master Cottage Salah Tracker — 100% client-side Salah tracker, personal improvement habit log, and daily Muhasabah journal with automatic Excel (.xlsx) sync." />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -18,6 +18,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link" data-i18n="skipToContent">Skip to content</a>
   <div class="app-shell">
     <!-- Top Header -->
     <header class="topbar">
@@ -70,9 +71,13 @@
             <input type="file" id="inputImportExcel" accept=".xlsx,.xls" class="sr-only" />
           </label>
 
+          <button class="btn btn-outline btn-sm hidden" id="btnInstallApp" data-i18n="btnInstallApp">Install App</button>
+
           <button class="btn btn-outline btn-sm lang-toggle" id="btnLangToggle" title="Switch language (English / বাংলা)" aria-label="Switch language">
             EN / বাংলা
           </button>
+
+          <button class="btn btn-ghost btn-icon" id="btnShortcutsHelp" title="Keyboard shortcuts &amp; tips" aria-label="Keyboard shortcuts">?</button>
 
           <button class="btn btn-ghost btn-icon" id="btnThemeToggle" title="Toggle dark/light theme" aria-label="Toggle theme">
             <svg id="iconSun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -101,6 +106,7 @@
           <input type="date" id="datePicker" class="date-input" aria-label="Select date" />
           <button class="btn btn-ghost btn-sm" id="btnNextDay" title="Next day">&rarr;</button>
           <button class="btn btn-outline btn-sm" id="btnToday" data-i18n="btnToday">Today</button>
+          <span class="relative-date-pill" id="relativeDateBadge"></span>
           <span class="hijri-badge" id="hijriDate" title="Approximate Hijri Date"></span>
         </div>
       </div>
@@ -124,8 +130,28 @@
       </div>
     </div>
 
+    <!-- App Update & Backup Reminder Banners -->
+    <div class="sync-banner update-banner hidden" id="swUpdateBanner" role="status">
+      <div class="sync-banner-content">
+        <span data-i18n="swUpdateText">A new version of Master Cottage Salah Tracker is available.</span>
+      </div>
+      <div class="sync-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btnReloadUpdate" data-i18n="btnReloadUpdate">Reload Now</button>
+      </div>
+    </div>
+
+    <div class="sync-banner backup-banner hidden" id="backupReminderBanner" role="status">
+      <div class="sync-banner-content">
+        <span id="backupReminderText" data-i18n="backupReminderText">You have logged several days without a recent Excel/JSON backup.</span>
+      </div>
+      <div class="sync-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btnQuickBackupXlsx" data-i18n="exportXlsx">Export .xlsx</button>
+        <button type="button" class="btn-close" id="btnDismissBackupReminder" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>
+
     <!-- Main Content -->
-    <main class="main-content">
+    <main class="main-content" id="mainContent" tabindex="-1">
       <!-- TAB 1: TODAY'S LOG -->
       <section class="tab-panel active" id="panel-today">
         <!-- Quick Summary Strip -->
@@ -159,8 +185,11 @@
                 <p class="card-desc" data-i18n="dailySalahDesc">Tap your prayer status. Changes save &amp; sync to Excel immediately.</p>
               </div>
               <div class="header-right-actions">
+                <span class="salah-breakdown-pill" id="salahBreakdownPill"></span>
                 <button type="button" class="btn btn-outline btn-sm" id="btnMarkAllOnTime" data-i18n="btnMarkAllOnTime">All On Time</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnMarkRemainingJamaah" data-i18n="btnMarkRemainingJamaah">+ Jamaah</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="btnClearSalahDay" data-i18n="btnClearDay">Clear</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnPrintToday" data-i18n="btnPrint">Print</button>
                 <span class="badge badge-emerald" id="salahDayBadge">0%</span>
               </div>
             </div>
@@ -194,8 +223,11 @@
             </div>
 
             <div class="field-group mt-16">
-              <label for="salahNotes" class="field-label" data-i18n="salahNotesLabel">Prayer Focus / Khushu Note</label>
-              <input type="text" id="salahNotes" class="text-input" data-i18n-placeholder="salahNotesPlaceholder" placeholder="e.g., Prayed Fajr in Jamaah, focused on Surah Al-Mulk..." />
+              <div class="field-label-row">
+                <label for="salahNotes" class="field-label" data-i18n="salahNotesLabel">Prayer Focus / Khushu Note</label>
+                <span class="char-count" id="salahNotesCount">0/200</span>
+              </div>
+              <input type="text" id="salahNotes" maxlength="200" class="text-input" data-i18n-placeholder="salahNotesPlaceholder" placeholder="e.g., Prayed Fajr in Jamaah, focused on Surah Al-Mulk..." />
             </div>
           </div>
 
@@ -206,7 +238,11 @@
                 <h2 data-i18n="personalImpTitle">Personal Improvement</h2>
                 <p class="card-desc" data-i18n="personalImpDesc">Track daily spiritual, health, character &amp; learning habits.</p>
               </div>
-              <button class="btn btn-outline btn-sm" id="btnOpenAddHabit" data-i18n="btnAddHabit">+ Add Habit</button>
+              <div class="header-right-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="btnCopyYesterdayHabits" data-i18n="btnCopyYesterdayHabits">Copy Yesterday</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnCheckAllHabits" data-i18n="btnCheckAllHabits">Check All</button>
+                <button class="btn btn-outline btn-sm" id="btnOpenAddHabit" data-i18n="btnAddHabit">+ Add Habit</button>
+              </div>
             </div>
 
             <!-- Add Habit Form (Collapsible) -->
@@ -227,6 +263,12 @@
                   <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitHabit" data-i18n="btnSaveHabit">Save Habit</button>
                   <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAddHabit" data-i18n="btnCancel">Cancel</button>
                 </div>
+              </div>
+              <div class="preset-chips" id="targetPresetChips">
+                <button type="button" class="preset-chip" data-preset="10 min">10 min</button>
+                <button type="button" class="preset-chip" data-preset="20 min">20 min</button>
+                <button type="button" class="preset-chip" data-preset="4 pages">4 pages</button>
+                <button type="button" class="preset-chip" data-preset="Daily">Daily</button>
               </div>
             </form>
 
@@ -266,18 +308,32 @@
             </div>
           </div>
 
+          <div class="journal-prompt-bar" id="journalPromptBar">
+            <span class="prompt-text" id="journalPromptText"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnNextPrompt" data-i18n="btnNextPrompt">Next Prompt</button>
+          </div>
+
           <div class="journal-grid">
             <div class="field-group">
-              <label for="journalGratitude" class="field-label" data-i18n="labelGratitude">Alhamdulillah (Gratitude)</label>
-              <textarea id="journalGratitude" class="textarea-input" rows="3" data-i18n-placeholder="phGratitude" placeholder="What blessings are you grateful for today?"></textarea>
+              <div class="field-label-row">
+                <label for="journalGratitude" class="field-label" data-i18n="labelGratitude">Alhamdulillah (Gratitude)</label>
+                <span class="char-count" id="gratitudeCount">0/500</span>
+              </div>
+              <textarea id="journalGratitude" maxlength="500" class="textarea-input" rows="3" data-i18n-placeholder="phGratitude" placeholder="What blessings are you grateful for today?"></textarea>
             </div>
             <div class="field-group">
-              <label for="journalReflection" class="field-label" data-i18n="labelReflection">Muhasabah (Self-Reflection &amp; Lessons)</label>
-              <textarea id="journalReflection" class="textarea-input" rows="3" data-i18n-placeholder="phReflection" placeholder="What went well? What can I improve tomorrow?"></textarea>
+              <div class="field-label-row">
+                <label for="journalReflection" class="field-label" data-i18n="labelReflection">Muhasabah (Self-Reflection &amp; Lessons)</label>
+                <span class="char-count" id="reflectionCount">0/500</span>
+              </div>
+              <textarea id="journalReflection" maxlength="500" class="textarea-input" rows="3" data-i18n-placeholder="phReflection" placeholder="What went well? What can I improve tomorrow?"></textarea>
             </div>
             <div class="field-group">
-              <label for="journalDua" class="field-label" data-i18n="labelDua">Dua &amp; Tomorrow's Intention</label>
-              <textarea id="journalDua" class="textarea-input" rows="3" data-i18n-placeholder="phDua" placeholder="A sincere Dua or key goal for tomorrow..."></textarea>
+              <div class="field-label-row">
+                <label for="journalDua" class="field-label" data-i18n="labelDua">Dua &amp; Tomorrow's Intention</label>
+                <span class="char-count" id="duaCount">0/500</span>
+              </div>
+              <textarea id="journalDua" maxlength="500" class="textarea-input" rows="3" data-i18n-placeholder="phDua" placeholder="A sincere Dua or key goal for tomorrow..."></textarea>
             </div>
           </div>
         </div>
@@ -316,6 +372,7 @@
                 <button type="button" class="btn btn-sm btn-primary" data-days="14">14d</button>
                 <button type="button" class="btn btn-sm btn-outline" data-days="30">30d</button>
               </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnPrintAnalytics" data-i18n="btnPrint">Print</button>
             </div>
           </div>
           <div class="legend mb-12">
@@ -339,6 +396,51 @@
           </div>
           <div class="habit-analytics-list" id="prayerBreakdownList">
             <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="grid-two-col mt-20">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="weeklyCompareTitle">Weekly Comparison</h2>
+                <p class="card-desc" data-i18n="weeklyCompareDesc">Last 7 days vs previous 7 days.</p>
+              </div>
+            </div>
+            <div class="weekly-compare-grid" id="weeklyComparisonGrid"></div>
+            <div class="analytics-callout" id="analyticsCallout"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="scoreTrendTitle">30-Day Salah Trend</h2>
+                <p class="card-desc" data-i18n="scoreTrendDesc">Daily prayers completed over the last 30 days.</p>
+              </div>
+            </div>
+            <div class="trend-bars" id="scoreTrendChart"></div>
+          </div>
+        </div>
+
+        <div class="grid-two-col mt-20">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="naflSummaryTitle">Sunnah &amp; Nafl Totals</h2>
+                <p class="card-desc" data-i18n="naflSummaryDesc">Voluntary prayers logged across all days.</p>
+              </div>
+            </div>
+            <div class="nafl-summary-grid" id="naflSummaryGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="moodDistTitle">Mood &amp; Reflection Insights</h2>
+                <p class="card-desc" data-i18n="moodDistDesc">Emotional check-ins from your Daily Muhasabah.</p>
+              </div>
+            </div>
+            <div class="habit-analytics-list" id="moodDistributionList"></div>
           </div>
         </div>
 
@@ -374,6 +476,10 @@
           <div class="preview-toolbar">
             <input type="search" id="excelSearchInput" class="text-input search-input" data-i18n-placeholder="excelSearchPlaceholder" placeholder="Filter rows by date or text..." />
             <div class="header-right-actions">
+              <select id="importModeSelect" class="select-input select-sm" aria-label="Import mode">
+                <option value="merge" data-i18n="importMerge">Import: Merge</option>
+                <option value="replace" data-i18n="importReplace">Import: Replace</option>
+              </select>
               <span class="badge badge-emerald" id="excelRowCount">0 rows</span>
               <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv" data-i18n="btnExportCsv">Export CSV</button>
             </div>
@@ -381,6 +487,13 @@
 
           <div class="table-container" id="excelPreviewTable">
             <!-- Populated by app.js -->
+          </div>
+
+          <div class="preview-pagination hidden" id="excelPagination">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnPrevPage">&larr;</button>
+            <span class="storage-stats" id="excelPageInfo"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnNextPage">&rarr;</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnShowAllRows" data-i18n="btnShowAllRows">Show all</button>
           </div>
         </div>
       </section>
@@ -398,6 +511,7 @@
           <span class="footer-note" data-i18n="footerNote">Master Cottage Salah Tracker — 100% local &amp; private. No data ever leaves your device.</span>
           <div class="footer-badges">
             <span class="storage-stats" id="storageStats"></span>
+            <span class="storage-stats" id="storageQuotaText"></span>
             <span class="net-pill" id="networkStatusPill">Online</span>
           </div>
         </div>
@@ -412,8 +526,22 @@
       </div>
     </footer>
 
+    <!-- Keyboard Shortcuts & Tips Modal -->
+    <div class="modal-backdrop hidden" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+      <div class="modal-card">
+        <div class="card-header">
+          <h2 id="shortcutsModalTitle" data-i18n="shortcutsTitle">Keyboard Shortcuts &amp; Tips</h2>
+          <button type="button" class="btn-close" id="btnCloseShortcuts" aria-label="Close">&times;</button>
+        </div>
+        <div class="shortcuts-list" id="shortcutsList"></div>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span id="toastMsg"></span>
+      <button type="button" class="toast-undo hidden" id="toastUndoBtn" data-i18n="btnUndo">Undo</button>
+    </div>
   </div>
 </body>
 </html>
